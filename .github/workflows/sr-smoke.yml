@@ -1,0 +1,60 @@
+name: sr-smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nvda:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install smoke tool dependencies
+        working-directory: tools/sr-smoke
+        run: npm install
+      - name: Install Playwright Chromium
+        working-directory: tools/sr-smoke
+        run: npx playwright install chromium
+      - name: Set up NVDA
+        run: npx @guidepup/setup --ci
+      - name: Run smoke
+        working-directory: tools/sr-smoke
+        run: node smoke.js nvda sr-smoke-nvda.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sr-smoke-nvda
+          path: tools/sr-smoke/sr-smoke-nvda.json
+          if-no-files-found: warn
+
+  voiceover:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install smoke tool dependencies
+        working-directory: tools/sr-smoke
+        run: npm install
+      - name: Install Playwright Chromium
+        working-directory: tools/sr-smoke
+        run: npx playwright install chromium
+      - name: Set up VoiceOver
+        run: npx @guidepup/setup --ci
+      - name: Run smoke
+        working-directory: tools/sr-smoke
+        run: node smoke.js voiceover sr-smoke-voiceover.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sr-smoke-voiceover
+          path: tools/sr-smoke/sr-smoke-voiceover.json
+          if-no-files-found: warn

@@ -1,0 +1,16 @@
+{
+  "labelInName": "可存取名稱「{name}」不包含畫面上可見的文字「{visible}」。螢幕閱讀器和語音控制使用者得到的標籤與畫面上看到的不同。",
+  "altFilename": "替代文字「{alt}」是檔案名稱。螢幕閱讀器會照讀,但無法告訴使用者圖片的內容。",
+  "altGeneric": "替代文字「{alt}」是通用詞,沒有描述圖片。",
+  "altDuplicate": "替代文字「{alt}」與旁邊的文字重複,螢幕閱讀器會讀兩遍。",
+  "checkerNamePresent": "有可存取名稱:「{name}」",
+  "checkerAltPresent": "有替代文字:「{alt}」",
+  "headingChecker": "檢查器看到的",
+  "headingReader": "螢幕閱讀器會說的 (approximate,近似)",
+  "visibleText": "可見文字",
+  "nothingPossessed": "沒有被附身的項目。",
+  "summary": "{files} 個檔案,{findings} 個發現,{possessed} 個被附身",
+  "approximateNote": "朗讀文字是近似值(approximate),由角色和名稱產生,不是真實螢幕閱讀器的錄音。",
+  "usage": "用法:hexorcist check <file|dir> [--json] [--lang <code>]",
+  "errRead": "無法檢查 {path}"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "hexorcist",
+  "version": "0.1.0",
+  "description": "Catches possessed accessibility fixes: checker passes, screen reader still wrong.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "hexorcist": "bin/hexorcist.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "dom-accessibility-api": "^0.7.0",
+    "jsdom": "^25.0.0"
+  }
+}

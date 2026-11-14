@@ -1,0 +1,16 @@
+{
+  "labelInName": "El nombre accesible \"{name}\" no contiene el texto visible \"{visible}\". Quienes usan lector de pantalla o control por voz reciben una etiqueta distinta a la que ven.",
+  "altFilename": "El texto alternativo \"{alt}\" es un nombre de archivo. El lector de pantalla lo lee tal cual y no dice nada sobre la imagen.",
+  "altGeneric": "El texto alternativo \"{alt}\" es una palabra genérica. No describe la imagen.",
+  "altDuplicate": "El texto alternativo \"{alt}\" repite el texto de al lado, así que el lector de pantalla lo dice dos veces.",
+  "checkerNamePresent": "tiene nombre accesible: \"{name}\"",
+  "checkerAltPresent": "tiene texto alternativo: \"{alt}\"",
+  "headingChecker": "Lo que ve el verificador",
+  "headingReader": "Lo que diría el lector de pantalla (approximate, aproximado)",
+  "visibleText": "Texto visible",
+  "nothingPossessed": "Nada poseído.",
+  "summary": "{files} archivos, {findings} hallazgos, {possessed} poseídos",
+  "approximateNote": "El texto hablado es aproximado (approximate). Se construye con el rol y el nombre, no es una grabación de un lector de pantalla real.",
+  "usage": "Uso: hexorcist check <file|dir> [--json] [--lang <code>]",
+  "errRead": "No se puede comprobar {path}"
+}

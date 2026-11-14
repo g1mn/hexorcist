@@ -1,0 +1,16 @@
+{
+  "labelInName": "Tên truy cập được \"{name}\" không chứa văn bản hiển thị \"{visible}\". Người dùng trình đọc màn hình và điều khiển bằng giọng nói nhận được nhãn khác với nhãn trên màn hình.",
+  "altFilename": "Văn bản thay thế \"{alt}\" là tên tệp. Trình đọc màn hình đọc nguyên văn và không cho người dùng biết gì về hình ảnh.",
+  "altGeneric": "Văn bản thay thế \"{alt}\" là một từ chung chung. Nó không mô tả hình ảnh.",
+  "altDuplicate": "Văn bản thay thế \"{alt}\" lặp lại văn bản bên cạnh, nên trình đọc màn hình đọc hai lần.",
+  "checkerNamePresent": "có tên truy cập được: \"{name}\"",
+  "checkerAltPresent": "có văn bản thay thế: \"{alt}\"",
+  "headingChecker": "Trình kiểm tra thấy",
+  "headingReader": "Trình đọc màn hình sẽ nói (approximate, gần đúng)",
+  "visibleText": "Văn bản hiển thị",
+  "nothingPossessed": "Không có gì bị ám.",
+  "summary": "{files} tệp, {findings} phát hiện, {possessed} bị ám",
+  "approximateNote": "Văn bản được đọc chỉ gần đúng (approximate). Nó được tạo từ vai trò và tên, không phải bản ghi của trình đọc màn hình thật.",
+  "usage": "Cách dùng: hexorcist check <file|dir> [--json] [--lang <code>]",
+  "errRead": "Không thể kiểm tra {path}"
+}

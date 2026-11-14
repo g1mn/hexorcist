@@ -1,0 +1,16 @@
+{
+  "labelInName": "The accessible name \"{name}\" does not contain the visible text \"{visible}\". Screen reader and voice control users get a different label than the one on screen.",
+  "altFilename": "The alt text \"{alt}\" is a file name. A screen reader reads it out and tells the user nothing about the image.",
+  "altGeneric": "The alt text \"{alt}\" is a generic word. It does not describe the image.",
+  "altDuplicate": "The alt text \"{alt}\" repeats the text next to it, so a screen reader says it twice.",
+  "checkerNamePresent": "has an accessible name: \"{name}\"",
+  "checkerAltPresent": "has alt text: \"{alt}\"",
+  "headingChecker": "Checker sees",
+  "headingReader": "Screen reader would say (approximate)",
+  "visibleText": "Visible text",
+  "nothingPossessed": "Nothing possessed.",
+  "summary": "{files} files, {findings} findings, {possessed} possessed",
+  "approximateNote": "The spoken text is approximate. It is built from role and name, not recorded from a real screen reader.",
+  "usage": "Usage: hexorcist check <file|dir> [--json] [--lang <code>]",
+  "errRead": "Cannot check {path}"
+}

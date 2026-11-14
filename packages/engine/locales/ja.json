@@ -1,0 +1,16 @@
+{
+  "labelInName": "アクセシブルな名前「{name}」に、画面に表示されているテキスト「{visible}」が含まれていません。スクリーンリーダーや音声操作のユーザーには、画面と違うラベルが伝わります。",
+  "altFilename": "代替テキスト「{alt}」はファイル名です。スクリーンリーダーはそのまま読み上げますが、画像については何も伝わりません。",
+  "altGeneric": "代替テキスト「{alt}」は一般的な単語で、画像の内容を説明していません。",
+  "altDuplicate": "代替テキスト「{alt}」が隣のテキストと同じなので、スクリーンリーダーが2回読み上げます。",
+  "checkerNamePresent": "アクセシブルな名前あり:「{name}」",
+  "checkerAltPresent": "代替テキストあり:「{alt}」",
+  "headingChecker": "チェッカーの見え方",
+  "headingReader": "スクリーンリーダーの読み上げ (approximate、近似)",
+  "visibleText": "表示テキスト",
+  "nothingPossessed": "憑依されたものはありません。",
+  "summary": "{files} ファイル、検出 {findings} 件、憑依 {possessed} 件",
+  "approximateNote": "読み上げテキストは近似(approximate)です。役割と名前から作ったもので、実際のスクリーンリーダーの録音ではありません。",
+  "usage": "使い方: hexorcist check <file|dir> [--json] [--lang <code>]",
+  "errRead": "{path} を検査できません"
+}
