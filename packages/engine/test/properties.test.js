@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync } from 'node:fs';
 import { checkHtml } from '../src/runner.js';
+import { checkHtml as mcpCheckHtml } from '../../mcp/src/check-html.js';
 
 // Fixed seed and number of runs so every run is repeatable.
 const SETTINGS = { seed: 20261113, numRuns: 200 };
@@ -214,7 +215,7 @@ const pageArb = fc.array(componentArb, { minLength: 1, maxLength: 8 }).chain((co
 });
 
 describe('property: correct markup', () => {
-  it('reports nothing possessed, and shuffling top-level components changes nothing', () => {
+  it('reports nothing possessed, shuffling changes nothing, and checkHtml over MCP agrees', () => {
     fc.assert(
       fc.property(pageArb, ({ parts, order }) => {
         const html = page(parts);
@@ -223,6 +224,9 @@ describe('property: correct markup', () => {
         const b = checkHtml(shuffled);
         expect(a.filter((f) => f.verdict === 'possessed'), html).toEqual([]);
         expect(findingSet(b), shuffled).toEqual(findingSet(a));
+        const viaMcp = mcpCheckHtml(html);
+        if (viaMcp.isError) throw new Error(viaMcp.message);
+        expect(findingSet(viaMcp.report.files.flatMap((f) => f.findings)), html).toEqual(findingSet(a));
       }),
       SETTINGS,
     );

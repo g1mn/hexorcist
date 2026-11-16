@@ -2,7 +2,10 @@
   "name": "hexorcist-monorepo",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/engine"],
+  "workspaces": [
+    "packages/engine",
+    "packages/mcp"
+  ],
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p ."
@@ -10,6 +13,7 @@
   "devDependencies": {
     "@types/jsdom": "^21.1.7",
     "@types/node": "^20.14.0",
+    "fast-check": "^4.10.2",
     "typescript": "^5.5.0",
     "vitest": "^2.0.0"
   }

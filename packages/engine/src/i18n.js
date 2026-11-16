@@ -28,6 +28,19 @@ export function resolveLang(code) {
 }
 
 /**
+ * Is the code a supported language, an alias of one, or a regional variant
+ * of one (for example "pt-BR")?
+ * @param {string} code
+ * @returns {boolean}
+ */
+export function isKnownLang(code) {
+  const lower = code.toLowerCase().replace('_', '-');
+  if (LANGUAGES.some((l) => l.toLowerCase() === lower) || ALIASES[lower]) return true;
+  const prefix = lower.split('-')[0];
+  return LANGUAGES.some((l) => l.toLowerCase() === prefix) || prefix === 'zh';
+}
+
+/**
  * @param {string} lang supported language code
  * @returns {Record<string, string>}
  */
