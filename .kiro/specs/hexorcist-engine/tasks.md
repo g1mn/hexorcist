@@ -12,6 +12,13 @@
 - [x] 10. Fixtures for both rules and smoke page
 - [x] 11. Tests (all requirements)
 - [x] 12. CI smoke workflow `sr-smoke.yml` (written, run later by the operator)
-- [ ] 13. Kiro hooks (later batch)
-- [ ] 14. Property-based tests (later batch)
-- [ ] 15. MCP server and web page (later batch)
+- [x] 13. Kiro hooks: `hook judge` and `hook expect` CLI modes, `judge-on-save.json`, `update-fixture-expectations.json`, `fixtures/expected.json`, hook tests
+- [x] 14. Property-based tests (see 19, 20)
+- [ ] 15. Web page (later batch)
+- [x] 16. Rule `generic-name` — see bugfix spec `possessed-generic-name`
+- [x] 17. Rule `name-prohibited` — see bugfix spec `possessed-name-prohibited`
+- [x] 18. Rule `interactive-not-focusable` — see bugfix spec `possessed-interactive-not-focusable`
+- [x] 19. Property 1: label-in-name both directions (whole-word "contains"; counterexample kept)
+- [x] 20. Property 2: no false alarms on correct markup, order independence, MCP `checkHtml` agrees with the engine
+- [x] 21. MCP server `hexorcist-judge` with tool `check_html` (`packages/mcp/`), MCP tests
+- [ ] 22. `.kiro/settings/mcp.json` for `hexorcist-judge` (writing under `.kiro/settings/` was blocked for the agent in b02; add it by hand)
