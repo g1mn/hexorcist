@@ -11,6 +11,21 @@
   "nothingPossessed": "Nada possuído.",
   "summary": "{files} arquivos, {findings} achados, {possessed} possuídos",
   "approximateNote": "O texto falado é aproximado (approximate). Ele é montado a partir do papel e do nome, não é gravação de um leitor de tela real.",
-  "usage": "Uso: hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "Não foi possível verificar {path}"
+  "usage": "Uso: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "Não foi possível verificar {path}",
+  "genericName": "O nome acessível \"{name}\" é só uma palavra genérica posta por um atributo. O leitor de tela a diz, mas a pessoa continua sem saber o que este {role} faz.",
+  "nameProhibited": "{attr} \"{name}\" está em um elemento com papel \"{role}\", que não pode ter nome. Leitores de tela costumam ignorá-lo, então o significado nunca chega à pessoa.",
+  "interactiveNotFocusable": "O elemento tem o papel \"{role}\", mas não recebe foco do teclado. O leitor de tela o anuncia, mas quem usa teclado nunca consegue chegar até ele.",
+  "checkerLabelAttribute": "tem {attr}: \"{name}\"",
+  "checkerRolePresent": "tem o papel \"{role}\"",
+  "hookHeadingChecker": "O que o verificador vê",
+  "hookHeadingReader": "O que um leitor de tela diria (approximate, aproximado)",
+  "hookFix": "Como corrigir",
+  "fixLabelInName": "Comece o nome acessível com o texto visível, ou remova aria-label e deixe o texto visível ser o nome.",
+  "fixAltFilenameDuplicate": "Descreva o que a imagem mostra, ou use alt=\"\" quando o texto ao lado já diz isso.",
+  "fixGenericName": "Dê um nome que diga o que o controle faz, por exemplo \"Fechar diálogo\" ou \"Saiba mais sobre preços\".",
+  "fixNameProhibited": "Dê ao elemento um papel que possa ter nome (por exemplo role=\"img\" para um ícone), ou coloque o texto no conteúdo, por exemplo como texto visualmente oculto.",
+  "fixInteractiveNotFocusable": "Use um button nativo ou a[href], ou adicione tabindex=\"0\" e tratamento de teclado para Enter e Espaço.",
+  "hookSummary": "hexorcist: {possessed} achados possuídos em {files} arquivos salvos",
+  "expectMismatch": "hexorcist: {path} contradiz seu nome ({kind}, {possessed} achados possuídos)"
 }

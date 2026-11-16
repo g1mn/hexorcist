@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>interactive-not-focusable: possessed</title></head>
+<body>
+  <main>
+    <div id="save" role="button" onclick="save()">Save</div>
+    <span id="docs" role="link" tabindex="-1" onclick="go('/docs')">Docs</span>
+    <div role="tablist" aria-label="Sections">
+      <div id="t1" role="tab" aria-selected="true">Overview</div>
+      <div id="t2" role="tab" aria-selected="false">Usage</div>
+    </div>
+    <div id="agree" role="checkbox" aria-checked="false">I agree to the terms</div>
+  </main>
+</body>
+</html>

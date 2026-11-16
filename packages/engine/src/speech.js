@@ -1,10 +1,10 @@
 /**
- * Approximate spoken text: "<name>, <role>". This is not a recording of a
- * real screen reader.
+ * Approximate spoken text: "<name>, <role>". Empty parts are left out.
+ * This is not a recording of a real screen reader.
  * @param {string} name
  * @param {string} role
  * @returns {string}
  */
 export function approximateSpeech(name, role) {
-  return role ? `${name}, ${role}` : name;
+  return [name, role].filter((s) => s !== '').join(', ');
 }

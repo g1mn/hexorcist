@@ -11,6 +11,21 @@
   "nothingPossessed": "Nothing possessed.",
   "summary": "{files} files, {findings} findings, {possessed} possessed",
   "approximateNote": "The spoken text is approximate. It is built from role and name, not recorded from a real screen reader.",
-  "usage": "Usage: hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "Cannot check {path}"
+  "usage": "Usage: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "Cannot check {path}",
+  "genericName": "The accessible name \"{name}\" is only a generic word set by an attribute. A screen reader says it, but the user still does not know what this {role} does.",
+  "nameProhibited": "{attr} \"{name}\" is set on an element with role \"{role}\", which cannot be named. Screen readers usually ignore it, so the meaning never reaches the user.",
+  "interactiveNotFocusable": "The element has role \"{role}\" but cannot receive keyboard focus. A screen reader announces it, but a keyboard user can never reach it.",
+  "checkerLabelAttribute": "has {attr}: \"{name}\"",
+  "checkerRolePresent": "has role \"{role}\"",
+  "hookHeadingChecker": "What the checker sees",
+  "hookHeadingReader": "What a screen reader would say (approximate)",
+  "hookFix": "Fix",
+  "fixLabelInName": "Start the accessible name with the visible text, or remove aria-label and let the visible text be the name.",
+  "fixAltFilenameDuplicate": "Describe what the image shows, or use alt=\"\" when the text next to it already says it.",
+  "fixGenericName": "Name what the control does, for example \"Close dialog\" or \"Read more about pricing\".",
+  "fixNameProhibited": "Give the element a role that can be named (for example role=\"img\" for an icon), or put the text in the content, for example as visually hidden text.",
+  "fixInteractiveNotFocusable": "Use a native button or a[href], or add tabindex=\"0\" and keyboard handlers for Enter and Space.",
+  "hookSummary": "hexorcist: {possessed} possessed findings in {files} saved files",
+  "expectMismatch": "hexorcist: {path} contradicts its name ({kind}, {possessed} possessed findings)"
 }

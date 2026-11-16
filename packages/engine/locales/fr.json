@@ -11,6 +11,21 @@
   "nothingPossessed": "Rien de possédé.",
   "summary": "{files} fichiers, {findings} résultats, {possessed} possédés",
   "approximateNote": "Le texte lu est approximatif (approximate). Il est construit à partir du rôle et du nom, ce n'est pas l'enregistrement d'un vrai lecteur d'écran.",
-  "usage": "Utilisation : hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "Impossible de vérifier {path}"
+  "usage": "Utilisation : hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "Impossible de vérifier {path}",
+  "genericName": "Le nom accessible « {name} » n'est qu'un mot générique posé par un attribut. Le lecteur d'écran le dit, mais l'utilisateur ne sait toujours pas ce que fait ce {role}.",
+  "nameProhibited": "{attr} « {name} » est posé sur un élément de rôle « {role} », qui ne peut pas être nommé. Les lecteurs d'écran l'ignorent en général, donc le sens n'arrive jamais à l'utilisateur.",
+  "interactiveNotFocusable": "L'élément a le rôle « {role} » mais ne peut pas recevoir le focus clavier. Le lecteur d'écran l'annonce, mais un utilisateur au clavier ne peut jamais l'atteindre.",
+  "checkerLabelAttribute": "a {attr} : « {name} »",
+  "checkerRolePresent": "a le rôle « {role} »",
+  "hookHeadingChecker": "Ce que voit le vérificateur",
+  "hookHeadingReader": "Ce que dirait un lecteur d'écran (approximate, approximatif)",
+  "hookFix": "Correction",
+  "fixLabelInName": "Commencez le nom accessible par le texte visible, ou supprimez aria-label pour que le texte visible soit le nom.",
+  "fixAltFilenameDuplicate": "Décrivez ce que montre l'image, ou utilisez alt=\"\" quand le texte voisin le dit déjà.",
+  "fixGenericName": "Nommez ce que fait le contrôle, par exemple « Fermer la boîte de dialogue » ou « En savoir plus sur les tarifs ».",
+  "fixNameProhibited": "Donnez à l'élément un rôle qui peut être nommé (par exemple role=\"img\" pour une icône), ou mettez le texte dans le contenu, par exemple en texte masqué visuellement.",
+  "fixInteractiveNotFocusable": "Utilisez un button natif ou a[href], ou ajoutez tabindex=\"0\" et la gestion des touches Entrée et Espace.",
+  "hookSummary": "hexorcist : {possessed} résultats possédés dans {files} fichiers enregistrés",
+  "expectMismatch": "hexorcist : {path} contredit son nom ({kind}, {possessed} résultats possédés)"
 }

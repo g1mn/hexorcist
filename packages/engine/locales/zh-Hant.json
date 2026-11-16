@@ -11,6 +11,21 @@
   "nothingPossessed": "沒有被附身的項目。",
   "summary": "{files} 個檔案,{findings} 個發現,{possessed} 個被附身",
   "approximateNote": "朗讀文字是近似值(approximate),由角色和名稱產生,不是真實螢幕閱讀器的錄音。",
-  "usage": "用法:hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "無法檢查 {path}"
+  "usage": "用法:hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "無法檢查 {path}",
+  "genericName": "可存取名稱「{name}」只是透過屬性設定的通用詞。螢幕閱讀器會讀出來,但使用者仍然不知道這個 {role} 是做什麼的。",
+  "nameProhibited": "角色為「{role}」的元素不能被命名,卻設定了 {attr}「{name}」。螢幕閱讀器通常會忽略它,含義無法傳達給使用者。",
+  "interactiveNotFocusable": "該元素的角色是「{role}」,但無法取得鍵盤焦點。螢幕閱讀器會播報它,鍵盤使用者卻永遠無法到達。",
+  "checkerLabelAttribute": "有 {attr}:「{name}」",
+  "checkerRolePresent": "有角色「{role}」",
+  "hookHeadingChecker": "檢查器看到的",
+  "hookHeadingReader": "螢幕閱讀器會說的 (approximate,近似)",
+  "hookFix": "修正方法",
+  "fixLabelInName": "讓可存取名稱以可見文字開頭,或刪除 aria-label,讓可見文字成為名稱。",
+  "fixAltFilenameDuplicate": "描述圖片顯示的內容;如果旁邊的文字已經說明,請使用 alt=\"\"。",
+  "fixGenericName": "用控制項的作用來命名,例如「關閉對話框」或「閱讀價格詳情」。",
+  "fixNameProhibited": "給元素一個可以命名的角色(圖示可用 role=\"img\"),或把文字放進內容中,例如視覺隱藏文字。",
+  "fixInteractiveNotFocusable": "使用原生 button 或 a[href],或加入 tabindex=\"0\" 以及 Enter 和空白鍵的處理。",
+  "hookSummary": "hexorcist:已儲存的 {files} 個檔案中有 {possessed} 個被附身的發現",
+  "expectMismatch": "hexorcist:{path} 與其檔名矛盾({kind},{possessed} 個被附身的發現)"
 }

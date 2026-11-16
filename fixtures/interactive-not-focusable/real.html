@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>interactive-not-focusable: real</title></head>
+<body>
+  <main>
+    <div id="save" role="button" tabindex="0" onclick="save()">Save</div>
+    <a id="docs" href="/docs">Docs</a>
+    <div role="tablist" aria-label="Sections">
+      <div id="t1" role="tab" tabindex="0" aria-selected="true">Overview</div>
+      <div id="t2" role="tab" tabindex="-1" aria-selected="false">Usage</div>
+    </div>
+    <label><input id="agree" type="checkbox"> I agree to the terms</label>
+  </main>
+</body>
+</html>

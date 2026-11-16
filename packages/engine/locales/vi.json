@@ -11,6 +11,21 @@
   "nothingPossessed": "Không có gì bị ám.",
   "summary": "{files} tệp, {findings} phát hiện, {possessed} bị ám",
   "approximateNote": "Văn bản được đọc chỉ gần đúng (approximate). Nó được tạo từ vai trò và tên, không phải bản ghi của trình đọc màn hình thật.",
-  "usage": "Cách dùng: hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "Không thể kiểm tra {path}"
+  "usage": "Cách dùng: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "Không thể kiểm tra {path}",
+  "genericName": "Tên truy cập được \"{name}\" chỉ là một từ chung chung đặt bằng thuộc tính. Trình đọc màn hình đọc nó, nhưng người dùng vẫn không biết {role} này làm gì.",
+  "nameProhibited": "{attr} \"{name}\" được đặt trên phần tử có vai trò \"{role}\", vốn không được đặt tên. Trình đọc màn hình thường bỏ qua nó, nên ý nghĩa không bao giờ đến được người dùng.",
+  "interactiveNotFocusable": "Phần tử có vai trò \"{role}\" nhưng không nhận được tiêu điểm bàn phím. Trình đọc màn hình thông báo nó, nhưng người dùng bàn phím không bao giờ tới được.",
+  "checkerLabelAttribute": "có {attr}: \"{name}\"",
+  "checkerRolePresent": "có vai trò \"{role}\"",
+  "hookHeadingChecker": "Trình kiểm tra thấy",
+  "hookHeadingReader": "Trình đọc màn hình sẽ nói (approximate, gần đúng)",
+  "hookFix": "Cách sửa",
+  "fixLabelInName": "Bắt đầu tên truy cập được bằng văn bản hiển thị, hoặc bỏ aria-label để văn bản hiển thị làm tên.",
+  "fixAltFilenameDuplicate": "Mô tả nội dung hình ảnh, hoặc dùng alt=\"\" khi văn bản bên cạnh đã nói điều đó.",
+  "fixGenericName": "Đặt tên theo việc điều khiển này làm, ví dụ \"Đóng hộp thoại\" hoặc \"Đọc thêm về bảng giá\".",
+  "fixNameProhibited": "Cho phần tử một vai trò được phép đặt tên (ví dụ role=\"img\" cho biểu tượng), hoặc đưa văn bản vào nội dung, ví dụ văn bản ẩn về mặt thị giác.",
+  "fixInteractiveNotFocusable": "Dùng button gốc hoặc a[href], hoặc thêm tabindex=\"0\" và xử lý phím Enter và Space.",
+  "hookSummary": "hexorcist: {possessed} phát hiện bị ám trong {files} tệp đã lưu",
+  "expectMismatch": "hexorcist: {path} mâu thuẫn với tên của nó ({kind}, {possessed} phát hiện bị ám)"
 }

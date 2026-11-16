@@ -40,6 +40,15 @@ describe('cli', () => {
     const names = doc.files.map((/** @type {{file: string}} */ f) => f.file);
     expect(names).toEqual([...names].sort());
     expect(names).toContain('label-in-name/possessed.html');
+    const possessedFiles = names.filter((/** @type {string} */ n) => n.endsWith('/possessed.html'));
+    expect(possessedFiles).toEqual([
+      'alt-filename-duplicate/possessed.html',
+      'generic-name/possessed.html',
+      'interactive-not-focusable/possessed.html',
+      'label-in-name/possessed.html',
+      'name-prohibited/possessed.html',
+    ]);
+    expect(names.filter((/** @type {string} */ n) => n.endsWith('/real.html'))).toHaveLength(5);
     for (const f of doc.files) {
       const isPossessed = f.file.endsWith('possessed.html');
       expect(f.findings.length > 0, f.file).toBe(isPossessed || f.file === 'smoke.html');

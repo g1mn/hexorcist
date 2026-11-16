@@ -11,6 +11,21 @@
   "nothingPossessed": "没有被附身的项目。",
   "summary": "{files} 个文件,{findings} 个发现,{possessed} 个被附身",
   "approximateNote": "朗读文字是近似值(approximate),由角色和名称生成,不是真实屏幕阅读器的录音。",
-  "usage": "用法:hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "无法检查 {path}"
+  "usage": "用法:hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "无法检查 {path}",
+  "genericName": "可访问名称“{name}”只是通过属性设置的通用词。屏幕阅读器会读出来,但用户仍然不知道这个 {role} 是做什么的。",
+  "nameProhibited": "角色为“{role}”的元素不能被命名,却设置了 {attr}“{name}”。屏幕阅读器通常会忽略它,含义无法传达给用户。",
+  "interactiveNotFocusable": "该元素的角色是“{role}”,但无法获得键盘焦点。屏幕阅读器会播报它,键盘用户却永远无法到达。",
+  "checkerLabelAttribute": "有 {attr}:“{name}”",
+  "checkerRolePresent": "有角色“{role}”",
+  "hookHeadingChecker": "检查器看到的",
+  "hookHeadingReader": "屏幕阅读器会说的 (approximate,近似)",
+  "hookFix": "修复方法",
+  "fixLabelInName": "让可访问名称以可见文字开头,或删除 aria-label,让可见文字成为名称。",
+  "fixAltFilenameDuplicate": "描述图片显示的内容;如果旁边的文字已经说明,请使用 alt=\"\"。",
+  "fixGenericName": "用控件的作用来命名,例如“关闭对话框”或“阅读价格详情”。",
+  "fixNameProhibited": "给元素一个可以命名的角色(图标可用 role=\"img\"),或把文字放进内容中,例如视觉隐藏文字。",
+  "fixInteractiveNotFocusable": "使用原生 button 或 a[href],或添加 tabindex=\"0\" 以及 Enter 和空格键的处理。",
+  "hookSummary": "hexorcist:已保存的 {files} 个文件中有 {possessed} 个被附身的发现",
+  "expectMismatch": "hexorcist:{path} 与其文件名矛盾({kind},{possessed} 个被附身的发现)"
 }

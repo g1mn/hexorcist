@@ -11,6 +11,21 @@
   "nothingPossessed": "憑依されたものはありません。",
   "summary": "{files} ファイル、検出 {findings} 件、憑依 {possessed} 件",
   "approximateNote": "読み上げテキストは近似(approximate)です。役割と名前から作ったもので、実際のスクリーンリーダーの録音ではありません。",
-  "usage": "使い方: hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "{path} を検査できません"
+  "usage": "使い方: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "{path} を検査できません",
+  "genericName": "アクセシブルな名前「{name}」は属性で付けた一般的な単語にすぎません。スクリーンリーダーは読み上げますが、この {role} が何をするのかは伝わりません。",
+  "nameProhibited": "名前を付けられないロール「{role}」の要素に {attr}「{name}」が付いています。スクリーンリーダーは通常これを無視するため、意味がユーザーに届きません。",
+  "interactiveNotFocusable": "要素にロール「{role}」がありますが、キーボードフォーカスを受け取れません。スクリーンリーダーは読み上げますが、キーボードのユーザーはそこに到達できません。",
+  "checkerLabelAttribute": "{attr} あり:「{name}」",
+  "checkerRolePresent": "ロール「{role}」あり",
+  "hookHeadingChecker": "チェッカーの見え方",
+  "hookHeadingReader": "スクリーンリーダーの読み上げ (approximate、近似)",
+  "hookFix": "直し方",
+  "fixLabelInName": "アクセシブルな名前を表示テキストで始めるか、aria-label を削除して表示テキストを名前にしてください。",
+  "fixAltFilenameDuplicate": "画像の内容を説明するか、隣のテキストがすでに伝えている場合は alt=\"\" にしてください。",
+  "fixGenericName": "操作の内容を名前にしてください。例:「ダイアログを閉じる」「料金の詳細を読む」。",
+  "fixNameProhibited": "名前を付けられるロールにする(アイコンなら role=\"img\")か、テキストを内容として入れてください(例: 視覚的に隠したテキスト)。",
+  "fixInteractiveNotFocusable": "ネイティブの button か a[href] を使うか、tabindex=\"0\" と Enter・Space キーの処理を追加してください。",
+  "hookSummary": "hexorcist: 保存された {files} ファイルで憑依 {possessed} 件",
+  "expectMismatch": "hexorcist: {path} がファイル名と矛盾しています ({kind}、憑依 {possessed} 件)"
 }

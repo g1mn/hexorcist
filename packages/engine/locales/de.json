@@ -11,6 +11,21 @@
   "nothingPossessed": "Nichts besessen.",
   "summary": "{files} Dateien, {findings} Funde, {possessed} besessen",
   "approximateNote": "Der gesprochene Text ist ungefähr (approximate). Er wird aus Rolle und Name gebildet und ist keine Aufnahme eines echten Screenreaders.",
-  "usage": "Aufruf: hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "{path} kann nicht geprüft werden"
+  "usage": "Aufruf: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "{path} kann nicht geprüft werden",
+  "genericName": "Der zugängliche Name \"{name}\" ist nur ein allgemeines Wort aus einem Attribut. Der Screenreader sagt es, aber man weiß immer noch nicht, was dieses Element ({role}) tut.",
+  "nameProhibited": "{attr} \"{name}\" steht auf einem Element mit der Rolle \"{role}\", die keinen Namen haben darf. Screenreader ignorieren ihn meist, daher kommt die Bedeutung nie an.",
+  "interactiveNotFocusable": "Das Element hat die Rolle \"{role}\", kann aber keinen Tastaturfokus bekommen. Der Screenreader kündigt es an, aber per Tastatur ist es nie erreichbar.",
+  "checkerLabelAttribute": "hat {attr}: \"{name}\"",
+  "checkerRolePresent": "hat die Rolle \"{role}\"",
+  "hookHeadingChecker": "Das sieht der Prüfer",
+  "hookHeadingReader": "Das würde ein Screenreader sagen (approximate, ungefähr)",
+  "hookFix": "Behebung",
+  "fixLabelInName": "Beginnen Sie den zugänglichen Namen mit dem sichtbaren Text, oder entfernen Sie aria-label, damit der sichtbare Text der Name ist.",
+  "fixAltFilenameDuplicate": "Beschreiben Sie, was das Bild zeigt, oder verwenden Sie alt=\"\", wenn der Text daneben es schon sagt.",
+  "fixGenericName": "Benennen Sie, was das Bedienelement tut, zum Beispiel \"Dialog schließen\" oder \"Mehr über Preise lesen\".",
+  "fixNameProhibited": "Geben Sie dem Element eine Rolle, die einen Namen haben darf (zum Beispiel role=\"img\" für ein Symbol), oder setzen Sie den Text in den Inhalt, etwa als visuell versteckten Text.",
+  "fixInteractiveNotFocusable": "Verwenden Sie ein natives button oder a[href], oder ergänzen Sie tabindex=\"0\" und Tastaturbehandlung für Enter und Leertaste.",
+  "hookSummary": "hexorcist: {possessed} besessene Funde in {files} gespeicherten Dateien",
+  "expectMismatch": "hexorcist: {path} widerspricht seinem Namen ({kind}, {possessed} besessene Funde)"
 }

@@ -36,6 +36,73 @@ export function roleOf(el) {
   return getRole(el) ?? '';
 }
 
+// HTML-AAM implicit roles that dom-accessibility-api 0.7 leaves as null.
+/** @type {Record<string, string>} */
+const IMPLICIT_FALLBACK = {
+  div: 'generic', span: 'generic', a: 'generic', b: 'generic', i: 'generic', u: 'generic',
+  s: 'generic', small: 'generic', bdi: 'generic', bdo: 'generic', data: 'generic',
+  pre: 'generic', q: 'generic', samp: 'generic',
+  code: 'code', del: 'deletion', em: 'emphasis', ins: 'insertion', p: 'paragraph',
+  strong: 'strong', sub: 'subscript', sup: 'superscript', caption: 'caption',
+};
+
+/**
+ * Role from `getRole`, with HTML-AAM implicit roles filled in where
+ * `getRole` returns null (for example `generic` for `span`).
+ * @param {Element} el
+ * @returns {string}
+ */
+export function effectiveRole(el) {
+  const r = getRole(el);
+  if (r) return r;
+  return IMPLICIT_FALLBACK[el.localName] ?? '';
+}
+
+/**
+ * Words of a string for label comparison: NFKC, lowercase, then maximal runs
+ * of letters, marks and digits. Everything else is a separator.
+ * @param {string} s
+ * @returns {string[]}
+ */
+export function wordsOf(s) {
+  return s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+}
+
+/**
+ * True when `needle` occurs in `hay` as a contiguous run of whole words.
+ * @param {string[]} hay
+ * @param {string[]} needle
+ * @returns {boolean}
+ */
+export function containsWords(hay, needle) {
+  if (needle.length === 0) return true;
+  outer: for (let i = 0; i + needle.length <= hay.length; i++) {
+    for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer;
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Parse a tabindex attribute. Returns null when absent or not an integer.
+ * @param {Element} el
+ * @returns {number | null}
+ */
+export function tabIndexOf(el) {
+  const v = el.getAttribute('tabindex');
+  if (v === null || !/^\s*[+-]?\d+\s*$/.test(v)) return null;
+  return parseInt(v, 10);
+}
+
+/**
+ * First token of the role attribute, lowercased, or "".
+ * @param {Element} el
+ * @returns {string}
+ */
+export function explicitRole(el) {
+  return (el.getAttribute('role') ?? '').trim().split(/\s+/)[0].toLowerCase();
+}
+
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'IMG', 'SVG', 'PICTURE', 'CANVAS', 'VIDEO', 'AUDIO']);
 
 /**

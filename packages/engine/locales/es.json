@@ -11,6 +11,21 @@
   "nothingPossessed": "Nada poseído.",
   "summary": "{files} archivos, {findings} hallazgos, {possessed} poseídos",
   "approximateNote": "El texto hablado es aproximado (approximate). Se construye con el rol y el nombre, no es una grabación de un lector de pantalla real.",
-  "usage": "Uso: hexorcist check <file|dir> [--json] [--lang <code>]",
-  "errRead": "No se puede comprobar {path}"
+  "usage": "Uso: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "errRead": "No se puede comprobar {path}",
+  "genericName": "El nombre accesible \"{name}\" es solo una palabra genérica puesta con un atributo. El lector de pantalla la dice, pero la persona sigue sin saber qué hace este {role}.",
+  "nameProhibited": "{attr} \"{name}\" está en un elemento con rol \"{role}\", que no admite nombre. Los lectores de pantalla suelen ignorarlo, así que el significado nunca llega a la persona.",
+  "interactiveNotFocusable": "El elemento tiene el rol \"{role}\" pero no puede recibir el foco del teclado. El lector de pantalla lo anuncia, pero quien usa teclado nunca puede llegar a él.",
+  "checkerLabelAttribute": "tiene {attr}: \"{name}\"",
+  "checkerRolePresent": "tiene el rol \"{role}\"",
+  "hookHeadingChecker": "Lo que ve el verificador",
+  "hookHeadingReader": "Lo que diría un lector de pantalla (approximate, aproximado)",
+  "hookFix": "Cómo corregirlo",
+  "fixLabelInName": "Empieza el nombre accesible con el texto visible, o quita aria-label y deja que el texto visible sea el nombre.",
+  "fixAltFilenameDuplicate": "Describe lo que muestra la imagen, o usa alt=\"\" cuando el texto de al lado ya lo dice.",
+  "fixGenericName": "Nombra lo que hace el control, por ejemplo \"Cerrar diálogo\" o \"Leer más sobre precios\".",
+  "fixNameProhibited": "Da al elemento un rol que admita nombre (por ejemplo role=\"img\" para un icono), o pon el texto en el contenido, por ejemplo como texto visualmente oculto.",
+  "fixInteractiveNotFocusable": "Usa un button nativo o a[href], o añade tabindex=\"0\" y manejo de teclado para Enter y Espacio.",
+  "hookSummary": "hexorcist: {possessed} hallazgos poseídos en {files} archivos guardados",
+  "expectMismatch": "hexorcist: {path} contradice su nombre ({kind}, {possessed} hallazgos poseídos)"
 }
