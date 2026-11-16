@@ -8,7 +8,7 @@ Example: `<button aria-label="Send">Submit</button>` is announced "Send, button"
 ## Expected behavior
 1. WHEN an element with visible text has an `aria-label` or `aria-labelledby` name that does not contain the visible text, THE SYSTEM SHALL report a finding with rule `label-in-name`, wcag `2.5.3`, verdict `possessed`.
 2. THE finding SHALL show `checkerSees` (a name is present) and `readerSays` (approximate `<name>, <role>`).
-3. Comparison SHALL ignore case, surrounding whitespace and repeated whitespace.
+3. Comparison SHALL ignore case, whitespace and punctuation, and SHALL compare whole words: the name contains the visible text when the visible words appear in the name as a contiguous run of whole words (defined in design.md, "Contains").
 
 ## Unchanged behavior
 1. Names that contain the visible text (visible "Submit", name "Submit order") are not flagged.

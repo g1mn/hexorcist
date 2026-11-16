@@ -1,4 +1,4 @@
-import { accessibleName, isHidden, normalize, roleOf, selectorOf, visibleText } from '../a11y.js';
+import { accessibleName, containsWords, isHidden, roleOf, selectorOf, visibleText, wordsOf } from '../a11y.js';
 import { approximateSpeech } from '../speech.js';
 
 /** @typedef {import('./types.js').RawFinding} RawFinding */
@@ -36,9 +36,10 @@ export default {
       if (!ROLES.has(roleOf(el))) continue;
       if (!hasAuthorName(el)) continue;
       const visible = visibleText(el);
-      if (visible === '') continue;
+      const visibleWords = wordsOf(visible);
+      if (visibleWords.length === 0) continue;
       const name = accessibleName(el);
-      if (normalize(name).includes(normalize(visible))) continue;
+      if (containsWords(wordsOf(name), visibleWords)) continue;
       findings.push({
         rule: 'label-in-name',
         wcag: '2.5.3',

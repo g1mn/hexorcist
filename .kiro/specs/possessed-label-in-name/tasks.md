@@ -7,3 +7,4 @@
 - [x] 5. Test: icon-only control not flagged (Unchanged 2)
 - [x] 6. Test: no author-supplied name not flagged (Unchanged 3)
 - [x] 7. Test: `aria-hidden` content not flagged (Unchanged 4)
+- [x] 8. Whole-word, punctuation-insensitive "contains" (Expected 3), checked by property 1 in `test/properties.test.js`

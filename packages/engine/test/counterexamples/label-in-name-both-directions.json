@@ -1,0 +1,13 @@
+{
+  "property": "label-in-name-both-directions",
+  "seed": 20261113,
+  "path": "5:0:0:0:0:1:1:2:1:1:1:1:1:1",
+  "counterexample": {
+    "visible": { "words": ["a"], "cases": ["lower"], "seps": [" "], "lead": "", "trail": "…" },
+    "name": { "words": ["a", "8"], "cases": ["lower", "lower"], "seps": [" ", " "], "lead": "", "trail": "" }
+  },
+  "html": "<button aria-label=\"a 8\">a…</button>",
+  "expectedFlagged": false,
+  "actualFlagged": true,
+  "whatWasWrong": "label-in-name compared raw lowercased substrings, so the trailing ellipsis in the visible text \"a…\" made it look absent from the name \"a 8\"; the rule now compares whole words with punctuation removed."
+}
