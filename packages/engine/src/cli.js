@@ -1,7 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { collectHtmlFiles } from './files.js';
 import { checkHtml } from './runner.js';
 import { createTranslator } from './i18n.js';
+import { runExpect, runJudge } from './hooks.js';
 
 export const VERSION = '0.1.0';
 
@@ -9,6 +11,7 @@ export const VERSION = '0.1.0';
  * @typedef {object} IO
  * @property {(s: string) => void} out
  * @property {(s: string) => void} err
+ * @property {() => string} [stdin] reads all of STDIN (hook modes only)
  */
 
 /**
@@ -69,12 +72,86 @@ function textReport(files, summary, t) {
 }
 
 /**
+ * Build the JSON report for `check --json`.
+ * @param {{ file: string, findings: import('./runner.js').Finding[] }[]} files
+ */
+export function buildReport(files) {
+  const findings = files.reduce((n, f) => n + f.findings.length, 0);
+  const possessed = files.reduce(
+    (n, f) => n + f.findings.filter((x) => x.verdict === 'possessed').length,
+    0,
+  );
+  return {
+    tool: 'hexorcist',
+    version: VERSION,
+    approximate: /** @type {true} */ (true),
+    files,
+    summary: { files: files.length, findings, possessed },
+  };
+}
+
+/**
+ * Parse `hook <mode>` arguments. Never throws.
+ * @param {string[]} argv arguments after "hook"
+ * @returns {{ mode?: string, root?: string, all: boolean, lang?: string, error?: string }}
+ */
+export function parseHookArgs(argv) {
+  /** @type {{ mode?: string, root?: string, all: boolean, lang?: string, error?: string }} */
+  const r = { all: false };
+  /** @type {string[]} */
+  const positional = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--all') r.all = true;
+    else if (a === '--root' || a === '--lang') {
+      if (i + 1 >= argv.length) r.error = `missing value for ${a}`;
+      else if (a === '--root') r.root = argv[++i];
+      else r.lang = argv[++i];
+    } else if (a.startsWith('--root=')) r.root = a.slice('--root='.length);
+    else if (a.startsWith('--lang=')) r.lang = a.slice('--lang='.length);
+    else if (a.startsWith('--')) r.error = `unknown option ${a}`;
+    else positional.push(a);
+  }
+  r.mode = positional[0];
+  if (!r.error) {
+    if (positional.length !== 1 || (r.mode !== 'judge' && r.mode !== 'expect')) {
+      r.error = 'expected "hook judge" or "hook expect"';
+    } else if (r.all && r.mode !== 'expect') r.error = '--all is only valid for "hook expect"';
+  }
+  return r;
+}
+
+/**
+ * Run a hook mode. Returns the exit code.
+ * @param {string[]} argv arguments after "hook"
+ * @param {IO} io
+ * @returns {number}
+ */
+function runHook(argv, io) {
+  const args = parseHookArgs(argv);
+  const t = createTranslator(args.lang);
+  if (args.error) {
+    io.err(`hexorcist: ${args.error}\n${t('usage')}\n`);
+    return 2;
+  }
+  const root = path.resolve(args.root ?? process.cwd());
+  if (!existsSync(root)) {
+    io.err(`hexorcist: ${t('errRead', { path: root })}\n`);
+    return 2;
+  }
+  const stdin = io.stdin ? io.stdin() : '';
+  if (args.mode === 'judge') return runJudge({ root, stdin, t, io });
+  return runExpect({ root, stdin, all: args.all, t, io });
+}
+
+/**
  * Run the CLI. Returns the exit code.
  * @param {string[]} argv arguments after the program name
  * @param {IO} io
  * @returns {number}
  */
 export function run(argv, io) {
+  if (argv[0] === 'hook') return runHook(argv.slice(1), io);
   const args = parseArgs(argv);
   const t = createTranslator(args.lang);
   if (args.error) {
@@ -93,16 +170,12 @@ export function run(argv, io) {
     io.err(`hexorcist: ${t('errRead', { path: target })} (${msg})\n`);
     return 2;
   }
-  const findings = files.reduce((n, f) => n + f.findings.length, 0);
-  const possessed = files.reduce(
-    (n, f) => n + f.findings.filter((x) => x.verdict === 'possessed').length,
-    0,
-  );
-  const summary = { files: files.length, findings, possessed };
+  const report = buildReport(files);
+  const summary = report.summary;
   if (args.json) {
-    io.out(JSON.stringify({ tool: 'hexorcist', version: VERSION, approximate: true, files, summary }) + '\n');
+    io.out(JSON.stringify(report) + '\n');
   } else {
     io.out(textReport(files, summary, t));
   }
-  return possessed > 0 ? 1 : 0;
+  return summary.possessed > 0 ? 1 : 0;
 }

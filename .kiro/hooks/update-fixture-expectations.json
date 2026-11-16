@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "update-fixture-expectations",
+      "description": "Update fixtures/expected.json when a fixture page is created, and fail when a fixture contradicts its name.",
+      "trigger": "PostFileCreate",
+      "matcher": "fixtures/.+\\.html$",
+      "action": {
+        "type": "command",
+        "command": "node packages/engine/bin/hexorcist.js hook expect"
+      },
+      "timeout": 60
+    }
+  ]
+}

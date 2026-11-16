@@ -1,0 +1,69 @@
+{
+  "fixtures/alt-filename-duplicate/possessed.html": {
+    "kind": "possessed",
+    "possessed": 5,
+    "rules": [
+      "alt-filename-duplicate"
+    ]
+  },
+  "fixtures/alt-filename-duplicate/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
+  "fixtures/generic-name/possessed.html": {
+    "kind": "possessed",
+    "possessed": 6,
+    "rules": [
+      "generic-name"
+    ]
+  },
+  "fixtures/generic-name/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
+  "fixtures/interactive-not-focusable/possessed.html": {
+    "kind": "possessed",
+    "possessed": 5,
+    "rules": [
+      "interactive-not-focusable"
+    ]
+  },
+  "fixtures/interactive-not-focusable/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
+  "fixtures/label-in-name/possessed.html": {
+    "kind": "possessed",
+    "possessed": 4,
+    "rules": [
+      "label-in-name"
+    ]
+  },
+  "fixtures/label-in-name/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
+  "fixtures/name-prohibited/possessed.html": {
+    "kind": "possessed",
+    "possessed": 4,
+    "rules": [
+      "name-prohibited"
+    ]
+  },
+  "fixtures/name-prohibited/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
+  "fixtures/smoke.html": {
+    "kind": "other",
+    "possessed": 1,
+    "rules": [
+      "label-in-name"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"hook_event_name":"PostFileSave","session_id":"test","tool_name":"fs_write","tool_input":{"path":"site/checkout.html","text":"..."}}
