@@ -35,7 +35,22 @@ name. It is always labelled as approximate.
 
 Now:
 - Rule engine with a CLI: `hexorcist check <file|dir> [--json] [--lang <code>]`.
-- Rules: `label-in-name`, `alt-filename-duplicate`.
+- Twelve rules, frozen for the benchmark. Each row: what the checker sees, against what a screen reader would say (approximate).
+
+| Rule id | WCAG | Checker sees / reader says |
+| --- | --- | --- |
+| `label-in-name` | 2.5.3 | has an accessible name / says a name that lacks the visible text |
+| `alt-filename-duplicate` | 1.1.1 | has `alt` / says a file name, a generic word or the text twice |
+| `generic-name` | 2.4.4 | has a name / says only "button" or "click here" |
+| `name-prohibited` | 4.1.2 | has `aria-label` / ignores it on a role that cannot be named |
+| `interactive-not-focusable` | 2.1.1 | has a widget role / announces it, but Tab never lands on it |
+| `hidden-visible-content` | 1.3.1 | `aria-hidden="true"` hides decoration / skips visible text and links |
+| `interactive-tabindex-removed` | 2.1.1 | valid `tabindex` / control is out of the tab order |
+| `presentational-image-alt` | 1.1.1 | `img` has `alt` / says nothing, the role drops the `alt` |
+| `role-strips-semantics` | 1.3.1 | valid role / loses heading, list, table or landmark meaning |
+| `broken-idref` | 1.3.1 | has `aria-labelledby`, `label[for]` / gets no name from a missing id |
+| `lang-mismatch` | 3.1.1, 3.1.2 | well-formed `lang` / reads the text with the wrong voice |
+| `symbol-only-name` | 4.1.2 | non-empty name / says a symbol name or only the role |
 
 Later:
 - Kiro hooks that run the check on save and block a commit while the last check failed.

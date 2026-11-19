@@ -22,3 +22,6 @@
 - [x] 20. Property 2: no false alarms on correct markup, order independence, MCP `checkHtml` agrees with the engine
 - [x] 21. MCP server `hexorcist-judge` with tool `check_html` (`packages/mcp/`), MCP tests
 - [ ] 22. `.kiro/settings/mcp.json` for `hexorcist-judge` (writing under `.kiro/settings/` was blocked for the agent in b02; add it by hand)
+- [x] 23. Rules `hidden-visible-content` and `interactive-tabindex-removed` (rules 6 and 7) — see bugfix spec `possessed-field-patterns`, blocks 6 and 7
+- [x] 24. Rules `presentational-image-alt`, `role-strips-semantics`, `broken-idref`, `lang-mismatch`, `symbol-only-name` (rules 8 to 12) — blocks 8 to 12
+- [x] 25. Engine at twelve rules, frozen for the benchmark; properties `never-throws-well-formed` and `non-semantic-invariance`
