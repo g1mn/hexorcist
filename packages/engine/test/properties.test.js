@@ -113,7 +113,7 @@ function labelInNameCase(visible, name) {
   return { html, flagged, expected: !oracleContains(name.words, visible.words) };
 }
 
-describe('property: label-in-name both directions', () => {
+describe('label-in-name both directions', () => {
   it('regression: saved counterexample (punctuation in visible text)', () => {
     const saved = JSON.parse(
       readFileSync(new URL('./counterexamples/label-in-name-both-directions.json', import.meta.url), 'utf8'),
@@ -132,7 +132,7 @@ describe('property: label-in-name both directions', () => {
     expect(flag('<button aria-label="Next page">→</button>')).toBe(false);
   });
 
-  it('flags exactly when the name does not contain the visible words', () => {
+  it('property: label-in-name-both-directions', () => {
     fc.assert(
       fc.property(pairArb, ({ visible, name }) => {
         const r = labelInNameCase(visible, name);
@@ -214,8 +214,8 @@ const pageArb = fc.array(componentArb, { minLength: 1, maxLength: 8 }).chain((co
   });
 });
 
-describe('property: correct markup', () => {
-  it('reports nothing possessed, shuffling changes nothing, and checkHtml over MCP agrees', () => {
+describe('correct markup', () => {
+  it('property: no-false-alarms-order-independent', () => {
     fc.assert(
       fc.property(pageArb, ({ parts, order }) => {
         const html = page(parts);
@@ -227,6 +227,130 @@ describe('property: correct markup', () => {
         const viaMcp = mcpCheckHtml(html);
         if (viaMcp.isError) throw new Error(viaMcp.message);
         expect(findingSet(viaMcp.report.files.flatMap((f) => f.findings)), html).toEqual(findingSet(a));
+      }),
+      SETTINGS,
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Property 3: aria-hidden on visible content.
+// ---------------------------------------------------------------------------
+
+const FRAG_WORDS = ['Home', 'Pricing', 'Save', 'Docs', 'Contact', 'Read', 'order', '42', '2024', '저장', '保存', 'メニュー', 'Привет'];
+const SYMBOLS = ['×', '☰', '›', '⋮', '…', '★', '→', '✓', '•'];
+
+/**
+ * @typedef {{ tag: 'span' | 'i' | 'svg', symbol: string }} Icon
+ * @typedef {{ kind: 'container', tag: string, children: Frag[] }
+ *   | { kind: 'p', words: string[] }
+ *   | { kind: 'link', words: string[], removed: boolean, icon: Icon | null }
+ *   | { kind: 'button', words: string[], icon: Icon | null }
+ *   | { kind: 'iconButton', label: string, icon: Icon }
+ *   | { kind: 'vhPair', words: string[] }} Frag
+ */
+
+const fragWordsArb = fc.array(fc.constantFrom(...FRAG_WORDS), { minLength: 1, maxLength: 3 });
+/** @type {fc.Arbitrary<Icon>} */
+const iconArb = fc.record({ tag: fc.constantFrom('span', 'i', 'svg'), symbol: fc.constantFrom(...SYMBOLS) });
+
+/** @type {fc.Arbitrary<Frag>} */
+const leafArb = fc.oneof(
+  fc.record({ kind: fc.constant(/** @type {const} */ ('p')), words: fragWordsArb }),
+  fc.record({
+    kind: fc.constant(/** @type {const} */ ('link')),
+    words: fragWordsArb,
+    removed: fc.boolean(),
+    icon: fc.option(iconArb, { nil: null }),
+  }),
+  fc.record({ kind: fc.constant(/** @type {const} */ ('button')), words: fragWordsArb, icon: fc.option(iconArb, { nil: null }) }),
+  fc.record({ kind: fc.constant(/** @type {const} */ ('iconButton')), label: fc.constantFrom('Close', 'Menu', 'Next', 'More options'), icon: iconArb }),
+  fc.record({ kind: fc.constant(/** @type {const} */ ('vhPair')), words: fragWordsArb }),
+);
+
+const { frag: fragArb } = fc.letrec((tie) => ({
+  frag: fc.oneof(
+    { depthSize: 'small', withCrossShrink: true },
+    leafArb,
+    fc.record({
+      kind: fc.constant(/** @type {const} */ ('container')),
+      tag: fc.constantFrom('div', 'section', 'nav', 'header'),
+      children: fc.array(/** @type {fc.Arbitrary<Frag>} */ (tie('frag')), { minLength: 1, maxLength: 3 }),
+    }),
+  ),
+}));
+
+/**
+ * Render fragments. Every candidate node gets an id `n<i>`; ids do not depend
+ * on the target. The target gets `aria-hidden="true"`.
+ * @param {Frag[]} frags
+ * @param {string | null} target
+ * @returns {{ html: string, visible: string[], icons: string[] }}
+ */
+function renderFrags(frags, target) {
+  let next = 0;
+  /** @type {string[]} */
+  const visible = [];
+  /** @type {string[]} */
+  const icons = [];
+  /** @param {string} id */
+  const attrs = (id) => `id="${id}"${id === target ? ' aria-hidden="true"' : ''}`;
+  /** @param {Icon} icon */
+  const renderIcon = (icon) => {
+    const id = `n${next++}`;
+    icons.push(id);
+    if (icon.tag === 'svg') return `<svg ${attrs(id)} width="9" height="9"><title>icon</title><text>${esc(icon.symbol)}</text></svg>`;
+    return `<${icon.tag} ${attrs(id)}>${esc(icon.symbol)}</${icon.tag}>`;
+  };
+  /** @param {Frag} f @returns {string} */
+  const render = (f) => {
+    const id = `n${next++}`;
+    visible.push(id);
+    switch (f.kind) {
+      case 'container':
+        return `<${f.tag} ${attrs(id)}>${f.children.map(render).join('')}</${f.tag}>`;
+      case 'p':
+        return `<p ${attrs(id)}>${esc(f.words.join(' '))}</p>`;
+      case 'link': {
+        const icon = f.icon ? ` ${renderIcon(f.icon)}` : '';
+        return `<a ${attrs(id)} href="/${id}"${f.removed ? ' tabindex="-1"' : ''}>${esc(f.words.join(' '))}${icon}</a>`;
+      }
+      case 'button': {
+        const icon = f.icon ? ` ${renderIcon(f.icon)}` : '';
+        return `<button ${attrs(id)} type="button">${esc(f.words.join(' '))}${icon}</button>`;
+      }
+      case 'iconButton':
+        return `<button ${attrs(id)} type="button" aria-label="${esc(f.label)}">${renderIcon(f.icon)}</button>`;
+      default:
+        return `<span ${attrs(id)}><span aria-hidden="true">${esc(f.words.join(' '))} ★</span>`
+          + `<span class="visually-hidden">${esc(f.words.join(' '))} stars</span></span>`;
+    }
+  };
+  const html = page(frags.map(render));
+  return { html, visible, icons };
+}
+
+/** Fragments that always hold one icon in a named control, plus a choice. */
+const ariaHiddenCaseArb = fc.record({
+  frags: fc.array(fragArb, { minLength: 1, maxLength: 4 }),
+  named: fc.record({ kind: fc.constant(/** @type {const} */ ('iconButton')), label: fc.constantFrom('Close', 'Menu'), icon: iconArb }),
+  hideIcon: fc.boolean(),
+  pick: fc.nat(),
+});
+
+describe('aria-hidden on visible content', () => {
+  it('property: aria-hidden-visible-content', () => {
+    fc.assert(
+      fc.property(ariaHiddenCaseArb, ({ frags, named, hideIcon, pick }) => {
+        const all = [...frags, named];
+        const ids = renderFrags(all, null);
+        const pool = hideIcon ? ids.icons : ids.visible;
+        const target = pool[pick % pool.length];
+        const { html } = renderFrags(all, target);
+        const hits = checkHtml(html).filter(
+          (f) => f.rule === 'hidden-visible-content' && f.selector.endsWith(`#${target}`),
+        );
+        expect(hits.length, html).toBe(hideIcon ? 0 : 1);
       }),
       SETTINGS,
     );
