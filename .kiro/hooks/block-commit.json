@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "block-commit",
+      "description": "Block git commit while the last Hexorcist judgement (.hexorcist/last-check.json) found a possessed accessibility fix.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "node packages/engine/bin/hexorcist.js hook gate"
+      },
+      "timeout": 30
+    }
+  ]
+}

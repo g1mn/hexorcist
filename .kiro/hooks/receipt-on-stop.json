@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "receipt-on-stop",
+      "description": "When the agent stops, write a receipt in .hexorcist/receipts/ with the git HEAD, the rule hashes and the last check summary.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "node packages/engine/bin/hexorcist.js hook receipt"
+      },
+      "timeout": 30
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "hooks": [
     {
       "name": "judge-on-save",
-      "description": "Check a saved HTML page with Hexorcist and report possessed accessibility fixes back to the agent.",
+      "description": "Check a saved HTML page (or the changed files) with Hexorcist, write .hexorcist/last-check.json and report possessed accessibility fixes back to the agent.",
       "trigger": "PostFileSave",
       "matcher": "\\.(html|htm)$",
       "action": {
