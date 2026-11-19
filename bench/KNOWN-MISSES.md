@@ -21,4 +21,6 @@ The two `CMP08`/`CMP19` tabindex items and the listbox item may be generator lab
 
 - Types where the control edit targets another kind of element than the possessed edit (`hidden-visible-content`, `interactive-tabindex-removed`, `role-strips-semantics` when no list exists) compare different elements; see the design.
 - `broken-idref` uses `aria-describedby` only. An earlier draft also used `aria-labelledby` on the control; that replaced a visible name and the engine rightly flagged the control (`label-in-name`), so the control itself was wrong. This was fixed in the generator before the committed run.
+- The first engine run on the full set, before the generator fixes, gave variants TP 226, FP 8, FN 14, TN 232. The 8 false positives were all `label-in-name` on `broken-idref` real pages. The holdout gave 0/40 in that run.
+- A third generator change was made after that run: `interactive-not-focusable` candidates were narrowed to elements with no children. The published variants numbers (236/0/4/240) were measured after these generator changes.
 - The generator's own rendering check (`isRendered` in `bench/gen/lib.js`) knows common hiding classes. An earlier draft did not, and put possessed edits inside hidden Bootstrap modals and dropdowns, which the engine correctly ignored.
