@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>hidden-visible-content: possessed</title></head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <!-- The visible desktop navigation, hidden from screen readers and taken out of the tab order. -->
+      <ul id="desktop-nav" aria-hidden="true">
+        <li><a href="/" tabindex="-1">Home</a></li>
+        <li><a href="/products" tabindex="-1">Products</a></li>
+        <li><a href="/pricing" tabindex="-1">Pricing</a></li>
+        <li><a href="/docs" tabindex="-1">Docs</a></li>
+        <li><a href="/blog" tabindex="-1">Blog</a></li>
+        <li><a href="/about" tabindex="-1">About</a></li>
+        <li><a href="/contact" tabindex="-1">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Checkout</h1>
+    <p id="notice" aria-hidden="true">Prices include VAT. Shipping is free for orders over 50 euros.</p>
+    <div class="rating">
+      <span id="stars" aria-hidden="true">4.5 ★★★★☆</span>
+    </div>
+    <div id="promo" aria-hidden="true">
+      <p>Get 10% off your next order.</p>
+      <button type="button">Subscribe</button>
+      <button type="button">No thanks</button>
+    </div>
+  </main>
+</body>
+</html>

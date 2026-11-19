@@ -34,7 +34,7 @@ export function checkHtml(html, options = {}) {
         selector: f.selector,
         visibleText: f.visibleText,
         checkerSees: t(f.checkerKey, f.params),
-        readerSays: f.readerSays,
+        readerSays: f.readerKey ? t(f.readerKey, f.params) : f.readerSays,
         message: t(f.messageKey, f.params),
       });
     }

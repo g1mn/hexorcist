@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>interactive-tabindex-removed: real</title></head>
+<body>
+  <a id="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main">
+      <ul id="desktop-nav">
+        <li><a id="nav-home" href="/">Home</a></li>
+        <li><a id="nav-pricing" href="/pricing">Pricing</a></li>
+        <li><a id="nav-docs" href="/docs">Docs</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <!-- A programmatic focus target, not a control. -->
+    <h1 id="main" tabindex="-1">Newsletter</h1>
+    <form action="/subscribe">
+      <label>Email <input id="email" type="email" name="email"></label>
+      <button id="save" type="submit">Subscribe</button>
+      <button id="later" type="button" disabled tabindex="-1">Remind me later</button>
+    </form>
+    <div role="toolbar" aria-label="Format">
+      <button id="bold" type="button" tabindex="0">Bold</button>
+      <button id="italic" type="button" tabindex="-1">Italic</button>
+    </div>
+  </main>
+</body>
+</html>

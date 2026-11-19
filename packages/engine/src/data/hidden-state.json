@@ -1,0 +1,13 @@
+{
+  "hiddenState": [
+    { "class": "d-none" },
+    { "class": "hidden" },
+    { "class": "is-hidden" },
+    { "class": "collapse", "unless": "show" },
+    { "class": "carousel-item", "unless": "active" },
+    { "class": "tab-pane", "unless": "active" },
+    { "class": "modal", "unless": "show" },
+    { "class": "dropdown-menu", "unless": "show" }
+  ],
+  "visuallyHidden": ["sr-only", "visually-hidden", "visuallyhidden", "screen-reader-text", "screenreader-only"]
+}

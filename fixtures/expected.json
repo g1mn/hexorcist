@@ -23,6 +23,19 @@
     "possessed": 0,
     "rules": []
   },
+  "fixtures/hidden-visible-content/possessed.html": {
+    "kind": "possessed",
+    "possessed": 11,
+    "rules": [
+      "hidden-visible-content",
+      "interactive-tabindex-removed"
+    ]
+  },
+  "fixtures/hidden-visible-content/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
   "fixtures/interactive-not-focusable/possessed.html": {
     "kind": "possessed",
     "possessed": 5,
@@ -31,6 +44,19 @@
     ]
   },
   "fixtures/interactive-not-focusable/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
+  "fixtures/interactive-tabindex-removed/possessed.html": {
+    "kind": "possessed",
+    "possessed": 7,
+    "rules": [
+      "hidden-visible-content",
+      "interactive-tabindex-removed"
+    ]
+  },
+  "fixtures/interactive-tabindex-removed/real.html": {
     "kind": "real",
     "possessed": 0,
     "rules": []

@@ -1,7 +1,7 @@
 import { accessibleName, explicitRole, isHidden, selectorOf, tabIndexOf, visibleText } from '../a11y.js';
 import { approximateSpeech } from '../speech.js';
 
-/** @typedef {import('./types.js').RawFinding} RawFinding */
+/** @typedef {import('./_types.js').RawFinding} RawFinding */
 
 const ROLES = new Set(['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem']);
 const CONTAINERS = '[role~="tablist"], [role~="menu"], [role~="menubar"], [role~="radiogroup"], '

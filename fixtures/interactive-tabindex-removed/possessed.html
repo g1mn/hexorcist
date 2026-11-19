@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>interactive-tabindex-removed: possessed</title></head>
+<body>
+  <a id="skip" href="#main" tabindex="-1">Skip to content</a>
+  <header>
+    <nav aria-label="Main">
+      <!-- The visible desktop navigation, hidden from screen readers and taken out of the tab order. -->
+      <ul id="desktop-nav" aria-hidden="true">
+        <li><a id="nav-home" href="/" tabindex="-1">Home</a></li>
+        <li><a id="nav-pricing" href="/pricing" tabindex="-1">Pricing</a></li>
+        <li><a id="nav-docs" href="/docs" tabindex="-1">Docs</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Newsletter</h1>
+    <form action="/subscribe">
+      <label>Email <input id="email" type="email" name="email" tabindex="-1"></label>
+      <button id="save" type="submit" tabindex="-1">Subscribe</button>
+    </form>
+  </main>
+</body>
+</html>

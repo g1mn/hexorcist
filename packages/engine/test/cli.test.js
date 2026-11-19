@@ -44,11 +44,13 @@ describe('cli', () => {
     expect(possessedFiles).toEqual([
       'alt-filename-duplicate/possessed.html',
       'generic-name/possessed.html',
+      'hidden-visible-content/possessed.html',
       'interactive-not-focusable/possessed.html',
+      'interactive-tabindex-removed/possessed.html',
       'label-in-name/possessed.html',
       'name-prohibited/possessed.html',
     ]);
-    expect(names.filter((/** @type {string} */ n) => n.endsWith('/real.html'))).toHaveLength(5);
+    expect(names.filter((/** @type {string} */ n) => n.endsWith('/real.html'))).toHaveLength(7);
     for (const f of doc.files) {
       const isPossessed = f.file.endsWith('possessed.html');
       expect(f.findings.length > 0, f.file).toBe(isPossessed || f.file === 'smoke.html');
@@ -111,6 +113,16 @@ describe('locales', () => {
     for (const l of LANGUAGES) {
       const t = JSON.parse(readFileSync(new URL(`${l}.json`, dir), 'utf8'));
       for (const k of Object.keys(en)) expect(ph(t[k]), `${l}.${k}`).toEqual(ph(en[k]));
+    }
+  });
+
+  it('has a non-empty string for every key in every file', () => {
+    for (const l of LANGUAGES) {
+      const t = JSON.parse(readFileSync(new URL(`${l}.json`, dir), 'utf8'));
+      for (const [k, v] of Object.entries(t)) {
+        expect(typeof v, `${l}.${k}`).toBe('string');
+        expect(/** @type {string} */ (v).trim(), `${l}.${k} is empty: translate it`).not.toBe('');
+      }
     }
   });
 

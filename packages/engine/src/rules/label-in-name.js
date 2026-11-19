@@ -1,7 +1,7 @@
 import { accessibleName, containsWords, isHidden, roleOf, selectorOf, visibleText, wordsOf } from '../a11y.js';
 import { approximateSpeech } from '../speech.js';
 
-/** @typedef {import('./types.js').RawFinding} RawFinding */
+/** @typedef {import('./_types.js').RawFinding} RawFinding */
 
 // Roles whose name normally comes from their visible content.
 const ROLES = new Set([

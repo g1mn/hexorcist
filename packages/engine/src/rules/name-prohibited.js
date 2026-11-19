@@ -1,7 +1,7 @@
 import { effectiveRole, isHidden, selectorOf, visibleText } from '../a11y.js';
 import { approximateSpeech } from '../speech.js';
 
-/** @typedef {import('./types.js').RawFinding} RawFinding */
+/** @typedef {import('./_types.js').RawFinding} RawFinding */
 
 // WAI-ARIA 1.2: roles which cannot be named.
 const PROHIBITED = new Set([

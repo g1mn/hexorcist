@@ -1,7 +1,7 @@
 import { isHidden, normalize, roleOf, selectorOf, visibleText } from '../a11y.js';
 import { approximateSpeech } from '../speech.js';
 
-/** @typedef {import('./types.js').RawFinding} RawFinding */
+/** @typedef {import('./_types.js').RawFinding} RawFinding */
 
 const FILE_EXT = /\.(jpe?g|png|gif|webp|svg|avif|bmp|ico|tiff?)$/;
 const GENERIC = new Set(['image', 'picture', 'photo', 'graphic', 'img', 'blank', 'spacer']);
