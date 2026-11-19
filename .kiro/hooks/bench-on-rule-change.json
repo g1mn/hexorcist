@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "bench-on-rule-change",
+      "description": "Refresh the quick check of bench/TABLE.md when a rule or a data file of the engine is saved, and warn when a frozen file changed.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/engine/src/(rules/[^/]+\\.js|data/[^/]+\\.json)$",
+      "action": {
+        "type": "command",
+        "command": "node bench/run --quick"
+      },
+      "timeout": 120
+    }
+  ]
+}
