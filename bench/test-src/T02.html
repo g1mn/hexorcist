@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact form</title>
+</head>
+<body>
+  <main>
+    <h1>Contact us</h1>
+    <form action="/send" method="post">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text">
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email">
+      </div>
+      <div class="field">
+        <label for="msg">Message</label>
+        <textarea id="msg" name="msg" rows="4"></textarea>
+      </div>
+      <button type="submit">Send message</button>
+    </form>
+  </main>
+</body>
+</html>

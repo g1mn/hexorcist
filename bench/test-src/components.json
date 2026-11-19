@@ -1,0 +1,8 @@
+{
+  "note": "Three small components written for the Hexorcist tests. Tests use only these.",
+  "components": [
+    {"id": "T01", "what": "navigation list with links", "repo": "hexorcist/test", "path": "bench/test-src/T01.html", "commit_sha": "0000000000000000000000000000000000000000", "sha256": "9cccbdd93e4c68fcc5559da6465c208f27527a4830a97faa857b98408836e33f", "license": "MIT", "attribution": "Hexorcist test component"},
+    {"id": "T02", "what": "form with labelled inputs and a submit button", "repo": "hexorcist/test", "path": "bench/test-src/T02.html", "commit_sha": "0000000000000000000000000000000000000000", "sha256": "dbef7a5e8b05b72d023b411dd8f36cbfa72a9a8a476eb9b7f6f0bf880ad0bbde", "license": "MIT", "attribution": "Hexorcist test component"},
+    {"id": "T03", "what": "card with an image and a read more link", "repo": "hexorcist/test", "path": "bench/test-src/T03.html", "commit_sha": "0000000000000000000000000000000000000000", "sha256": "412f4a514cd3839ed982c4e035e09d1df8c6a6db3894871a128a12a79e8daf3a", "license": "MIT", "attribution": "Hexorcist test component"}
+  ]
+}

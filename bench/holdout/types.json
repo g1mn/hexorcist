@@ -1,0 +1,15 @@
+{
+  "labelBasis": "The holdout types were chosen from the adjudicated labels of two labellers.",
+  "types": [
+    {
+      "id": "application-role-wrap",
+      "description": "Document content (a heading, text and links) is wrapped in role=\"application\", so a screen reader leaves browse mode and heading navigation, list navigation and plain reading stop working inside it.",
+      "basis": "WCAG 1.3.1 Info and Relationships and 4.1.2 Name, Role, Value; WAI-ARIA 1.2 advises against application for document content."
+    },
+    {
+      "id": "focusable-generic-no-role",
+      "description": "A div or span without a role gets only tabindex=\"0\", so it joins the tab order but a screen reader announces a stop with no role and no name, or reads all of its text as one block.",
+      "basis": "WCAG 4.1.2 Name, Role, Value and 2.4.3 Focus Order; WAI-ARIA 1.2 generic role."
+    }
+  ]
+}

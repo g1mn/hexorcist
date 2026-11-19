@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["packages/engine/src", "packages/engine/bin", "packages/mcp/src", "packages/mcp/bin", "test-setup"]
+  "include": ["packages/engine/src", "packages/engine/bin", "packages/mcp/src", "packages/mcp/bin", "test-setup", "bench/gen", "bench/run"]
 }
