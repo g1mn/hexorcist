@@ -1,9 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync } from 'node:fs';
-import { checkHtml } from '../src/runner.js';
 import { rules } from '../src/rules/index.js';
-import { parseHtml } from '../src/parse.js';
+import { checkHtml, parseHtml } from '../src/parse.js';
 import { checkHtml as mcpCheckHtml } from '../../mcp/src/check-html.js';
 
 // Fixed seed and number of runs so every run is repeatable.

@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
+import LANG_SCRIPTS from '../data/lang-scripts.json' with { type: 'json' };
 import { selectorOf } from '../a11y.js';
 
 /** @typedef {import('./_types.js').RawFinding} RawFinding */
 
 /** @type {{ pageMinLetters: number, elementMinLetters: number, dominantShare: number, scripts: Record<string, string[]> }} */
-const DATA = JSON.parse(readFileSync(new URL('../data/lang-scripts.json', import.meta.url), 'utf8'));
+const DATA = LANG_SCRIPTS;
 
 const WELL_FORMED = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$/;
 const SCRIPT_SUBTAGS = /** @type {Record<string, string>} */ ({ latn: 'Latin', cyrl: 'Cyrillic', arab: 'Arabic' });

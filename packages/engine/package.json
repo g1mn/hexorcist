@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "bin": { "hexorcist": "bin/hexorcist.js" },
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=20.10" },
   "dependencies": {
     "dom-accessibility-api": "^0.7.0",
     "jsdom": "^25.0.0"

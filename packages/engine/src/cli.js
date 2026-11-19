@@ -1,11 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { collectHtmlFiles } from './files.js';
-import { checkHtml } from './runner.js';
+import { checkHtml } from './parse.js';
 import { createTranslator } from './i18n.js';
 import { changedWebFiles, runExpect, runGate, runJudge, runReceipt } from './hooks.js';
 import { loadConfig } from './config.js';
 import { runWireCli } from './wire.js';
+import { runFreezeCli } from './freeze.js';
 
 export const VERSION = '0.1.0';
 
@@ -164,6 +165,7 @@ function runHook(argv, io) {
  */
 export function run(argv, io) {
   if (argv[0] === 'wire' || (argv[0] === 'hook' && argv[1] === 'wire')) return runWireCli(argv, io);
+  if (argv[0] === 'freeze') return runFreezeCli(argv.slice(1), io);
   if (argv[0] === 'hook') return runHook(argv.slice(1), io);
   const args = parseArgs(argv);
   const t = createTranslator(args.lang);

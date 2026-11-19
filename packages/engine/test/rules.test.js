@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { checkHtml } from '../src/runner.js';
+import { checkHtml } from '../src/parse.js';
 
 /** @param {string} p */
 const fixture = (p) => readFileSync(new URL(`../../../fixtures/${p}`, import.meta.url), 'utf8');

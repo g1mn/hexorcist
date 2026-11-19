@@ -3,12 +3,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectHtmlFiles } from './files.js';
-import { checkHtml } from './runner.js';
+import { checkHtml } from './parse.js';
 import { rules } from './rules/index.js';
 import { changedFiles, headCommit } from './git.js';
 import { hasConfiguredExtension, isIgnored, loadConfig } from './config.js';
 import { collectPayloadPaths, parsePayload, resolveInRoot } from './payload.js';
 import { fixKeyOf } from './wire.js';
+import { engineIsFrozen } from './freeze.js';
 
 export { collectPayloadPaths, parsePayload, resolveInRoot };
 
@@ -234,6 +235,7 @@ export function runReceipt({ root, io }) {
   const rel = `${STATE_DIR}/receipts/${stamp}.json`;
   const doc = {
     approximate: true,
+    frozen: engineIsFrozen(),
     head: headCommit(root),
     lastCheck: state ? { checkedAt: state.checkedAt, ...state.summary } : null,
     rules: ruleList,

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import SYMBOL_TABLE from '../data/symbol-names.json' with { type: 'json' };
 import { accessibleName, roleOf, selectorOf, visibleText } from '../a11y.js';
 import { hasLetterOrDigit, isRendered } from '../rendered.js';
 import { approximateSpeech } from '../speech.js';
@@ -8,7 +8,7 @@ import { approximateSpeech } from '../speech.js';
 const ROLES = new Set(['button', 'link', 'menuitem', 'tab', 'switch', 'checkbox', 'radio']);
 
 /** @type {Record<string, string>} */
-const SYMBOL_NAMES = JSON.parse(readFileSync(new URL('../data/symbol-names.json', import.meta.url), 'utf8'));
+const SYMBOL_NAMES = SYMBOL_TABLE;
 
 /**
  * Approximate speech for the symbols of a name: characters from the table

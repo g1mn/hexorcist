@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import GENERIC_NAMES from '../data/generic-names.json' with { type: 'json' };
 import { accessibleName, isHidden, roleOf, selectorOf, visibleText } from '../a11y.js';
 import { approximateSpeech } from '../speech.js';
 
@@ -7,9 +7,7 @@ import { approximateSpeech } from '../speech.js';
 const ROLES = new Set(['button', 'link', 'menuitem', 'tab', 'switch', 'checkbox', 'radio']);
 
 /** @type {Set<string>} */
-const GENERIC = new Set(
-  JSON.parse(readFileSync(new URL('../data/generic-names.json', import.meta.url), 'utf8')),
-);
+const GENERIC = new Set(/** @type {string[]} */ (GENERIC_NAMES));
 
 /**
  * Lowercase, collapse whitespace, trim, drop trailing punctuation.

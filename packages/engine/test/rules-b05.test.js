@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { checkHtml } from '../src/runner.js';
+import { checkHtml } from '../src/parse.js';
 import { rules } from '../src/rules/index.js';
 
 /** @param {string} p */

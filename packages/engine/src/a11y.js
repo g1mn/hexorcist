@@ -1,4 +1,5 @@
 import { computeAccessibleName, getRole } from 'dom-accessibility-api';
+import { staticStyle } from './style.js';
 
 /**
  * Lowercase, collapse whitespace, trim.
@@ -19,13 +20,29 @@ export function isHidden(el) {
 }
 
 /**
- * Accessible name computed by dom-accessibility-api.
+ * Accessible name computed by dom-accessibility-api, with the static style of
+ * ./style.js instead of the window's `getComputedStyle`, so it works on a
+ * document without a window (`DOMParser`) and gives the same name everywhere.
  * @param {Element} el
  * @returns {string}
  */
 export function accessibleName(el) {
-  return computeAccessibleName(el).trim();
+  const options = { getComputedStyle: staticStyle, computedStyleSupportsPseudoElements: false };
+  const doc = el.ownerDocument;
+  if (doc.defaultView) return computeAccessibleName(el, options).trim();
+  // dom-accessibility-api asks for `ownerDocument.defaultView` before it looks
+  // at the options, and a `DOMParser` document has none. A stand-in that is
+  // never called (the options carry the style function) is set for the call
+  // and removed afterwards.
+  Object.defineProperty(doc, 'defaultView', { value: NO_WINDOW, configurable: true });
+  try {
+    return computeAccessibleName(el, options).trim();
+  } finally {
+    delete (/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (doc))).defaultView;
+  }
 }
+
+const NO_WINDOW = Object.freeze({ getComputedStyle: staticStyle });
 
 /**
  * Role of the element (explicit or implicit), or "" when none.

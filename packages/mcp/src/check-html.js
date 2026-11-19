@@ -1,4 +1,4 @@
-import { checkHtml as runEngine } from 'hexorcist/src/runner.js';
+import { checkHtml as runEngine } from 'hexorcist/src/parse.js';
 import { buildReport } from 'hexorcist/src/cli.js';
 import { createTranslator, isKnownLang } from 'hexorcist/src/i18n.js';
 

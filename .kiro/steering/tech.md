@@ -5,7 +5,7 @@ inclusion: always
 # Tech
 
 ## Runtime and language
-- Node.js 20 or newer.
+- Node.js 20.10 or newer (JSON modules are imported with `with { type: 'json' }`).
 - Plain ESM JavaScript (`"type": "module"`). No build step. No TypeScript sources.
 - Types through JSDoc, checked with `tsc --noEmit` (`allowJs`, `checkJs`). Command: `npm run typecheck`.
 
@@ -15,8 +15,15 @@ inclusion: always
 
 ## DOM
 - `jsdom` with scripts disabled and no subresource loading (the default `resources` setting).
-- `dom-accessibility-api` (`computeAccessibleName`, `getRole`) is the fast path.
+- `dom-accessibility-api` (`computeAccessibleName`, `getRole`) is the fast path. The name computation uses the static style of `packages/engine/src/style.js` (inline `style` and HTML defaults), not a window's `getComputedStyle`.
+- DOM-agnostic entry: `checkDocument(document, { file, lang })` in `packages/engine/src/runner.js` takes any DOM `Document` (jsdom, `DOMParser`, a browser page) and returns the per-file result of `check --json`. jsdom is imported only by `packages/engine/src/parse.js` (`parseHtml`, `checkHtml`), never by a rule, the runner or `speech.js`. Rules, runner, speech and i18n import no `node:` module; data and locale files are JSON modules.
+- Approximate speech: `speakLines(documentOrElement)` in `packages/engine/src/speech.js`.
 - A real browser path may come later. It is not part of the current work.
+
+## Frozen rules
+- The twelve rules were frozen before the benchmark was built. `packages/engine/src/rules/FROZEN.txt` lists `<rule-id> <sha256>` for every rule file; `packages/engine/src/rules/FROZEN-DEPS.txt` lists `<path relative to packages/engine/src> <sha256>` for the runner, `checkDocument` and every module and data file they or a rule load (not the generated registry, not locale files, not npm packages).
+- Changing a listed file invalidates the benchmark numbers until the benchmark is run again and the change is stated in the README. Do not change rule files or listed dependencies.
+- Check: `node packages/engine/bin/hexorcist.js freeze --check` (exit 0 when every hash matches and the rule set equals the registry; exit 1 lists each changed, missing or unlisted file). `freeze --write` rewrites both lists and is only for an intended, documented re-freeze. The receipt of `hook receipt` carries `"frozen": true|false` from the same check.
 
 ## Tests
 - `vitest`. Command: `npm test`.

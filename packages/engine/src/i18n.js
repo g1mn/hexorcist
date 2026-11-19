@@ -1,6 +1,21 @@
-import { readFileSync } from 'node:fs';
+import en from '../locales/en.json' with { type: 'json' };
+import ko from '../locales/ko.json' with { type: 'json' };
+import ja from '../locales/ja.json' with { type: 'json' };
+import zhHans from '../locales/zh-Hans.json' with { type: 'json' };
+import zhHant from '../locales/zh-Hant.json' with { type: 'json' };
+import es from '../locales/es.json' with { type: 'json' };
+import fr from '../locales/fr.json' with { type: 'json' };
+import de from '../locales/de.json' with { type: 'json' };
+import pt from '../locales/pt.json' with { type: 'json' };
+import vi from '../locales/vi.json' with { type: 'json' };
+
+// Locale files are imported as JSON modules (no `node:fs`), so the same code
+// runs in Node and in a browser.
 
 export const LANGUAGES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'es', 'fr', 'de', 'pt', 'vi'];
+
+/** @type {Record<string, Record<string, string>>} */
+const TABLES = { en, ko, ja, 'zh-Hans': zhHans, 'zh-Hant': zhHant, es, fr, de, pt, vi };
 
 /** @type {Record<string, string>} */
 const ALIASES = {
@@ -45,8 +60,7 @@ export function isKnownLang(code) {
  * @returns {Record<string, string>}
  */
 function readLocale(lang) {
-  const url = new URL(`../locales/${lang}.json`, import.meta.url);
-  return JSON.parse(readFileSync(url, 'utf8'));
+  return TABLES[lang];
 }
 
 /**

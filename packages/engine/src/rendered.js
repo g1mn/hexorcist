@@ -1,11 +1,11 @@
-import { readFileSync } from 'node:fs';
+import HIDDEN_STATE from './data/hidden-state.json' with { type: 'json' };
 
 // Static analysis cannot see stylesheets, media queries or scripts. The
 // hidden-state classes are a documented approximation of common framework
 // conventions; see .kiro/specs/possessed-field-patterns/design.md, section 1.
 
 /** @type {{ hiddenState: { class: string, unless?: string }[], visuallyHidden: string[] }} */
-const DATA = JSON.parse(readFileSync(new URL('./data/hidden-state.json', import.meta.url), 'utf8'));
+const DATA = HIDDEN_STATE;
 
 export const VISUALLY_HIDDEN = new Set(DATA.visuallyHidden);
 

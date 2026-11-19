@@ -1,6 +1,9 @@
-import { parseHtml } from './parse.js';
 import { rules } from './rules/index.js';
 import { createTranslator } from './i18n.js';
+
+// DOM-agnostic: this module and the rules never import jsdom. Any DOM
+// `Document` works (jsdom, a `DOMParser` result, a browser page). The Node
+// entry that parses an HTML string is `checkHtml` in ./parse.js.
 
 /**
  * @typedef {object} Finding
@@ -15,14 +18,17 @@ import { createTranslator } from './i18n.js';
  */
 
 /**
- * Run every rule on an HTML string.
- * @param {string} html
- * @param {{ t?: (key: string, params?: Record<string, string | number>) => string }} [options]
+ * @typedef {(key: string, params?: Record<string, string | number>) => string} Translate
+ */
+
+/**
+ * Run every rule of the registry on a document.
+ * @param {Document} doc
+ * @param {{ t?: Translate, lang?: string }} [options]
  * @returns {Finding[]}
  */
-export function checkHtml(html, options = {}) {
-  const t = options.t ?? createTranslator('en');
-  const doc = parseHtml(html);
+export function runRules(doc, options = {}) {
+  const t = options.t ?? createTranslator(options.lang);
   /** @type {Finding[]} */
   const out = [];
   for (const rule of rules) {
@@ -40,4 +46,16 @@ export function checkHtml(html, options = {}) {
     }
   }
   return out;
+}
+
+/**
+ * Check any DOM document. Returns the same per-file result as one entry of
+ * `files` in `hexorcist check --json`.
+ * @param {Document} document
+ * @param {{ file?: string, lang?: string, t?: Translate }} [options]
+ * @returns {{ file: string, findings: Finding[] }}
+ */
+export function checkDocument(document, options = {}) {
+  const file = options.file ?? 'input.html';
+  return { file, findings: runRules(document, { t: options.t, lang: options.lang }) };
 }
