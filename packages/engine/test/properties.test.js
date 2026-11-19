@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { rules } from '../src/rules/index.js';
 import { checkHtml, parseHtml } from '../src/parse.js';
 import { checkHtml as mcpCheckHtml } from '../../mcp/src/check-html.js';
+import { diffSpeech } from '../src/diff.js';
 
 // Fixed seed and number of runs so every run is repeatable.
 const SETTINGS = { seed: 20261113, numRuns: 200 };
@@ -638,6 +639,28 @@ describe('grammar of small documents', () => {
           expect(positions(changed), `${plain}\n${changed}`).toEqual(positions(plain));
         },
       ),
+      SETTINGS,
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Property: the speech diff rebuilds both lists.
+// ---------------------------------------------------------------------------
+
+describe('diff speech', () => {
+  const linesArb = fc.array(
+    fc.constantFrom('Home, link', 'Menu, button', 'Close, button', 'Title, heading level 1', 'text'),
+    { maxLength: 12 },
+  );
+
+  it('property: diff-speech-rebuilds-both-lists', () => {
+    fc.assert(
+      fc.property(linesArb, linesArb, (before, after) => {
+        const d = diffSpeech(before, after);
+        expect(d.filter((x) => x.type !== 'added').map((x) => x.line)).toEqual(before);
+        expect(d.filter((x) => x.type !== 'removed').map((x) => x.line)).toEqual(after);
+      }),
       SETTINGS,
     );
   });
