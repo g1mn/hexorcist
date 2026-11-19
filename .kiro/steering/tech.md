@@ -11,7 +11,7 @@ inclusion: always
 
 ## Layout
 - npm workspaces. The root `package.json` lists `["packages/engine", "packages/mcp"]`.
-- `tools/sr-smoke/` is outside the workspaces, so a local `npm install` does not pull screen reader or browser packages.
+- `tools/sr-smoke/` and `tools/sr-record/` are outside the workspaces, so a local `npm install` does not pull screen reader or browser packages.
 
 ## DOM
 - `jsdom` with scripts disabled and no subresource loading (the default `resources` setting).

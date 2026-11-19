@@ -9,5 +9,6 @@
 - [x] 7. `hexorcist-records` with `list_cases`, `get_case`, `list_readings`, paths from the script location, `--records <dir>` (5.1-5.6, 6.2, 6.3)
 - [x] 8. `.kiro/agents/exorcist.json` and its test; MCP lines of `tech.md` and task 22 of the engine tasks (7.1, 7.2)
 - [x] 9. Stdio tests for both servers under `packages/mcp/test/` (1-7)
-- [ ] 10. `.github/workflows/sr-record.yml` and `tools/sr-record/` recorder, outside the workspaces (8.1)
-- [ ] 11. `tools/sr-record/to-readings.js` and its test under `packages/mcp/test/` with a sample artifact (8.2, 8.3)
+- [x] 10. `.github/workflows/sr-record.yml` and `tools/sr-record/` recorder, outside the workspaces (8.1)
+- [x] 11. `tools/sr-record/to-readings.js` and its test under `packages/mcp/test/` with a sample artifact (8.2, 8.3)
+- [ ] 12. Operator: run `sr-record` in CI and convert the artifact into `records/readings/` (8.1-8.3; not run in this batch)

@@ -1,0 +1,14 @@
+{
+  "name": "hexorcist-sr-record",
+  "private": true,
+  "type": "module",
+  "description": "CI-only recorder of real screen reader output for records/cases.json. Not part of the root workspaces.",
+  "scripts": {
+    "record": "node record.js",
+    "to-readings": "node to-readings.js"
+  },
+  "dependencies": {
+    "@guidepup/guidepup": "^0.24.0",
+    "playwright": "^1.48.0"
+  }
+}

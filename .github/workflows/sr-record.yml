@@ -1,0 +1,53 @@
+name: sr-record
+
+# Records real screen reader output on the field cases of records/cases.json.
+# Started by hand only. Convert the artifact afterwards with
+# `node tools/sr-record/to-readings.js <artifact folder>`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'Comma-separated case ids from records/cases.json, or "all"'
+        required: false
+        default: 'all'
+        type: string
+      steps:
+        description: 'Number of screen reader "next" commands per page'
+        required: false
+        default: '400'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  nvda:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install recorder dependencies
+        working-directory: tools/sr-record
+        run: npm install
+      - name: Install Playwright Chromium
+        working-directory: tools/sr-record
+        run: npx playwright install chromium
+      - name: Set up NVDA
+        run: npx @guidepup/setup --ci
+      - name: Record
+        working-directory: tools/sr-record
+        shell: bash
+        env:
+          CASES: ${{ inputs.cases }}
+          STEPS: ${{ inputs.steps }}
+        run: node record.js nvda --cases "$CASES" --steps "$STEPS" --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sr-record-nvda
+          path: tools/sr-record/out/
+          if-no-files-found: warn
