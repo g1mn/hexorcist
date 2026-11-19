@@ -3,7 +3,8 @@ import path from 'node:path';
 import { collectHtmlFiles } from './files.js';
 import { checkHtml } from './runner.js';
 import { createTranslator } from './i18n.js';
-import { runExpect, runJudge } from './hooks.js';
+import { changedWebFiles, runExpect, runGate, runJudge, runReceipt } from './hooks.js';
+import { loadConfig } from './config.js';
 
 export const VERSION = '0.1.0';
 
@@ -17,16 +18,21 @@ export const VERSION = '0.1.0';
 /**
  * Parse arguments. Never throws.
  * @param {string[]} argv
- * @returns {{ command?: string, target?: string, json: boolean, lang?: string, error?: string }}
+ * @returns {{ command?: string, target?: string, json: boolean, changed: boolean, root?: string, lang?: string, error?: string }}
  */
 export function parseArgs(argv) {
-  /** @type {{ command?: string, target?: string, json: boolean, lang?: string, error?: string }} */
-  const r = { json: false };
+  /** @type {{ command?: string, target?: string, json: boolean, changed: boolean, root?: string, lang?: string, error?: string }} */
+  const r = { json: false, changed: false };
   /** @type {string[]} */
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--json') r.json = true;
+    else if (a === '--changed') r.changed = true;
+    else if (a === '--root') {
+      if (i + 1 >= argv.length) r.error = 'missing value for --root';
+      else r.root = argv[++i];
+    } else if (a.startsWith('--root=')) r.root = a.slice('--root='.length);
     else if (a === '--lang') {
       if (i + 1 >= argv.length) r.error = 'missing value for --lang';
       else r.lang = argv[++i];
@@ -37,6 +43,9 @@ export function parseArgs(argv) {
   [r.command, r.target] = positional;
   if (!r.error) {
     if (r.command !== 'check') r.error = 'expected command "check"';
+    else if (r.changed) {
+      if (positional.length > 1) r.error = '--changed takes no <file|dir>';
+    } else if (r.root) r.error = '--root is only valid with --changed';
     else if (!r.target || positional.length > 2) r.error = 'expected exactly one <file|dir>';
   }
   return r;
@@ -114,8 +123,8 @@ export function parseHookArgs(argv) {
   }
   r.mode = positional[0];
   if (!r.error) {
-    if (positional.length !== 1 || (r.mode !== 'judge' && r.mode !== 'expect')) {
-      r.error = 'expected "hook judge" or "hook expect"';
+    if (positional.length !== 1 || !['judge', 'expect', 'gate', 'receipt'].includes(r.mode ?? '')) {
+      r.error = 'expected "hook judge", "hook expect", "hook gate" or "hook receipt"';
     } else if (r.all && r.mode !== 'expect') r.error = '--all is only valid for "hook expect"';
   }
   return r;
@@ -141,6 +150,8 @@ function runHook(argv, io) {
   }
   const stdin = io.stdin ? io.stdin() : '';
   if (args.mode === 'judge') return runJudge({ root, stdin, t, io });
+  if (args.mode === 'gate') return runGate({ root, stdin, t, io });
+  if (args.mode === 'receipt') return runReceipt({ root, io });
   return runExpect({ root, stdin, all: args.all, t, io });
 }
 
@@ -158,16 +169,24 @@ export function run(argv, io) {
     io.err(`hexorcist: ${args.error}\n${t('usage')}\n`);
     return 2;
   }
-  const target = /** @type {string} */ (args.target);
+  const target = args.target ?? '';
   /** @type {{ file: string, findings: import('./runner.js').Finding[] }[]} */
   const files = [];
   try {
-    for (const { file, abs } of collectHtmlFiles(target)) {
-      files.push({ file, findings: checkHtml(readFileSync(abs, 'utf8'), { t }) });
+    if (args.changed) {
+      const root = path.resolve(args.root ?? process.cwd());
+      if (!existsSync(root)) throw new Error('no such folder');
+      for (const { rel, abs } of changedWebFiles(root, loadConfig(root))) {
+        files.push({ file: rel, findings: checkHtml(readFileSync(abs, 'utf8'), { t }) });
+      }
+    } else {
+      for (const { file, abs } of collectHtmlFiles(target)) {
+        files.push({ file, findings: checkHtml(readFileSync(abs, 'utf8'), { t }) });
+      }
     }
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    io.err(`hexorcist: ${t('errRead', { path: target })} (${msg})\n`);
+    io.err(`hexorcist: ${t('errRead', { path: args.changed ? (args.root ?? '.') : target })} (${msg})\n`);
     return 2;
   }
   const report = buildReport(files);

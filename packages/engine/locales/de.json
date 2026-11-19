@@ -11,7 +11,7 @@
   "nothingPossessed": "Nichts besessen.",
   "summary": "{files} Dateien, {findings} Funde, {possessed} besessen",
   "approximateNote": "Der gesprochene Text ist ungefähr (approximate). Er wird aus Rolle und Name gebildet und ist keine Aufnahme eines echten Screenreaders.",
-  "usage": "Aufruf: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "usage": "Aufruf: hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt [--root <dir>] [--all]",
   "errRead": "{path} kann nicht geprüft werden",
   "genericName": "Der zugängliche Name \"{name}\" ist nur ein allgemeines Wort aus einem Attribut. Der Screenreader sagt es, aber man weiß immer noch nicht, was dieses Element ({role}) tut.",
   "nameProhibited": "{attr} \"{name}\" steht auf einem Element mit der Rolle \"{role}\", die keinen Namen haben darf. Screenreader ignorieren ihn meist, daher kommt die Bedeutung nie an.",
@@ -27,5 +27,7 @@
   "fixNameProhibited": "Geben Sie dem Element eine Rolle, die einen Namen haben darf (zum Beispiel role=\"img\" für ein Symbol), oder setzen Sie den Text in den Inhalt, etwa als visuell versteckten Text.",
   "fixInteractiveNotFocusable": "Verwenden Sie ein natives button oder a[href], oder ergänzen Sie tabindex=\"0\" und Tastaturbehandlung für Enter und Leertaste.",
   "hookSummary": "hexorcist: {possessed} besessene Funde in {files} gespeicherten Dateien",
-  "expectMismatch": "hexorcist: {path} widerspricht seinem Namen ({kind}, {possessed} besessene Funde)"
+  "expectMismatch": "hexorcist: {path} widerspricht seinem Namen ({kind}, {possessed} besessene Funde)",
+  "gateBlocked": "hexorcist: Commit blockiert. Die letzte Prüfung fand {possessed} besessene Korrekturen in {files} Dateien:",
+  "gateWayOut": "Korrigiere das Markup und speichere es, damit die Prüfung erneut läuft, oder führe aus: node packages/engine/bin/hexorcist.js check --changed"
 }

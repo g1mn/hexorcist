@@ -11,7 +11,7 @@
   "nothingPossessed": "Không có gì bị ám.",
   "summary": "{files} tệp, {findings} phát hiện, {possessed} bị ám",
   "approximateNote": "Văn bản được đọc chỉ gần đúng (approximate). Nó được tạo từ vai trò và tên, không phải bản ghi của trình đọc màn hình thật.",
-  "usage": "Cách dùng: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "usage": "Cách dùng: hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt [--root <dir>] [--all]",
   "errRead": "Không thể kiểm tra {path}",
   "genericName": "Tên truy cập được \"{name}\" chỉ là một từ chung chung đặt bằng thuộc tính. Trình đọc màn hình đọc nó, nhưng người dùng vẫn không biết {role} này làm gì.",
   "nameProhibited": "{attr} \"{name}\" được đặt trên phần tử có vai trò \"{role}\", vốn không được đặt tên. Trình đọc màn hình thường bỏ qua nó, nên ý nghĩa không bao giờ đến được người dùng.",
@@ -27,5 +27,7 @@
   "fixNameProhibited": "Cho phần tử một vai trò được phép đặt tên (ví dụ role=\"img\" cho biểu tượng), hoặc đưa văn bản vào nội dung, ví dụ văn bản ẩn về mặt thị giác.",
   "fixInteractiveNotFocusable": "Dùng button gốc hoặc a[href], hoặc thêm tabindex=\"0\" và xử lý phím Enter và Space.",
   "hookSummary": "hexorcist: {possessed} phát hiện bị ám trong {files} tệp đã lưu",
-  "expectMismatch": "hexorcist: {path} mâu thuẫn với tên của nó ({kind}, {possessed} phát hiện bị ám)"
+  "expectMismatch": "hexorcist: {path} mâu thuẫn với tên của nó ({kind}, {possessed} phát hiện bị ám)",
+  "gateBlocked": "hexorcist: commit bị chặn. Lần kiểm tra gần nhất phát hiện {possessed} bản sửa bị \"ma ám\" trong {files} tệp:",
+  "gateWayOut": "Hãy sửa mã đánh dấu và lưu để kiểm tra lại, hoặc chạy: node packages/engine/bin/hexorcist.js check --changed"
 }

@@ -93,12 +93,12 @@ describe('hook judge', () => {
     expect(r).toEqual({ code: 0, out: '', err: '' });
   });
 
-  it('exits 0 with no output for a payload with no path', () => {
-    const r = hook(['judge'], payload('no-path.json'), judgeRoot());
-    expect(r).toEqual({ code: 0, out: '', err: '' });
+  it('falls back to the changed files for a payload with no path', () => {
+    // judgeRoot is not a git repository: no changed files, so exit 0 with no output.
+    expect(hook(['judge'], payload('no-path.json'), judgeRoot())).toEqual({ code: 0, out: '', err: '' });
   });
 
-  it('exits 0 with no output for an unparseable or empty payload', () => {
+  it('falls back to the changed files for an unparseable or empty payload', () => {
     const root = judgeRoot();
     expect(hook(['judge'], payload('unparseable.json'), root)).toEqual({ code: 0, out: '', err: '' });
     expect(hook(['judge'], '', root)).toEqual({ code: 0, out: '', err: '' });

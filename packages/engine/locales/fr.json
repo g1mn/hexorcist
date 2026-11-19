@@ -11,7 +11,7 @@
   "nothingPossessed": "Rien de possédé.",
   "summary": "{files} fichiers, {findings} résultats, {possessed} possédés",
   "approximateNote": "Le texte lu est approximatif (approximate). Il est construit à partir du rôle et du nom, ce n'est pas l'enregistrement d'un vrai lecteur d'écran.",
-  "usage": "Utilisation : hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "usage": "Utilisation : hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt [--root <dir>] [--all]",
   "errRead": "Impossible de vérifier {path}",
   "genericName": "Le nom accessible « {name} » n'est qu'un mot générique posé par un attribut. Le lecteur d'écran le dit, mais l'utilisateur ne sait toujours pas ce que fait ce {role}.",
   "nameProhibited": "{attr} « {name} » est posé sur un élément de rôle « {role} », qui ne peut pas être nommé. Les lecteurs d'écran l'ignorent en général, donc le sens n'arrive jamais à l'utilisateur.",
@@ -27,5 +27,7 @@
   "fixNameProhibited": "Donnez à l'élément un rôle qui peut être nommé (par exemple role=\"img\" pour une icône), ou mettez le texte dans le contenu, par exemple en texte masqué visuellement.",
   "fixInteractiveNotFocusable": "Utilisez un button natif ou a[href], ou ajoutez tabindex=\"0\" et la gestion des touches Entrée et Espace.",
   "hookSummary": "hexorcist : {possessed} résultats possédés dans {files} fichiers enregistrés",
-  "expectMismatch": "hexorcist : {path} contredit son nom ({kind}, {possessed} résultats possédés)"
+  "expectMismatch": "hexorcist : {path} contredit son nom ({kind}, {possessed} résultats possédés)",
+  "gateBlocked": "hexorcist : commit bloqué. La dernière vérification a trouvé {possessed} correctifs possédés dans {files} fichiers :",
+  "gateWayOut": "Corrigez le balisage et enregistrez-le pour relancer la vérification, ou exécutez : node packages/engine/bin/hexorcist.js check --changed"
 }

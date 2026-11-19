@@ -1,0 +1,4 @@
+{
+  "ignore": ["fixtures/**", "packages/engine/test/**", "node_modules/**"],
+  "extensions": [".html", ".htm"]
+}

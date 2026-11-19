@@ -11,7 +11,7 @@
   "nothingPossessed": "Nothing possessed.",
   "summary": "{files} files, {findings} findings, {possessed} possessed",
   "approximateNote": "The spoken text is approximate. It is built from role and name, not recorded from a real screen reader.",
-  "usage": "Usage: hexorcist check <file|dir> [--json] [--lang <code>] | hexorcist hook judge|expect [--root <dir>] [--all]",
+  "usage": "Usage: hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt [--root <dir>] [--all]",
   "errRead": "Cannot check {path}",
   "genericName": "The accessible name \"{name}\" is only a generic word set by an attribute. A screen reader says it, but the user still does not know what this {role} does.",
   "nameProhibited": "{attr} \"{name}\" is set on an element with role \"{role}\", which cannot be named. Screen readers usually ignore it, so the meaning never reaches the user.",
@@ -27,5 +27,7 @@
   "fixNameProhibited": "Give the element a role that can be named (for example role=\"img\" for an icon), or put the text in the content, for example as visually hidden text.",
   "fixInteractiveNotFocusable": "Use a native button or a[href], or add tabindex=\"0\" and keyboard handlers for Enter and Space.",
   "hookSummary": "hexorcist: {possessed} possessed findings in {files} saved files",
-  "expectMismatch": "hexorcist: {path} contradicts its name ({kind}, {possessed} possessed findings)"
+  "expectMismatch": "hexorcist: {path} contradicts its name ({kind}, {possessed} possessed findings)",
+  "gateBlocked": "hexorcist: commit blocked. The last check found {possessed} possessed findings in {files} files:",
+  "gateWayOut": "Fix the markup and save it so the check runs again, or run: node packages/engine/bin/hexorcist.js check --changed"
 }

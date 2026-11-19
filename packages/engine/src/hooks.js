@@ -1,15 +1,21 @@
-import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectHtmlFiles } from './files.js';
 import { checkHtml } from './runner.js';
+import { rules } from './rules/index.js';
+import { changedFiles, headCommit } from './git.js';
+import { hasConfiguredExtension, isIgnored, loadConfig } from './config.js';
 
 /** @typedef {ReturnType<typeof import('./i18n.js').createTranslator>} Translate */
 /** @typedef {{ out: (s: string) => void, err: (s: string) => void }} IO */
+/** @typedef {import('./config.js').Config} Config */
 
-// Folders that hold possessed markup on purpose. Paths are relative to the root.
-const JUDGE_IGNORED_PREFIXES = ['fixtures/', 'packages/engine/test/'];
 const MAX_DEPTH = 4;
+export const STATE_DIR = '.hexorcist';
+export const STATE_PATH = `${STATE_DIR}/last-check.json`;
+export const TOOL_VERSION = '0.1.0';
 
 /** @type {Record<string, string>} */
 const FIX_KEY = {
@@ -38,9 +44,10 @@ export function parsePayload(text) {
  * Every string in the payload, up to depth 4, that looks like a path ending
  * in `.html` or `.htm`.
  * @param {unknown} payload
+ * @param {Config} [config] when given, its extensions replace `.html`/`.htm`
  * @returns {string[]}
  */
-export function collectPayloadPaths(payload) {
+export function collectPayloadPaths(payload, config) {
   /** @type {string[]} */
   const found = [];
   /**
@@ -51,7 +58,9 @@ export function collectPayloadPaths(payload) {
     if (depth > MAX_DEPTH) return;
     if (typeof v === 'string') {
       const s = v.trim();
-      if (s.length > 0 && s.length < 4096 && !/[\r\n\0]/.test(s) && /\.html?$/i.test(s)) found.push(s);
+      if (s.length > 0 && s.length < 4096 && !/[\r\n\0]/.test(s)) {
+        if (config ? hasConfiguredExtension(s, config) : /\.html?$/i.test(s)) found.push(s);
+      }
     } else if (Array.isArray(v)) {
       for (const x of v) walk(x, depth + 1);
     } else if (v !== null && typeof v === 'object') {
@@ -100,26 +109,73 @@ export function resolveInRoot(candidates, root) {
 }
 
 /**
- * Is this root-relative path one that `hook judge` leaves alone?
- * @param {string} rel
- * @returns {boolean}
+ * @typedef {object} StateFinding
+ * @property {string} rule
+ * @property {string} file
+ * @property {string} selector
+ * @property {string} checkerSees
+ * @property {string} readerSays
+ * @property {string} verdict
  */
-export function isJudgeIgnored(rel) {
-  if (JUDGE_IGNORED_PREFIXES.some((p) => rel.startsWith(p))) return true;
-  return rel.split('/').includes('node_modules');
+
+/**
+ * @typedef {object} State
+ * @property {string} checkedAt
+ * @property {string[]} files
+ * @property {{ files: number, findings: number, possessed: number }} summary
+ * @property {StateFinding[]} findings
+ */
+
+/**
+ * Root-relative web files that are not ignored, from candidate paths.
+ * @param {string[]} candidates
+ * @param {string} root
+ * @param {Config} config
+ */
+function judgeable(candidates, root, config) {
+  return resolveInRoot(candidates, root).filter(
+    (f) => hasConfiguredExtension(f.rel, config) && !isIgnored(f.rel, config),
+  );
 }
 
 /**
- * `hexorcist hook judge`: check saved pages named in the payload.
+ * Files git reports as changed, filtered by the configuration.
+ * @param {string} root
+ * @param {Config} config
+ */
+export function changedWebFiles(root, config) {
+  return judgeable(changedFiles(root), root, config);
+}
+
+/**
+ * Read the state file. Missing or unreadable gives null.
+ * @param {string} root
+ * @returns {State | null}
+ */
+export function readState(root) {
+  try {
+    const doc = JSON.parse(readFileSync(path.join(root, STATE_PATH), 'utf8'));
+    if (doc && typeof doc === 'object' && Array.isArray(doc.findings) && Array.isArray(doc.files)) return doc;
+  } catch {
+    // fall through
+  }
+  return null;
+}
+
+/**
+ * `hexorcist hook judge`: check saved pages named in the payload, or the
+ * changed files when the payload names none. Writes the state file.
  * @param {{ root: string, stdin: string, t: Translate, io: IO }} o
  * @returns {number} exit code
  */
 export function runJudge({ root, stdin, t, io }) {
-  const payload = parsePayload(stdin);
-  if (payload === undefined) return 0;
-  const files = resolveInRoot(collectPayloadPaths(payload), root).filter((f) => !isJudgeIgnored(f.rel));
+  const config = loadConfig(root);
+  const named = judgeable(collectPayloadPaths(parsePayload(stdin), config), root, config);
+  const files = named.length > 0 ? named : changedWebFiles(root, config);
   /** @type {string[]} */
   const blocks = [];
+  /** @type {StateFinding[]} */
+  const checked = [];
   let possessed = 0;
   let filesWithFindings = 0;
   for (const f of files) {
@@ -129,13 +185,25 @@ export function runJudge({ root, stdin, t, io }) {
     } catch {
       continue;
     }
-    const found = checkHtml(html, { t }).filter((x) => x.verdict === 'possessed');
+    const all = checkHtml(html, { t });
+    const found = all.filter((x) => x.verdict === 'possessed');
     if (found.length > 0) filesWithFindings++;
+    for (const x of all) {
+      checked.push({
+        rule: x.rule,
+        file: f.rel,
+        selector: x.selector,
+        checkerSees: x.checkerSees,
+        readerSays: x.readerSays,
+        verdict: x.verdict,
+      });
+    }
     for (const x of found) {
       possessed++;
       blocks.push(judgeBlock(f.rel, x, t));
     }
   }
+  writeState(root, files.map((f) => f.rel), checked);
   if (possessed === 0) return 0;
   io.err(
     blocks.join('\n') +
@@ -146,6 +214,127 @@ export function runJudge({ root, stdin, t, io }) {
       '\n',
   );
   return 1;
+}
+
+/**
+ * Merge the checked files into `.hexorcist/last-check.json`. Findings of other
+ * files stay while those files still exist.
+ * @param {string} root
+ * @param {string[]} checkedFiles
+ * @param {StateFinding[]} checkedFindings
+ */
+function writeState(root, checkedFiles, checkedFindings) {
+  const old = readState(root);
+  const redone = new Set(checkedFiles);
+  const keptFindings = (old?.findings ?? []).filter((f) => !redone.has(f.file) && existsSync(path.join(root, f.file)));
+  const keptFiles = (old?.files ?? []).filter((f) => !redone.has(f) && existsSync(path.join(root, f)));
+  const findings = [...keptFindings, ...checkedFindings].sort((a, b) =>
+    a.file === b.file ? 0 : a.file < b.file ? -1 : 1,
+  );
+  const fileList = [...new Set([...keptFiles, ...checkedFiles])].sort();
+  /** @type {State} */
+  const state = {
+    checkedAt: new Date().toISOString(),
+    files: fileList,
+    summary: {
+      files: fileList.length,
+      findings: findings.length,
+      possessed: findings.filter((f) => f.verdict === 'possessed').length,
+    },
+    findings,
+  };
+  mkdirSync(path.join(root, STATE_DIR), { recursive: true });
+  writeFileSync(path.join(root, STATE_PATH), JSON.stringify(state, null, 2) + '\n');
+}
+
+/**
+ * Does a shell command string run `git commit`?
+ * @param {string} command
+ * @returns {boolean}
+ */
+export function runsGitCommit(command) {
+  return /(?:^|[;&|(`])\s*git(?:\s+(?:-[Cc]\s+\S+|--?[\w-]+(?:=\S+)?))*\s+commit(?=\s|$|[;&|)`])/.test(command);
+}
+
+/**
+ * Every string of a value up to depth 4.
+ * @param {unknown} v
+ * @param {number} [depth]
+ * @returns {string[]}
+ */
+function strings(v, depth = 0) {
+  if (depth > MAX_DEPTH) return [];
+  if (typeof v === 'string') return [v];
+  if (Array.isArray(v)) return v.flatMap((x) => strings(x, depth + 1));
+  if (v !== null && typeof v === 'object') return Object.values(v).flatMap((x) => strings(x, depth + 1));
+  return [];
+}
+
+/**
+ * `hexorcist hook gate`: block `git commit` while the last judgement found
+ * possessed findings. Writes nothing.
+ * @param {{ root: string, stdin: string, t: Translate, io: IO }} o
+ * @returns {number} exit code
+ */
+export function runGate({ root, stdin, t, io }) {
+  const payload = parsePayload(stdin);
+  if (payload === null || typeof payload !== 'object') return 0;
+  const toolInput = /** @type {Record<string, unknown>} */ (payload).tool_input;
+  if (!strings(toolInput).some(runsGitCommit)) return 0;
+  const state = readState(root);
+  if (!state) return 0;
+  const config = loadConfig(root);
+  const possessed = state.findings.filter((f) => f.verdict === 'possessed' && !isIgnored(f.file, config));
+  if (possessed.length === 0) return 0;
+  const files = new Set(possessed.map((f) => f.file));
+  const lines = [t('gateBlocked', { possessed: possessed.length, files: files.size })];
+  for (const f of possessed) {
+    lines.push(`  ${f.file}  ${f.selector}  [${f.rule}]`);
+    lines.push(`    ${t('hookHeadingChecker')}: ${f.checkerSees}`);
+    lines.push(`    ${t('hookHeadingReader')}: ${f.readerSays}`);
+  }
+  lines.push(t('gateWayOut'));
+  lines.push(t('approximateNote'));
+  io.err(lines.join('\n') + '\n');
+  return 2;
+}
+
+/**
+ * `hexorcist hook receipt`: write a receipt for this run. Always exit 0.
+ * @param {{ root: string, io: IO }} o
+ * @returns {number} exit code
+ */
+export function runReceipt({ root, io }) {
+  const rulesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'rules');
+  const ruleList = rules.map((r) => {
+    let sha256 = null;
+    try {
+      sha256 = createHash('sha256').update(readFileSync(path.join(rulesDir, `${r.id}.js`))).digest('hex');
+    } catch {
+      sha256 = null;
+    }
+    return { id: r.id, sha256 };
+  });
+  const state = readState(root);
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const rel = `${STATE_DIR}/receipts/${stamp}.json`;
+  const doc = {
+    approximate: true,
+    head: headCommit(root),
+    lastCheck: state ? { checkedAt: state.checkedAt, ...state.summary } : null,
+    rules: ruleList,
+    tool: 'hexorcist',
+    version: TOOL_VERSION,
+  };
+  try {
+    mkdirSync(path.join(root, STATE_DIR, 'receipts'), { recursive: true });
+    writeFileSync(path.join(root, rel), JSON.stringify(doc, null, 2) + '\n');
+  } catch (e) {
+    io.err(`hexorcist: receipt not written (${e instanceof Error ? e.message : String(e)})\n`);
+    return 0;
+  }
+  io.out(`receipt ${rel} possessed=${state?.summary?.possessed ?? 0} rules=${ruleList.length}\n`);
+  return 0;
 }
 
 /**
