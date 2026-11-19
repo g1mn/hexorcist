@@ -101,5 +101,7 @@
   "explainReaderLangMismatch": "用錯誤的語音朗讀文字",
   "explainCheckerSymbolOnlyName": "非空名稱",
   "explainReaderSymbolOnlyName": "只讀出符號名稱或角色",
-  "recordsNoReadings": "目前還沒有真實的螢幕閱讀器錄製。只有在執行 sr-record 工作流程並轉換其輸出後，才會出現在這裡。"
+  "recordsNoReadings": "目前還沒有真實的螢幕閱讀器錄製。只有在執行 sr-record 工作流程並轉換其輸出後，才會出現在這裡。",
+  "benchQuickSummary": "基準快速檢查：在 {components} 個測試元件上，{possessed} 個「附身」變體中有 {flagged} 個、{real} 個對照變體中有 {falseFlagged} 個被標記（TP {tp}，FP {fp}，FN {fn}，TN {tn}）",
+  "benchFrozenWarning": "hexorcist 基準：凍結的檔案已變更。基準數值是在凍結的規則上測得的；在重新執行基準之前，此變更會使這些數值失效。"
 }

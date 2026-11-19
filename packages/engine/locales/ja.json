@@ -101,5 +101,7 @@
   "explainReaderLangMismatch": "テキストを違う言語の音声で読む",
   "explainCheckerSymbolOnlyName": "空でない名前",
   "explainReaderSymbolOnlyName": "記号の名前かロールだけを読む",
-  "recordsNoReadings": "実際のスクリーンリーダーの記録はまだありません。sr-record ワークフローを実行し、その出力を変換した後にだけここに表示されます。"
+  "recordsNoReadings": "実際のスクリーンリーダーの記録はまだありません。sr-record ワークフローを実行し、その出力を変換した後にだけここに表示されます。",
+  "benchQuickSummary": "ベンチマーク簡易チェック: テスト用コンポーネント {components} 件で、憑かれた変種 {possessed} 件中 {flagged} 件、対照の変種 {real} 件中 {falseFlagged} 件が検出されました (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
+  "benchFrozenWarning": "hexorcist ベンチマーク: 凍結されたファイルが変更されました。ベンチマークの数値は凍結されたルールで測定したものなので、この変更により、ベンチマークを再実行するまでその数値は無効になります。"
 }

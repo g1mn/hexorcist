@@ -101,5 +101,7 @@
   "explainReaderLangMismatch": "lê o texto com a voz errada",
   "explainCheckerSymbolOnlyName": "nome não vazio",
   "explainReaderSymbolOnlyName": "diz o nome de um símbolo ou só o papel",
-  "recordsNoReadings": "Ainda não existe nenhuma gravação real de leitor de tela. As leituras só aparecem aqui depois que o workflow sr-record rodar e sua saída for convertida."
+  "recordsNoReadings": "Ainda não existe nenhuma gravação real de leitor de tela. As leituras só aparecem aqui depois que o workflow sr-record rodar e sua saída for convertida.",
+  "benchQuickSummary": "Verificação rápida do benchmark: {flagged} de {possessed} variantes possuídas e {falseFlagged} de {real} variantes de controle sinalizadas em {components} componentes de teste (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
+  "benchFrozenWarning": "hexorcist bench: arquivos congelados mudaram. Os números do benchmark foram medidos com as regras congeladas; esta mudança os invalida até que o benchmark seja executado de novo."
 }

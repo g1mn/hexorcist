@@ -101,5 +101,7 @@
   "explainReaderLangMismatch": "用错误的语音朗读文本",
   "explainCheckerSymbolOnlyName": "非空名称",
   "explainReaderSymbolOnlyName": "只读出符号名称或角色",
-  "recordsNoReadings": "目前还没有真实的屏幕阅读器录制。只有在运行 sr-record 工作流并转换其输出后，才会出现在这里。"
+  "recordsNoReadings": "目前还没有真实的屏幕阅读器录制。只有在运行 sr-record 工作流并转换其输出后，才会出现在这里。",
+  "benchQuickSummary": "基准快速检查：在 {components} 个测试组件上，{possessed} 个“附身”变体中有 {flagged} 个、{real} 个对照变体中有 {falseFlagged} 个被标记（TP {tp}，FP {fp}，FN {fn}，TN {tn}）",
+  "benchFrozenWarning": "hexorcist 基准：冻结的文件已更改。基准数值是在冻结的规则上测得的；在重新运行基准之前，此更改会使这些数值失效。"
 }

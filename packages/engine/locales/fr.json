@@ -101,5 +101,7 @@
   "explainReaderLangMismatch": "lit le texte avec la mauvaise voix",
   "explainCheckerSymbolOnlyName": "nom non vide",
   "explainReaderSymbolOnlyName": "dit le nom d’un symbole ou seulement le rôle",
-  "recordsNoReadings": "Aucun enregistrement réel de lecteur d’écran n’existe encore. Les lectures n’apparaissent ici qu’après l’exécution du workflow sr-record et la conversion de sa sortie."
+  "recordsNoReadings": "Aucun enregistrement réel de lecteur d’écran n’existe encore. Les lectures n’apparaissent ici qu’après l’exécution du workflow sr-record et la conversion de sa sortie.",
+  "benchQuickSummary": "Vérification rapide du benchmark : {flagged} variantes possédées sur {possessed} et {falseFlagged} variantes témoins sur {real} signalées sur {components} composants de test (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
+  "benchFrozenWarning": "hexorcist bench : des fichiers gelés ont changé. Les chiffres du benchmark ont été mesurés avec les règles gelées ; ce changement les invalide jusqu’à ce que le benchmark soit relancé."
 }

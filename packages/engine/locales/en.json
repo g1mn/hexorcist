@@ -101,5 +101,7 @@
   "explainReaderLangMismatch": "reads the text with the wrong voice",
   "explainCheckerSymbolOnlyName": "non-empty name",
   "explainReaderSymbolOnlyName": "says a symbol name or only the role",
-  "recordsNoReadings": "No real screen reader recording exists yet. Readings appear here only after the sr-record workflow has run and its output was converted."
+  "recordsNoReadings": "No real screen reader recording exists yet. Readings appear here only after the sr-record workflow has run and its output was converted.",
+  "benchQuickSummary": "bench quick check: {flagged} of {possessed} possessed variants and {falseFlagged} of {real} control variants flagged on {components} test components (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
+  "benchFrozenWarning": "hexorcist bench: frozen files changed. The benchmark numbers were measured on the frozen rules; this change invalidates them until the benchmark is run again."
 }

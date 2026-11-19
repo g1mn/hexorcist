@@ -101,5 +101,7 @@
   "explainReaderLangMismatch": "텍스트를 잘못된 음성으로 읽음",
   "explainCheckerSymbolOnlyName": "비어 있지 않은 이름",
   "explainReaderSymbolOnlyName": "기호 이름이나 역할만 읽음",
-  "recordsNoReadings": "아직 실제 스크린 리더 녹음이 없습니다. sr-record 워크플로를 실행하고 그 결과를 변환한 뒤에만 여기에 나타납니다."
+  "recordsNoReadings": "아직 실제 스크린 리더 녹음이 없습니다. sr-record 워크플로를 실행하고 그 결과를 변환한 뒤에만 여기에 나타납니다.",
+  "benchQuickSummary": "벤치마크 빠른 검사: 테스트 컴포넌트 {components}개에서 홀린 변형 {possessed}개 중 {flagged}개, 대조 변형 {real}개 중 {falseFlagged}개가 검출되었습니다 (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
+  "benchFrozenWarning": "hexorcist 벤치마크: 동결된 파일이 바뀌었습니다. 벤치마크 수치는 동결된 규칙으로 측정되었으므로, 이 변경은 벤치마크를 다시 실행할 때까지 그 수치를 무효로 만듭니다."
 }
