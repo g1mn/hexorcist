@@ -100,5 +100,6 @@
   "explainCheckerLangMismatch": "형식이 올바른 lang",
   "explainReaderLangMismatch": "텍스트를 잘못된 음성으로 읽음",
   "explainCheckerSymbolOnlyName": "비어 있지 않은 이름",
-  "explainReaderSymbolOnlyName": "기호 이름이나 역할만 읽음"
+  "explainReaderSymbolOnlyName": "기호 이름이나 역할만 읽음",
+  "recordsNoReadings": "아직 실제 스크린 리더 녹음이 없습니다. sr-record 워크플로를 실행하고 그 결과를 변환한 뒤에만 여기에 나타납니다."
 }

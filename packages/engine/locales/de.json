@@ -100,5 +100,6 @@
   "explainCheckerLangMismatch": "wohlgeformtes lang",
   "explainReaderLangMismatch": "liest den Text mit der falschen Stimme",
   "explainCheckerSymbolOnlyName": "nicht leerer Name",
-  "explainReaderSymbolOnlyName": "sagt einen Symbolnamen oder nur die Rolle"
+  "explainReaderSymbolOnlyName": "sagt einen Symbolnamen oder nur die Rolle",
+  "recordsNoReadings": "Es gibt noch keine echte Screenreader-Aufnahme. Lesungen erscheinen hier erst, nachdem der Workflow sr-record gelaufen ist und seine Ausgabe umgewandelt wurde."
 }

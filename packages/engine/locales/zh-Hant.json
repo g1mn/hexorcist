@@ -100,5 +100,6 @@
   "explainCheckerLangMismatch": "格式正確的 lang",
   "explainReaderLangMismatch": "用錯誤的語音朗讀文字",
   "explainCheckerSymbolOnlyName": "非空名稱",
-  "explainReaderSymbolOnlyName": "只讀出符號名稱或角色"
+  "explainReaderSymbolOnlyName": "只讀出符號名稱或角色",
+  "recordsNoReadings": "目前還沒有真實的螢幕閱讀器錄製。只有在執行 sr-record 工作流程並轉換其輸出後，才會出現在這裡。"
 }

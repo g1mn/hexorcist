@@ -100,5 +100,6 @@
   "explainCheckerLangMismatch": "lang bien formé",
   "explainReaderLangMismatch": "lit le texte avec la mauvaise voix",
   "explainCheckerSymbolOnlyName": "nom non vide",
-  "explainReaderSymbolOnlyName": "dit le nom d’un symbole ou seulement le rôle"
+  "explainReaderSymbolOnlyName": "dit le nom d’un symbole ou seulement le rôle",
+  "recordsNoReadings": "Aucun enregistrement réel de lecteur d’écran n’existe encore. Les lectures n’apparaissent ici qu’après l’exécution du workflow sr-record et la conversion de sa sortie."
 }

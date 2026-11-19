@@ -55,7 +55,16 @@ Five hooks in `.kiro/hooks/`, one JSON file each (`"version": "v1"`). Every comm
 - Write a Pre Tool Use hook only after the CLI mode it runs exists and passes its tests: a failing hook blocks every shell command.
 
 ## MCP
-- Workspace `packages/mcp/` (`hexorcist-mcp`), server `hexorcist-judge` in `packages/mcp/bin/judge.js`, built on `@modelcontextprotocol/sdk` with the stdio transport.
-- Tool `check_html` (`{ html, lang? }`): returns the `hexorcist check --json` report (`"approximate": true`) as text and `structuredContent`. The work is in the pure function `checkHtml(html, lang)` in `packages/mcp/src/check-html.js`.
-- Read-only, no network, no writes, no telemetry. `html` up to 2 MB; missing or empty `html`, larger input, or an unknown `lang` gives an `isError: true` result.
-- Config: `.kiro/settings/mcp.json` runs `node packages/mcp/bin/judge.js`.
+- Workspace `packages/mcp/` (`hexorcist-mcp`), built on `@modelcontextprotocol/sdk` with the stdio transport. Spec: `.kiro/specs/mcp-servers/`.
+- Server `hexorcist-judge` (`packages/mcp/bin/judge.js`), four tools:
+  - `check_html` (`{ html, lang? }`, unchanged since b02): returns the `hexorcist check --json` report (`"approximate": true`) as text and `structuredContent`. The work is in the pure function `checkHtml(html, lang)` in `packages/mcp/src/check-html.js`.
+  - `check` (`{ html? | path?, lang? }`, exactly one): `html` goes through the same `checkHtml`; `path` is relative to the repository root, must stay inside it and have a configured extension. Writes no `.hexorcist/` state.
+  - `explain` (`{ rule, lang? }`): id, WCAG basis, checker view, approximate reader view, fix hint, bugfix spec path (locale keys `explainChecker<Pascal>`, `explainReader<Pascal>`, `fix<Pascal>`).
+  - `speak` (`{ html, selector?, lang? }`): approximate spoken lines from `speakLines`, last line the `approximateNote`.
+- Server `hexorcist-records` (`packages/mcp/bin/records.js`): `list_cases`, `get_case`, `list_readings` over `records/` (resolved from the script location; `--records <dir>` for tests only). `records/readings/` holds real screen reader output only; never invent one.
+- Read-only, no network, no writes, no telemetry. `html` up to 2 MB; bad input gives an `isError: true` result, never a crash.
+- Config: the workspace custom agent `.kiro/agents/exorcist.json` registers both servers (`node packages/mcp/bin/judge.js`, `node packages/mcp/bin/records.js`, no `env`). `.kiro/settings/mcp.json` is not used: writes under `.kiro/settings/` are denied to the agent. Later batches extend this agent; do not add a second agent file.
+
+## Screen reader recording
+- `.github/workflows/sr-record.yml` (manual `workflow_dispatch`) records NVDA on the cases of `records/cases.json` with `tools/sr-record/` (outside the workspaces, like `tools/sr-smoke/`). Never run the recorder or `@guidepup/setup` locally.
+- `tools/sr-record/to-readings.js` (Node built-ins only) converts the artifact into `records/readings/<case>.<screen reader>.<base|head>.json`.

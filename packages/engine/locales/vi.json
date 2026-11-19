@@ -100,5 +100,6 @@
   "explainCheckerLangMismatch": "lang đúng định dạng",
   "explainReaderLangMismatch": "đọc văn bản bằng giọng sai",
   "explainCheckerSymbolOnlyName": "tên không rỗng",
-  "explainReaderSymbolOnlyName": "đọc tên ký hiệu hoặc chỉ đọc vai trò"
+  "explainReaderSymbolOnlyName": "đọc tên ký hiệu hoặc chỉ đọc vai trò",
+  "recordsNoReadings": "Chưa có bản ghi trình đọc màn hình thật nào. Bản đọc chỉ xuất hiện ở đây sau khi workflow sr-record đã chạy và kết quả của nó đã được chuyển đổi."
 }

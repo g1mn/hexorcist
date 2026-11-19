@@ -100,5 +100,6 @@
   "explainCheckerLangMismatch": "正しい形式の lang",
   "explainReaderLangMismatch": "テキストを違う言語の音声で読む",
   "explainCheckerSymbolOnlyName": "空でない名前",
-  "explainReaderSymbolOnlyName": "記号の名前かロールだけを読む"
+  "explainReaderSymbolOnlyName": "記号の名前かロールだけを読む",
+  "recordsNoReadings": "実際のスクリーンリーダーの記録はまだありません。sr-record ワークフローを実行し、その出力を変換した後にだけここに表示されます。"
 }

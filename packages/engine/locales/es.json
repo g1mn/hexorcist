@@ -100,5 +100,6 @@
   "explainCheckerLangMismatch": "lang bien formado",
   "explainReaderLangMismatch": "lee el texto con la voz equivocada",
   "explainCheckerSymbolOnlyName": "nombre no vacío",
-  "explainReaderSymbolOnlyName": "dice el nombre de un símbolo o solo el rol"
+  "explainReaderSymbolOnlyName": "dice el nombre de un símbolo o solo el rol",
+  "recordsNoReadings": "Todavía no existe ninguna grabación real de un lector de pantalla. Las lecturas aparecen aquí solo después de ejecutar el flujo sr-record y convertir su salida."
 }
