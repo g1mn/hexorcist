@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>broken-idref: possessed</title></head>
+<body>
+  <main>
+    <form action="/signup">
+      <!-- Case 1: aria-labelledby with a misspelled id. -->
+      <span id="email-label">Email address</span>
+      <input id="email" type="email" aria-labelledby="emial-label">
+
+      <!-- Case 2: label[for] with a different case. -->
+      <label id="name-label" for="Fullname">Full name</label>
+      <input id="fullname" type="text">
+
+      <!-- Case 3: aria-labelledby that resolves only to an empty element. -->
+      <span id="pw-label"></span>
+      <input id="pw" type="password" aria-labelledby="pw-label">
+
+      <!-- Case 4: aria-describedby to an element that does not exist. -->
+      <input id="phone" type="tel" aria-label="Phone" aria-describedby="phone-help">
+    </form>
+  </main>
+</body>
+</html>

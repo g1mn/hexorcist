@@ -11,6 +11,18 @@
     "possessed": 0,
     "rules": []
   },
+  "fixtures/broken-idref/possessed.html": {
+    "kind": "possessed",
+    "possessed": 4,
+    "rules": [
+      "broken-idref"
+    ]
+  },
+  "fixtures/broken-idref/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
   "fixtures/generic-name/possessed.html": {
     "kind": "possessed",
     "possessed": 6,
@@ -73,6 +85,18 @@
     "possessed": 0,
     "rules": []
   },
+  "fixtures/lang-mismatch/possessed.html": {
+    "kind": "possessed",
+    "possessed": 2,
+    "rules": [
+      "lang-mismatch"
+    ]
+  },
+  "fixtures/lang-mismatch/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
   "fixtures/name-prohibited/possessed.html": {
     "kind": "possessed",
     "possessed": 4,
@@ -85,11 +109,48 @@
     "possessed": 0,
     "rules": []
   },
+  "fixtures/presentational-image-alt/possessed.html": {
+    "kind": "possessed",
+    "possessed": 3,
+    "rules": [
+      "presentational-image-alt"
+    ]
+  },
+  "fixtures/presentational-image-alt/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
+  "fixtures/role-strips-semantics/possessed.html": {
+    "kind": "possessed",
+    "possessed": 6,
+    "rules": [
+      "interactive-not-focusable",
+      "role-strips-semantics"
+    ]
+  },
+  "fixtures/role-strips-semantics/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
+  },
   "fixtures/smoke.html": {
     "kind": "other",
     "possessed": 1,
     "rules": [
       "label-in-name"
     ]
+  },
+  "fixtures/symbol-only-name/possessed.html": {
+    "kind": "possessed",
+    "possessed": 4,
+    "rules": [
+      "symbol-only-name"
+    ]
+  },
+  "fixtures/symbol-only-name/real.html": {
+    "kind": "real",
+    "possessed": 0,
+    "rules": []
   }
 }

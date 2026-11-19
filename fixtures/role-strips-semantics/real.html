@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>role-strips-semantics: real</title></head>
+<body>
+  <!-- Case 1: native nav keeps its landmark. -->
+  <nav id="site-nav">
+    <a href="/">Home</a>
+    <a href="/docs">Docs</a>
+  </nav>
+  <main>
+    <!-- Case 2: native heading. -->
+    <h2 id="pricing">Pricing</h2>
+    <!-- Case 3: a button inside the heading instead of a changed role. -->
+    <h3 id="account"><button type="button">Account</button></h3>
+    <!-- Case 4: native list. -->
+    <ul id="features">
+      <li>Fast</li>
+      <li>Private</li>
+      <li>Accessible</li>
+    </ul>
+    <!-- Case 5: data table keeps its headers; a layout table may be presentational. -->
+    <table id="plans">
+      <caption>Plans</caption>
+      <tr><th>Plan</th><th>Price</th></tr>
+      <tr><td>Basic</td><td>5</td></tr>
+    </table>
+    <table id="layout" role="presentation">
+      <tr><td>Left column</td><td>Right column</td></tr>
+    </table>
+  </main>
+</body>
+</html>

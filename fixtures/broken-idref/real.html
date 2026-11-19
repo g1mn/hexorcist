@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>broken-idref: real</title></head>
+<body>
+  <main>
+    <form action="/signup">
+      <!-- Case 1: the id matches. -->
+      <span id="email-label">Email address</span>
+      <input id="email" type="email" aria-labelledby="email-label">
+
+      <!-- Case 2: for matches the id of the field, same case. -->
+      <label id="name-label" for="fullname">Full name</label>
+      <input id="fullname" type="text">
+
+      <!-- Case 3: the referenced element has text. -->
+      <span id="pw-label">Password</span>
+      <input id="pw" type="password" aria-labelledby="pw-label">
+
+      <!-- Case 4: the description exists. -->
+      <input id="phone" type="tel" aria-label="Phone" aria-describedby="phone-help">
+      <p id="phone-help">Include the country code.</p>
+    </form>
+  </main>
+</body>
+</html>

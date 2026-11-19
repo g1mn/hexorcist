@@ -2,20 +2,30 @@
 // `node packages/engine/bin/hexorcist.js wire` after adding or removing a rule file.
 
 import altFilenameDuplicate from './alt-filename-duplicate.js';
+import brokenIdref from './broken-idref.js';
 import genericName from './generic-name.js';
 import hiddenVisibleContent from './hidden-visible-content.js';
 import interactiveNotFocusable from './interactive-not-focusable.js';
 import interactiveTabindexRemoved from './interactive-tabindex-removed.js';
 import labelInName from './label-in-name.js';
+import langMismatch from './lang-mismatch.js';
 import nameProhibited from './name-prohibited.js';
+import presentationalImageAlt from './presentational-image-alt.js';
+import roleStripsSemantics from './role-strips-semantics.js';
+import symbolOnlyName from './symbol-only-name.js';
 
 /** @type {import('./_types.js').Rule[]} */
 export const rules = [
   altFilenameDuplicate,
+  brokenIdref,
   genericName,
   hiddenVisibleContent,
   interactiveNotFocusable,
   interactiveTabindexRemoved,
   labelInName,
+  langMismatch,
   nameProhibited,
+  presentationalImageAlt,
+  roleStripsSemantics,
+  symbolOnlyName,
 ];

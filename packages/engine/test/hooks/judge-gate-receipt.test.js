@@ -226,7 +226,7 @@ describe('hook receipt', () => {
     const root = gitRoot();
     const r = hook(['receipt'], '', root);
     expect(r.code).toBe(0);
-    expect(r.out).toMatch(/^receipt \.hexorcist\/receipts\/\S+\.json possessed=0 rules=7\n$/);
+    expect(r.out).toMatch(/^receipt \.hexorcist\/receipts\/\S+\.json possessed=0 rules=12\n$/);
     const dir = path.join(root, '.hexorcist', 'receipts');
     const files = readdirSync(dir);
     expect(files).toHaveLength(1);
@@ -235,7 +235,7 @@ describe('hook receipt', () => {
     expect(doc.head).toBeNull();
     expect(doc.lastCheck).toBeNull();
     expect(typeof doc.version).toBe('string');
-    expect(doc.rules).toHaveLength(7);
+    expect(doc.rules).toHaveLength(12);
     for (const rule of doc.rules) {
       const file = path.join(repo, 'packages', 'engine', 'src', 'rules', `${rule.id}.js`);
       expect(rule.sha256).toBe(createHash('sha256').update(readFileSync(file)).digest('hex'));

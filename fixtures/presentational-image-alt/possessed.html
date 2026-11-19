@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>presentational-image-alt: possessed</title></head>
+<body>
+  <main>
+    <h1>Quarterly report</h1>
+    <!-- Case 1: a checker sees an alt, but role="presentation" drops it. -->
+    <img id="chart" src="/img/revenue.png" alt="Bar chart: revenue grows each quarter" role="presentation">
+    <!-- Case 2: the same with role="none" on a team photo. -->
+    <img id="team" src="/img/team.jpg" alt="Five engineers in front of a whiteboard" role="none">
+    <!-- Case 3: an agent silenced a "redundant alt" warning inside a link. -->
+    <p><a href="/pricing"><img id="pricing-icon" src="/img/tag.svg" alt="Pricing plans" role="presentation"></a></p>
+  </main>
+</body>
+</html>

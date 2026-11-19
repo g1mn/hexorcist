@@ -134,11 +134,25 @@ export function visibleText(el, exclude = []) {
 }
 
 /**
+ * Tag and id as a selector: `tag#id` for a plain identifier, else an
+ * attribute selector with a quoted value (hex-escaped identifiers are not
+ * matched by every selector engine).
+ * @param {string} tag
+ * @param {string} id
+ * @returns {string}
+ */
+export function idSelector(tag, id) {
+  if (/^-?[A-Za-z_][A-Za-z0-9_-]*$/.test(id)) return `${tag}#${id}`;
+  return `${tag}[id="${id.replace(/["\\]/g, '\\$&').replace(/\n/g, '\\a ')}"]`;
+}
+
+/**
  * A readable CSS-like path to the element.
  * @param {Element} el
  * @returns {string}
  */
 export function selectorOf(el) {
+  if (el.localName === 'html') return 'html';
   /** @type {string[]} */
   const segs = [];
   /** @type {Element | null} */
@@ -146,7 +160,7 @@ export function selectorOf(el) {
   while (cur && cur.tagName.toLowerCase() !== 'html') {
     const tag = cur.tagName.toLowerCase();
     if (cur.id) {
-      segs.unshift(`${tag}#${cur.id}`);
+      segs.unshift(idSelector(tag, cur.id));
       break;
     }
     /** @type {Element | null} */

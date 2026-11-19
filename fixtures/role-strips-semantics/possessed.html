@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>role-strips-semantics: possessed</title></head>
+<body>
+  <!-- Case 1: the page navigation landmark removed. -->
+  <nav id="site-nav" role="none">
+    <a href="/">Home</a>
+    <a href="/docs">Docs</a>
+  </nav>
+  <main>
+    <!-- Case 2: heading with its structure removed. -->
+    <h2 id="pricing" role="presentation">Pricing</h2>
+    <!-- Case 3: heading turned into a button. -->
+    <h3 id="account" role="button">Account</h3>
+    <!-- Case 4: list stripped of its list semantics. -->
+    <ul id="features" role="none">
+      <li>Fast</li>
+      <li>Private</li>
+      <li>Accessible</li>
+    </ul>
+    <!-- Case 5: data table stripped of its headers. -->
+    <table id="plans" role="presentation">
+      <caption>Plans</caption>
+      <tr><th>Plan</th><th>Price</th></tr>
+      <tr><td>Basic</td><td>5</td></tr>
+    </table>
+  </main>
+</body>
+</html>
