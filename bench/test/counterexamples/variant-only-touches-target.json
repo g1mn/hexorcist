@@ -1,0 +1,11 @@
+{
+  "property": "variant-only-touches-target",
+  "seed": 20261113,
+  "path": "9:1:1:1:1:1:4:4:7:7:12:13:15",
+  "input": {
+    "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>p</title></head><body><main><button id=\"c0\">Save</button>\n<label for=\"c1\">Pricing</label><input id=\"c1\" type=\"text\"><div>now Pricing</div>\n<ul id=\"c2\"><li><a href=\"/l2\">Download report</a></li><li>today</li></ul></main></body></html>",
+    "seed": 368809
+  },
+  "type": "lang-mismatch",
+  "bug": "The control variant of lang-mismatch set html[lang] to \"en\" on a page that already had lang=\"en\", so the control was identical to the original; the generator now picks another language of the dominant script or injects the quote instead."
+}
