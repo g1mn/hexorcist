@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "docs-sync",
+      "description": "Regenerate docs/rules.md and the README rules table when a rule, a locale file, a web i18n file or a bugfix spec is saved, and list i18n gaps.",
+      "trigger": "PostFileSave",
+      "matcher": "(packages/engine/src/rules/[^/]+\\.js|packages/engine/locales/[^/]+\\.json|web/i18n/[^/]+\\.json|\\.kiro/specs/[^/]+/bugfix\\.md)$",
+      "action": {
+        "type": "command",
+        "command": "node packages/engine/bin/hexorcist.js docs --write"
+      },
+      "timeout": 60
+    }
+  ]
+}

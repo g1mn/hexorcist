@@ -27,6 +27,10 @@ if (argv[0] === 'wire' || (argv[0] === 'hook' && argv[1] === 'wire')) {
   // Like wire, freeze reads rule files as text and never imports them.
   const { runFreezeCli } = await import('../src/freeze.js');
   process.exitCode = runFreezeCli(argv.slice(1), io);
+} else if (argv[0] === 'docs') {
+  // Like wire and freeze, docs reads rule files as text and never imports them.
+  const { runDocsCli } = await import('../src/docs.js');
+  process.exitCode = runDocsCli(argv.slice(1), io);
 } else {
   const { run } = await import('../src/cli.js');
   process.exitCode = run(argv, io);
