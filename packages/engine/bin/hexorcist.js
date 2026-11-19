@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs';
-import { run } from '../src/cli.js';
 
 /** Read all of STDIN. A terminal or an unreadable STDIN gives "". */
 function readStdin() {
@@ -12,8 +11,19 @@ function readStdin() {
   }
 }
 
-process.exitCode = run(process.argv.slice(2), {
-  out: (s) => process.stdout.write(s),
-  err: (s) => process.stderr.write(s),
+const argv = process.argv.slice(2);
+const io = {
+  out: (/** @type {string} */ s) => process.stdout.write(s),
+  err: (/** @type {string} */ s) => process.stderr.write(s),
   stdin: readStdin,
-});
+};
+
+// `wire` and `hook wire` load no rule file, so they still work while a new
+// rule file is empty or half written.
+if (argv[0] === 'wire' || (argv[0] === 'hook' && argv[1] === 'wire')) {
+  const { runWireCli } = await import('../src/wire.js');
+  process.exitCode = runWireCli(argv, io);
+} else {
+  const { run } = await import('../src/cli.js');
+  process.exitCode = run(argv, io);
+}

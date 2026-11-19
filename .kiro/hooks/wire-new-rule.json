@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "wire-new-rule",
+      "description": "When a rule file is created, regenerate the rule registry, create fixture stubs, add empty locale keys and print the checklist for the new rule. Never blocks.",
+      "trigger": "PostFileCreate",
+      "matcher": "packages/engine/src/rules/[^/]+\\.js$",
+      "action": {
+        "type": "command",
+        "command": "node packages/engine/bin/hexorcist.js hook wire"
+      },
+      "timeout": 30
+    }
+  ]
+}

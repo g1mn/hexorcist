@@ -5,6 +5,7 @@ import { checkHtml } from './runner.js';
 import { createTranslator } from './i18n.js';
 import { changedWebFiles, runExpect, runGate, runJudge, runReceipt } from './hooks.js';
 import { loadConfig } from './config.js';
+import { runWireCli } from './wire.js';
 
 export const VERSION = '0.1.0';
 
@@ -42,7 +43,7 @@ export function parseArgs(argv) {
   }
   [r.command, r.target] = positional;
   if (!r.error) {
-    if (r.command !== 'check') r.error = 'expected command "check"';
+    if (r.command !== 'check') r.error = 'expected command "check" or "wire"';
     else if (r.changed) {
       if (positional.length > 1) r.error = '--changed takes no <file|dir>';
     } else if (r.root) r.error = '--root is only valid with --changed';
@@ -124,7 +125,7 @@ export function parseHookArgs(argv) {
   r.mode = positional[0];
   if (!r.error) {
     if (positional.length !== 1 || !['judge', 'expect', 'gate', 'receipt'].includes(r.mode ?? '')) {
-      r.error = 'expected "hook judge", "hook expect", "hook gate" or "hook receipt"';
+      r.error = 'expected "hook judge", "hook expect", "hook gate", "hook receipt" or "hook wire"';
     } else if (r.all && r.mode !== 'expect') r.error = '--all is only valid for "hook expect"';
   }
   return r;
@@ -162,6 +163,7 @@ function runHook(argv, io) {
  * @returns {number}
  */
 export function run(argv, io) {
+  if (argv[0] === 'wire' || (argv[0] === 'hook' && argv[1] === 'wire')) return runWireCli(argv, io);
   if (argv[0] === 'hook') return runHook(argv.slice(1), io);
   const args = parseArgs(argv);
   const t = createTranslator(args.lang);
