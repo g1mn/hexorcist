@@ -1,0 +1,34 @@
+{
+  "manifest": {
+    "path": "bench/out/manifest.json",
+    "sha256": "6a82d899a4bb8b64407e57b18e5ba182d16cf56e23607910a8203165356e1a63",
+    "items": 480,
+    "sets": {
+      "variants": 480
+    }
+  },
+  "seed": 1,
+  "tools": {
+    "hexorcist": {
+      "variants": {
+        "tp": 236,
+        "fp": 0,
+        "fn": 4,
+        "tn": 240,
+        "precision": 1,
+        "precisionCi": [
+          0.9839833409152283,
+          1
+        ],
+        "recall": 0.9833333333333333,
+        "recallCi": [
+          0.9579378178300673,
+          0.9935000593232985
+        ],
+        "errors": 0,
+        "possessed": 240,
+        "matched": 236
+      }
+    }
+  }
+}
