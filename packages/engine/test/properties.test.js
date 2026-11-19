@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
 import { readFileSync } from 'node:fs';
 import { checkHtml } from '../src/runner.js';
+import { rules } from '../src/rules/index.js';
+import { parseHtml } from '../src/parse.js';
 import { checkHtml as mcpCheckHtml } from '../../mcp/src/check-html.js';
 
 // Fixed seed and number of runs so every run is repeatable.
@@ -352,6 +354,291 @@ describe('aria-hidden on visible content', () => {
         );
         expect(hits.length, html).toBe(hideIcon ? 0 : 1);
       }),
+      SETTINGS,
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Properties 4 and 5: a grammar of small HTML documents.
+// ---------------------------------------------------------------------------
+
+/**
+ * A node of the document model: an element, or a text node.
+ * @typedef {{ text: string }} TextNode
+ * @typedef {{ tag: string, attrs: [string, string][], children: DocNode[] }} ElementNode
+ * @typedef {TextNode | ElementNode} DocNode
+ * @typedef {{ lang: string | null, body: DocNode[] }} DocModel
+ */
+
+const TAGS = [
+  'div', 'span', 'p', 'a', 'button', 'img', 'ul', 'ol', 'li', 'h1', 'h2', 'nav', 'main', 'table', 'tr', 'td', 'th',
+  'caption', 'input', 'label', 'select', 'textarea', 'svg', 'title', 'dialog', 'details', 'summary',
+];
+const VOID = new Set(['img', 'input']);
+const TEXT_ONLY = new Set(['textarea', 'title']);
+const BLOCK = new Set(['div', 'p', 'ul', 'ol', 'li', 'h1', 'h2', 'nav', 'main', 'table', 'caption', 'dialog', 'details']);
+
+const ROLE_NAMES = [
+  'alert', 'alertdialog', 'application', 'article', 'banner', 'button', 'cell', 'checkbox', 'columnheader', 'combobox',
+  'complementary', 'contentinfo', 'definition', 'dialog', 'directory', 'document', 'feed', 'figure', 'form', 'generic',
+  'grid', 'gridcell', 'group', 'heading', 'img', 'link', 'list', 'listbox', 'listitem', 'log', 'main', 'marquee', 'math',
+  'menu', 'menubar', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'meter', 'navigation', 'none', 'note', 'option',
+  'presentation', 'progressbar', 'radio', 'radiogroup', 'region', 'row', 'rowgroup', 'rowheader', 'scrollbar', 'search',
+  'searchbox', 'separator', 'slider', 'spinbutton', 'status', 'switch', 'tab', 'table', 'tablist', 'tabpanel', 'term',
+  'textbox', 'timer', 'toolbar', 'tooltip', 'tree', 'treegrid', 'treeitem',
+];
+const BAD_ROLES = ['foo', '', 'button link', 'Presentation', 'NONE', ' none', 'none presentation', 'x-widget'];
+const GRAMMAR_TEXTS = [
+  '', ' ', '   ', '×', '☰', '›', '⋮', '…', '★', '\uE8B6', 'Save', 'Close dialog', 'Home', 'Submit order', 'click here',
+  'image', 'photo.jpg', '저장', '한국어로 작성된 긴 문장입니다 정말로 아주 길게 이어집니다 끝까지', 'ボタン',
+  'これはとてもながいにほんごのぶんしょうです', 'Привет всем', '42',
+];
+const GRAMMAR_IDS = ['a1', 'a2', 'b', 'A1', '1x', 'a:b', 'dup'];
+const GRAMMAR_IDREFS = ['a1', 'a2 b', 'A1', 'zz', 'dup a1', '', ' ', 'a:b', '1x', 'b b'];
+const GRAMMAR_LANGS = ['en', 'ko', 'ja', 'zh-Hant', 'sr-Latn', 'ru', 'fr-CA', 'xx', 'e', 'en_US', '', '123', 'ko-KR', 'EN', 'de-'];
+const STYLES = ['display:none', 'display: none !important', 'color:red', 'visibility:hidden', 'DISPLAY:NONE', 'display:block'];
+
+// Classes of the grammar: the hidden-state and visually-hidden names of the
+// data file keep their name in transforms, the others are renamed.
+const HIDDEN_STATE = JSON.parse(readFileSync(new URL('../src/data/hidden-state.json', import.meta.url), 'utf8'));
+const KEEP_CLASSES = new Set([
+  ...HIDDEN_STATE.hiddenState.flatMap((/** @type {{ class: string, unless?: string }} */ e) => [e.class, ...(e.unless ? [e.unless] : [])]),
+  ...HIDDEN_STATE.visuallyHidden,
+]);
+const GRAMMAR_CLASSES = [...KEEP_CLASSES, 'card', 'btn', 'row', 'wrap', 'x1'];
+
+const gTextArb = fc.constantFrom(...GRAMMAR_TEXTS);
+const idrefArb = fc.constantFrom(...GRAMMAR_IDREFS);
+const intArb = fc.integer({ min: -2, max: 3 }).map(String);
+
+const attrsArb = fc
+  .record(
+    {
+      id: fc.constantFrom(...GRAMMAR_IDS),
+      role: fc.oneof(fc.constantFrom(...ROLE_NAMES), fc.constantFrom(...BAD_ROLES)),
+      'aria-label': gTextArb,
+      'aria-labelledby': idrefArb,
+      'aria-describedby': idrefArb,
+      'aria-errormessage': idrefArb,
+      'aria-activedescendant': idrefArb,
+      'aria-controls': idrefArb,
+      'aria-owns': idrefArb,
+      'aria-hidden': fc.constantFrom('true', 'false', 'TRUE', '', ' true', 'x'),
+      'aria-expanded': fc.constantFrom('true', 'false'),
+      'aria-checked': fc.constantFrom('true', 'false', 'mixed'),
+      'aria-disabled': fc.constantFrom('true', 'false'),
+      'aria-live': fc.constantFrom('polite', 'off', 'assertive'),
+      'aria-level': fc.integer({ min: 1, max: 6 }).map(String),
+      'aria-roledescription': gTextArb,
+      tabindex: fc.oneof(intArb, fc.constantFrom('x', '')),
+      alt: gTextArb,
+      title: gTextArb,
+      lang: fc.constantFrom(...GRAMMAR_LANGS),
+      hidden: fc.constant(''),
+      inert: fc.constant(''),
+      open: fc.constant(''),
+      disabled: fc.constant(''),
+      contenteditable: fc.constantFrom('true', 'false', ''),
+      style: fc.constantFrom(...STYLES),
+      class: fc.array(fc.constantFrom(...GRAMMAR_CLASSES), { minLength: 1, maxLength: 3 }).map((c) => c.join(' ')),
+      href: fc.constantFrom('/x', '#', ''),
+      src: fc.constantFrom('/a.png', '/img/photo.jpg', ''),
+      for: idrefArb,
+      headers: idrefArb,
+      type: fc.constantFrom('text', 'checkbox', 'radio', 'hidden', 'button', 'submit', 'image'),
+      value: gTextArb,
+    },
+    { requiredKeys: [] },
+  )
+  .map((r) => /** @type {[string, string][]} */ (Object.entries(r)));
+
+/** @type {fc.Arbitrary<DocNode>} */
+const { node: nodeArb } = fc.letrec((tie) => ({
+  node: fc.oneof(
+    { maxDepth: 5, depthIdentifier: 'grammar-depth' },
+    fc.record({ text: gTextArb }),
+    fc.record({
+      tag: fc.constantFrom(...TAGS),
+      attrs: attrsArb,
+      children: fc.array(/** @type {fc.Arbitrary<DocNode>} */ (tie('node')), { maxLength: 3 }),
+    }),
+  ),
+}));
+
+/** @type {fc.Arbitrary<DocModel>} */
+const randomDocArb = fc.record({
+  lang: fc.option(fc.constantFrom(...GRAMMAR_LANGS), { nil: null }),
+  body: fc.array(nodeArb, { minLength: 1, maxLength: 4 }),
+});
+
+/**
+ * The components of b02 (correct markup) as document nodes.
+ * @param {Component} c
+ * @param {number} i
+ * @returns {ElementNode}
+ */
+function componentNode(c, i) {
+  const id = `c${i}`;
+  /** @param {string} tag @param {[string, string][]} attrs @param {string} text @returns {ElementNode} */
+  const el = (tag, attrs, text) => ({ tag, attrs: [['id', id], ...attrs], children: text ? [{ text }] : [] });
+  switch (c.kind) {
+    case 'button':
+      return el('button', [], c.a);
+    case 'link':
+      return el('a', [['href', `/p${i}`]], c.a);
+    case 'img':
+      return el('img', [['src', `/img/pic${i}.jpg`], ['alt', c.c]], '');
+    case 'decorative':
+      return el('img', [['src', `/img/deco${i}.png`], ['alt', '']], '');
+    case 'labelled':
+      return el('button', [['aria-label', `${c.a} ${c.b}`]], c.a);
+    case 'roleImg':
+      return el('span', [['role', 'img'], ['aria-label', c.c]], '★');
+    default:
+      return el('div', [['role', 'button'], ['tabindex', '0']], c.a);
+  }
+}
+
+/** @type {fc.Arbitrary<DocModel>} */
+const correctDocArb = fc
+  .array(componentArb, { minLength: 1, maxLength: 8 })
+  .map((comps) => ({ lang: 'en', body: [{ tag: 'main', attrs: [], children: comps.map(componentNode) }] }));
+
+/** @typedef {{ comments: boolean, whitespace: boolean, reverseAttrs: boolean, rename: boolean }} Transform */
+
+/** @type {Transform} */
+const PLAIN = { comments: false, whitespace: false, reverseAttrs: false, rename: false };
+
+/**
+ * @param {DocNode} n
+ * @returns {n is TextNode}
+ */
+const isText = (n) => 'text' in n;
+
+/**
+ * Render a node list. Comments go between element siblings only; whitespace
+ * goes between two block-level siblings only.
+ * @param {DocNode[]} nodes
+ * @param {Transform} t
+ * @param {string} parent
+ * @returns {string}
+ */
+function renderNodes(nodes, t, parent) {
+  const rcdata = TEXT_ONLY.has(parent);
+  const foreign = parent === 'svg';
+  let out = '';
+  nodes.forEach((n, i) => {
+    const prev = i > 0 ? nodes[i - 1] : null;
+    if (t.comments && !rcdata && !isText(n) && (i === 0 || (prev && !isText(prev)))) out += '<!--c-->';
+    if (t.whitespace && !rcdata && !foreign && prev && !isText(prev) && !isText(n) && BLOCK.has(n.tag) && BLOCK.has(prev.tag)) {
+      out += '\n  ';
+    }
+    out += renderNode(n, t);
+    if (t.comments && !rcdata && !isText(n) && i === nodes.length - 1) out += '<!--c-->';
+  });
+  return out;
+}
+
+/**
+ * @param {DocNode} n
+ * @param {Transform} t
+ * @returns {string}
+ */
+function renderNode(n, t) {
+  if (isText(n)) return esc(n.text);
+  let attrs = t.reverseAttrs ? [...n.attrs].reverse() : n.attrs;
+  if (t.rename) {
+    attrs = attrs.map(([k, v]) =>
+      k === 'class' ? [k, v.split(' ').map((c) => (KEEP_CLASSES.has(c) ? c : `zz_${c}`)).join(' ')] : [k, v],
+    );
+  }
+  const open = `<${n.tag}${attrs.map(([k, v]) => ` ${k}="${esc(v)}"`).join('')}>`;
+  if (VOID.has(n.tag)) return open;
+  const inner = TEXT_ONLY.has(n.tag)
+    ? n.children.filter(isText).map((c) => esc(c.text)).join('')
+    : renderNodes(n.children, t, n.tag);
+  return `${open}${inner}</${n.tag}>`;
+}
+
+/**
+ * @param {DocModel} m
+ * @param {Transform} t
+ * @returns {string}
+ */
+function renderDoc(m, t) {
+  const lang = m.lang === null ? '' : ` lang="${esc(m.lang)}"`;
+  return `<!doctype html><html${lang}><head><meta charset="utf-8"><title>g</title></head><body>${renderNodes(m.body, t, 'body')}</body></html>`;
+}
+
+describe('grammar of small documents', () => {
+  it('regression: saved counterexample (selector of an id that starts with a digit)', () => {
+    const saved = JSON.parse(
+      readFileSync(new URL('./counterexamples/never-throws-well-formed.json', import.meta.url), 'utf8'),
+    );
+    const model = saved.counterexample[0];
+    const html = renderDoc(model, PLAIN);
+    expect(html).toBe(saved.html);
+    const doc = parseHtml(html);
+    const found = checkHtml(html);
+    expect(found.length).toBeGreaterThan(0);
+    for (const f of found) expect(doc.querySelector(f.selector), f.selector).not.toBeNull();
+  });
+
+  it('property: never-throws-well-formed', () => {
+    const ids = new Set(rules.map((r) => r.id));
+    fc.assert(
+      fc.property(randomDocArb, (model) => {
+        const html = renderDoc(model, PLAIN);
+        const result = mcpCheckHtml(html);
+        if (result.isError) throw new Error(result.message);
+        expect(result.report.approximate, html).toBe(true);
+        const doc = parseHtml(html);
+        for (const f of checkHtml(html)) {
+          expect(ids.has(f.rule), `${f.rule} in ${html}`).toBe(true);
+          expect(f.verdict, html).toBe('possessed');
+          expect(typeof f.selector === 'string' && f.selector !== '', html).toBe(true);
+          expect(doc.querySelector(f.selector), `${f.selector} in ${html}`).not.toBeNull();
+          expect(typeof f.checkerSees, html).toBe('string');
+          expect(typeof f.readerSays, html).toBe('string');
+        }
+      }),
+      SETTINGS,
+    );
+  });
+
+  /**
+   * Findings as (rule, element position in document order), sorted.
+   * @param {string} html
+   * @returns {string[]}
+   */
+  const positions = (html) => {
+    const doc = parseHtml(html);
+    const all = Array.from(doc.querySelectorAll('*'));
+    return checkHtml(html)
+      .map((f) => {
+        const el = doc.querySelector(f.selector);
+        return `${f.rule}@${el ? all.indexOf(el) : -1}`;
+      })
+      .sort();
+  };
+
+  it('property: non-semantic-invariance', () => {
+    fc.assert(
+      fc.property(
+        fc.oneof(randomDocArb, correctDocArb),
+        fc.record({
+          comments: fc.boolean(),
+          whitespace: fc.boolean(),
+          reverseAttrs: fc.boolean(),
+          rename: fc.boolean(),
+        }),
+        (model, transform) => {
+          const plain = renderDoc(model, PLAIN);
+          const changed = renderDoc(model, transform);
+          expect(positions(changed), `${plain}\n${changed}`).toEqual(positions(plain));
+        },
+      ),
       SETTINGS,
     );
   });
