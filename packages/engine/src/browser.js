@@ -43,7 +43,7 @@ export function parseInBrowser(html, Parser) {
  * and the approximate spoken lines.
  * @param {string} html
  * @param {{ lang?: string, Parser?: ParserCtor, file?: string }} [options]
- * @returns {{ findings: (import('./runner.js').Finding[] & { fix?: string }[]), lines: string[] }}
+ * @returns {{ findings: (import('./runner.js').Finding & { fix: string })[], lines: string[] }}
  */
 export function judgeHtml(html, options = {}) {
   const t = createTranslator(options.lang);

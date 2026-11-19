@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title data-i18n="pageTitle">Hexorcist: fixes that pass the checker and still fail a screen reader</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "dom-accessibility-api": "../node_modules/dom-accessibility-api/dist/index.mjs" } }
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skipLink">Skip to content</a>
+<header class="site-header">
+  <h1 data-i18n="pageHeading">Hexorcist catches possessed accessibility fixes</h1>
+  <div class="controls">
+    <div class="field">
+      <label for="lang-select" data-i18n="languageLabel">Language</label>
+      <select id="lang-select">
+        <option value="en" lang="en">English</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="pt" lang="pt">Português</option>
+        <option value="vi" lang="vi">Tiếng Việt</option>
+      </select>
+    </div>
+    <button type="button" id="theme-toggle" class="secondary" aria-pressed="false" data-i18n="themeToggle">Light theme</button>
+  </div>
+</header>
+<main id="main">
+  <section id="case" aria-labelledby="case-heading">
+    <h2 id="case-heading" class="section-title" data-i18n="caseHeading">A real pull request that the checkers passed</h2>
+    <div class="tools">
+      <div class="field">
+        <label for="case-select" data-i18n="caseSelectLabel">Recorded case</label>
+        <select id="case-select"></select>
+      </div>
+      <form id="pr-form" class="field grow">
+        <label for="pr-input" data-i18n="prLabel">Pull request address</label>
+        <div class="row">
+          <input id="pr-input" type="text" autocomplete="off" spellcheck="false">
+          <button type="submit" class="secondary" data-i18n="prOpen">Open</button>
+        </div>
+      </form>
+    </div>
+    <p id="pr-message" class="notice" hidden></p>
+    <div id="case-view">
+      <p class="notice" data-i18n="loading">Loading the recorded cases…</p>
+    </div>
+  </section>
+  <section id="paste" aria-labelledby="paste-heading">
+    <h2 id="paste-heading" class="section-title" data-i18n="pasteHeading">Try your own HTML</h2>
+    <p data-i18n="pasteHint">Paste a component before and after a change. The page shows the same two views for your change.</p>
+    <div class="paste-grid">
+      <div class="field">
+        <label for="html-before" data-i18n="beforeLabel">HTML before the change</label>
+        <textarea id="html-before" rows="10" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <div class="field">
+        <label for="html-after" data-i18n="afterLabel">HTML after the change</label>
+        <textarea id="html-after" rows="10" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+    </div>
+    <div class="row actions">
+      <button type="button" id="judge" class="primary" data-i18n="judgeButton">Judge</button>
+      <button type="button" id="fill-example" class="secondary" data-i18n="fillExample">Fill in an example</button>
+    </div>
+    <p id="empty-state" class="notice" data-i18n="emptyState">Nothing to judge yet. Paste HTML into both boxes, or fill in an example, then press Judge.</p>
+    <div id="paste-error" class="notice error" hidden>
+      <p id="paste-error-text"></p>
+      <button type="button" id="paste-retry" class="secondary" data-i18n="retry">Try again</button>
+    </div>
+  </section>
+  <section id="results" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading" class="section-title" tabindex="-1" data-i18n="resultsHeading">Result</h2>
+    <div id="results-body"></div>
+  </section>
+  <div id="live" role="status" aria-live="polite" class="visually-hidden"></div>
+</main>
+<footer class="site-footer">
+  <p data-i18n="privacyNote">Nothing leaves your browser. The page loads only its own files.</p>
+  <p data-i18n="footerNote">Spoken text is approximate. It is built from role and accessible name and is not a recording of a real screen reader.</p>
+</footer>
+</body>
+</html>
