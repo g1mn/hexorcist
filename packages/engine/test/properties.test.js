@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { rules } from '../src/rules/index.js';
 import { checkHtml, parseHtml } from '../src/parse.js';
 import { checkHtml as mcpCheckHtml } from '../../mcp/src/check-html.js';
-import { diffSpeech } from '../src/diff.js';
+import { diffSpeech, diffWords, splitWords } from '../src/diff.js';
 
 // Fixed seed and number of runs so every run is repeatable.
 const SETTINGS = { seed: 20261113, numRuns: 200 };
@@ -660,6 +660,41 @@ describe('diff speech', () => {
         const d = diffSpeech(before, after);
         expect(d.filter((x) => x.type !== 'added').map((x) => x.line)).toEqual(before);
         expect(d.filter((x) => x.type !== 'removed').map((x) => x.line)).toEqual(after);
+      }),
+      SETTINGS,
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Property: the line-level and the word-level speech diffs are consistent.
+// ---------------------------------------------------------------------------
+
+describe('speech diff consistency', () => {
+  const wordArb = fc.constantFrom(
+    'Close', 'menu,', 'button', 'Home', 'link', 'heading', 'level', // Latin
+    '닫기', '버튼', '메뉴,', '제목', // Hangul
+    'ボタン', 'ひらがな', 'リンク,', // Kana
+    '关闭', '對話框', '导航', // Han
+  );
+  const lineArb = fc.array(wordArb, { maxLength: 6 }).map((words) => words.join(' '));
+  const listArb = fc.array(lineArb, { maxLength: 8 });
+
+  it('property: speech-diff-consistent', () => {
+    fc.assert(
+      fc.property(listArb, listArb, lineArb, lineArb, (before, after, a, b) => {
+        // the line-level diff applied to before gives after, and the other way round
+        const d = diffSpeech(before, after);
+        expect(d.filter((x) => x.type !== 'added').map((x) => x.line)).toEqual(before);
+        expect(d.filter((x) => x.type !== 'removed').map((x) => x.line)).toEqual(after);
+        // the diff of a list with itself has only unchanged lines
+        expect(diffSpeech(before, before).every((x) => x.type === 'same')).toBe(true);
+        expect(diffSpeech(before, before).map((x) => x.line)).toEqual(before);
+        // the word-level diff keeps every word of both lines exactly once, in order
+        const w = diffWords(a, b);
+        expect(w.filter((x) => x.type !== 'added').map((x) => x.word)).toEqual(splitWords(a));
+        expect(w.filter((x) => x.type !== 'removed').map((x) => x.word)).toEqual(splitWords(b));
+        expect(diffWords(a, a).every((x) => x.type === 'same')).toBe(true);
       }),
       SETTINGS,
     );
