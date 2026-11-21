@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hexorcist-judge": {
+      "command": "node",
+      "args": ["packages/mcp/bin/judge.js"]
+    }
+  }
+}

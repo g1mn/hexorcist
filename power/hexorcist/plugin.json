@@ -1,0 +1,15 @@
+{
+  "name": "hexorcist",
+  "version": "0.1.0",
+  "description": "Judge accessibility fixes: catches edits that pass a checker but still fail a screen reader, with an approximate spoken view.",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "aria",
+    "aria-label",
+    "screen reader",
+    "WCAG",
+    "alt text"
+  ],
+  "license": "MIT"
+}
