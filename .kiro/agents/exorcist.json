@@ -3,9 +3,48 @@
   "description": "Fixes accessibility issues and checks every changed page with Hexorcist before calling a fix done.",
   "prompt": "Run the hexorcist-judge tools (check, explain, speak) on every page you change. Never call an accessibility fix done while a possessed finding remains; fix the markup and check again. Use hexorcist-records for real field cases. The spoken text Hexorcist shows is approximate, built from role and accessible name; it is not a screen reader recording.",
   "mcpServers": {
-    "hexorcist-judge": { "command": "node", "args": ["packages/mcp/bin/judge.js"] },
-    "hexorcist-records": { "command": "node", "args": ["packages/mcp/bin/records.js"] }
+    "hexorcist-judge": {
+      "command": "node",
+      "args": [
+        "packages/mcp/bin/judge.js"
+      ]
+    },
+    "hexorcist-records": {
+      "command": "node",
+      "args": [
+        "packages/mcp/bin/records.js"
+      ]
+    }
   },
-  "tools": ["read", "@hexorcist-judge", "@hexorcist-records"],
-  "allowedTools": ["read", "@hexorcist-judge", "@hexorcist-records"]
+  "tools": [
+    "@hexorcist-judge",
+    "@hexorcist-records",
+    "read"
+  ],
+  "allowedTools": [
+    "read",
+    "@hexorcist-judge",
+    "@hexorcist-records"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "hexorcist-judge/*",
+          "hexorcist-records/*"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:d1bb2ef6aaf50b12b142a4297998e4abf0b67790c0b02000795af5a0401848df",
+    "source": "sha256:05cc9fd4bbde9b4309bfe5448e98ab7142e8e98eff4acec7970e9d3f84c0d14a"
+  }
 }

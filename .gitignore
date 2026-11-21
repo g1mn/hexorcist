@@ -4,3 +4,4 @@ coverage/
 .hexorcist/
 bench/out/
 bench/results/raw/
+.kiro/agents/*.bak
