@@ -11,7 +11,7 @@
   "nothingPossessed": "Nichts besessen.",
   "summary": "{files} Dateien, {findings} Funde, {possessed} besessen",
   "approximateNote": "Der gesprochene Text ist ungefähr (approximate). Er wird aus Rolle und Name gebildet und ist keine Aufnahme eines echten Screenreaders.",
-  "usage": "Aufruf: hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
+  "usage": "Aufruf: hexorcist check <file|dir>|--changed [--json|--format pr-comment] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
   "errRead": "{path} kann nicht geprüft werden",
   "genericName": "Der zugängliche Name \"{name}\" ist nur ein allgemeines Wort aus einem Attribut. Der Screenreader sagt es, aber man weiß immer noch nicht, was dieses Element ({role}) tut.",
   "nameProhibited": "{attr} \"{name}\" steht auf einem Element mit der Rolle \"{role}\", die keinen Namen haben darf. Screenreader ignorieren ihn meist, daher kommt die Bedeutung nie an.",
@@ -103,5 +103,10 @@
   "explainReaderSymbolOnlyName": "sagt einen Symbolnamen oder nur die Rolle",
   "recordsNoReadings": "Es gibt noch keine echte Screenreader-Aufnahme. Lesungen erscheinen hier erst, nachdem der Workflow sr-record gelaufen ist und seine Ausgabe umgewandelt wurde.",
   "benchQuickSummary": "Benchmark-Schnellprüfung: {flagged} von {possessed} besessenen Varianten und {falseFlagged} von {real} Kontrollvarianten wurden bei {components} Testkomponenten gemeldet (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
-  "benchFrozenWarning": "hexorcist bench: eingefrorene Dateien wurden geändert. Die Benchmark-Zahlen wurden mit den eingefrorenen Regeln gemessen; diese Änderung macht sie ungültig, bis der Benchmark erneut ausgeführt wird."
+  "benchFrozenWarning": "hexorcist bench: eingefrorene Dateien wurden geändert. Die Benchmark-Zahlen wurden mit den eingefrorenen Regeln gemessen; diese Änderung macht sie ungültig, bis der Benchmark erneut ausgeführt wird.",
+  "prCommentTitle": "Hexorcist-Bericht",
+  "prCheckerHeading": "Was der Prüfer sieht",
+  "prReaderHeading": "Was ein Screenreader sagen würde (ungefähr)",
+  "prFixHeading": "Korrektur",
+  "prFooter": "Erzeugt von Hexorcist. Der gesprochene Text ist ungefähr; es lief kein echter Screenreader."
 }

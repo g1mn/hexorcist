@@ -11,7 +11,7 @@
   "nothingPossessed": "Không có gì bị ám.",
   "summary": "{files} tệp, {findings} phát hiện, {possessed} bị ám",
   "approximateNote": "Văn bản được đọc chỉ gần đúng (approximate). Nó được tạo từ vai trò và tên, không phải bản ghi của trình đọc màn hình thật.",
-  "usage": "Cách dùng: hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
+  "usage": "Cách dùng: hexorcist check <file|dir>|--changed [--json|--format pr-comment] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
   "errRead": "Không thể kiểm tra {path}",
   "genericName": "Tên truy cập được \"{name}\" chỉ là một từ chung chung đặt bằng thuộc tính. Trình đọc màn hình đọc nó, nhưng người dùng vẫn không biết {role} này làm gì.",
   "nameProhibited": "{attr} \"{name}\" được đặt trên phần tử có vai trò \"{role}\", vốn không được đặt tên. Trình đọc màn hình thường bỏ qua nó, nên ý nghĩa không bao giờ đến được người dùng.",
@@ -103,5 +103,10 @@
   "explainReaderSymbolOnlyName": "đọc tên ký hiệu hoặc chỉ đọc vai trò",
   "recordsNoReadings": "Chưa có bản ghi trình đọc màn hình thật nào. Bản đọc chỉ xuất hiện ở đây sau khi workflow sr-record đã chạy và kết quả của nó đã được chuyển đổi.",
   "benchQuickSummary": "Kiểm tra nhanh benchmark: {flagged} trên {possessed} biến thể bị ám và {falseFlagged} trên {real} biến thể đối chứng bị gắn cờ ở {components} thành phần thử nghiệm (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
-  "benchFrozenWarning": "hexorcist bench: các tệp đã đóng băng bị thay đổi. Số liệu benchmark được đo trên các quy tắc đã đóng băng; thay đổi này làm chúng mất hiệu lực cho đến khi chạy lại benchmark."
+  "benchFrozenWarning": "hexorcist bench: các tệp đã đóng băng bị thay đổi. Số liệu benchmark được đo trên các quy tắc đã đóng băng; thay đổi này làm chúng mất hiệu lực cho đến khi chạy lại benchmark.",
+  "prCommentTitle": "Báo cáo Hexorcist",
+  "prCheckerHeading": "Điều trình kiểm tra thấy",
+  "prReaderHeading": "Điều trình đọc màn hình sẽ nói (gần đúng)",
+  "prFixHeading": "Cách sửa",
+  "prFooter": "Được tạo bởi Hexorcist. Văn bản đọc chỉ là gần đúng; không có trình đọc màn hình thật nào được chạy."
 }

@@ -11,7 +11,7 @@
   "nothingPossessed": "没有被附身的项目。",
   "summary": "{files} 个文件,{findings} 个发现,{possessed} 个被附身",
   "approximateNote": "朗读文字是近似值(approximate),由角色和名称生成,不是真实屏幕阅读器的录音。",
-  "usage": "用法:hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
+  "usage": "用法:hexorcist check <file|dir>|--changed [--json|--format pr-comment] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
   "errRead": "无法检查 {path}",
   "genericName": "可访问名称“{name}”只是通过属性设置的通用词。屏幕阅读器会读出来,但用户仍然不知道这个 {role} 是做什么的。",
   "nameProhibited": "角色为“{role}”的元素不能被命名,却设置了 {attr}“{name}”。屏幕阅读器通常会忽略它,含义无法传达给用户。",
@@ -103,5 +103,10 @@
   "explainReaderSymbolOnlyName": "只读出符号名称或角色",
   "recordsNoReadings": "目前还没有真实的屏幕阅读器录制。只有在运行 sr-record 工作流并转换其输出后，才会出现在这里。",
   "benchQuickSummary": "基准快速检查：在 {components} 个测试组件上，{possessed} 个“附身”变体中有 {flagged} 个、{real} 个对照变体中有 {falseFlagged} 个被标记（TP {tp}，FP {fp}，FN {fn}，TN {tn}）",
-  "benchFrozenWarning": "hexorcist 基准：冻结的文件已更改。基准数值是在冻结的规则上测得的；在重新运行基准之前，此更改会使这些数值失效。"
+  "benchFrozenWarning": "hexorcist 基准：冻结的文件已更改。基准数值是在冻结的规则上测得的；在重新运行基准之前，此更改会使这些数值失效。",
+  "prCommentTitle": "Hexorcist 报告",
+  "prCheckerHeading": "检查器看到的内容",
+  "prReaderHeading": "屏幕阅读器会说的内容（近似）",
+  "prFixHeading": "修复建议",
+  "prFooter": "由 Hexorcist 生成。朗读文本为近似值；未运行真实的屏幕阅读器。"
 }

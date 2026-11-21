@@ -11,7 +11,7 @@
   "nothingPossessed": "Rien de possédé.",
   "summary": "{files} fichiers, {findings} résultats, {possessed} possédés",
   "approximateNote": "Le texte lu est approximatif (approximate). Il est construit à partir du rôle et du nom, ce n'est pas l'enregistrement d'un vrai lecteur d'écran.",
-  "usage": "Utilisation : hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
+  "usage": "Utilisation : hexorcist check <file|dir>|--changed [--json|--format pr-comment] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
   "errRead": "Impossible de vérifier {path}",
   "genericName": "Le nom accessible « {name} » n'est qu'un mot générique posé par un attribut. Le lecteur d'écran le dit, mais l'utilisateur ne sait toujours pas ce que fait ce {role}.",
   "nameProhibited": "{attr} « {name} » est posé sur un élément de rôle « {role} », qui ne peut pas être nommé. Les lecteurs d'écran l'ignorent en général, donc le sens n'arrive jamais à l'utilisateur.",
@@ -103,5 +103,10 @@
   "explainReaderSymbolOnlyName": "dit le nom d’un symbole ou seulement le rôle",
   "recordsNoReadings": "Aucun enregistrement réel de lecteur d’écran n’existe encore. Les lectures n’apparaissent ici qu’après l’exécution du workflow sr-record et la conversion de sa sortie.",
   "benchQuickSummary": "Vérification rapide du benchmark : {flagged} variantes possédées sur {possessed} et {falseFlagged} variantes témoins sur {real} signalées sur {components} composants de test (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
-  "benchFrozenWarning": "hexorcist bench : des fichiers gelés ont changé. Les chiffres du benchmark ont été mesurés avec les règles gelées ; ce changement les invalide jusqu’à ce que le benchmark soit relancé."
+  "benchFrozenWarning": "hexorcist bench : des fichiers gelés ont changé. Les chiffres du benchmark ont été mesurés avec les règles gelées ; ce changement les invalide jusqu’à ce que le benchmark soit relancé.",
+  "prCommentTitle": "Rapport Hexorcist",
+  "prCheckerHeading": "Ce que voit le vérificateur",
+  "prReaderHeading": "Ce que dirait un lecteur d'écran (approximatif)",
+  "prFixHeading": "Correction",
+  "prFooter": "Généré par Hexorcist. Le texte parlé est approximatif ; aucun vrai lecteur d'écran n'a été utilisé."
 }

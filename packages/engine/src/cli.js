@@ -8,8 +8,9 @@ import { loadConfig } from './config.js';
 import { runWireCli } from './wire.js';
 import { runFreezeCli } from './freeze.js';
 import { runDocsCli } from './docs.js';
+import { VERSION, buildReport, formatPrComment } from './report.js';
 
-export const VERSION = '0.1.0';
+export { VERSION, buildReport };
 
 /**
  * @typedef {object} IO
@@ -21,10 +22,10 @@ export const VERSION = '0.1.0';
 /**
  * Parse arguments. Never throws.
  * @param {string[]} argv
- * @returns {{ command?: string, target?: string, json: boolean, changed: boolean, root?: string, lang?: string, error?: string }}
+ * @returns {{ command?: string, target?: string, json: boolean, changed: boolean, root?: string, lang?: string, format?: string, error?: string }}
  */
 export function parseArgs(argv) {
-  /** @type {{ command?: string, target?: string, json: boolean, changed: boolean, root?: string, lang?: string, error?: string }} */
+  /** @type {{ command?: string, target?: string, json: boolean, changed: boolean, root?: string, lang?: string, format?: string, error?: string }} */
   const r = { json: false, changed: false };
   /** @type {string[]} */
   const positional = [];
@@ -40,10 +41,16 @@ export function parseArgs(argv) {
       if (i + 1 >= argv.length) r.error = 'missing value for --lang';
       else r.lang = argv[++i];
     } else if (a.startsWith('--lang=')) r.lang = a.slice('--lang='.length);
+    else if (a === '--format') {
+      if (i + 1 >= argv.length) r.error = 'missing value for --format';
+      else r.format = argv[++i];
+    } else if (a.startsWith('--format=')) r.format = a.slice('--format='.length);
     else if (a.startsWith('--')) r.error = `unknown option ${a}`;
     else positional.push(a);
   }
   [r.command, r.target] = positional;
+  if (!r.error && r.format !== undefined && !['text', 'pr-comment'].includes(r.format)) r.error = `unknown format ${r.format}`;
+  if (!r.error && r.json && r.format !== undefined && r.format !== 'text') r.error = '--json and --format pr-comment cannot be combined';
   if (!r.error) {
     if (r.command !== 'check') r.error = 'expected command "check" or "wire"';
     else if (r.changed) {
@@ -81,25 +88,6 @@ function textReport(files, summary, t) {
   lines.push(t('summary', summary));
   lines.push(t('approximateNote'));
   return lines.join('\n') + '\n';
-}
-
-/**
- * Build the JSON report for `check --json`.
- * @param {{ file: string, findings: import('./runner.js').Finding[] }[]} files
- */
-export function buildReport(files) {
-  const findings = files.reduce((n, f) => n + f.findings.length, 0);
-  const possessed = files.reduce(
-    (n, f) => n + f.findings.filter((x) => x.verdict === 'possessed').length,
-    0,
-  );
-  return {
-    tool: 'hexorcist',
-    version: VERSION,
-    approximate: /** @type {true} */ (true),
-    files,
-    summary: { files: files.length, findings, possessed },
-  };
 }
 
 /**
@@ -199,6 +187,8 @@ export function run(argv, io) {
   const summary = report.summary;
   if (args.json) {
     io.out(JSON.stringify(report) + '\n');
+  } else if (args.format === 'pr-comment') {
+    io.out(formatPrComment(report, t));
   } else {
     io.out(textReport(files, summary, t));
   }

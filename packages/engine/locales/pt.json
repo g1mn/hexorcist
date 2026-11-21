@@ -11,7 +11,7 @@
   "nothingPossessed": "Nada possuído.",
   "summary": "{files} arquivos, {findings} achados, {possessed} possuídos",
   "approximateNote": "O texto falado é aproximado (approximate). Ele é montado a partir do papel e do nome, não é gravação de um leitor de tela real.",
-  "usage": "Uso: hexorcist check <file|dir>|--changed [--json] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
+  "usage": "Uso: hexorcist check <file|dir>|--changed [--json|--format pr-comment] [--lang <code>] | hexorcist hook judge|expect|gate|receipt|wire [--root <dir>] [--all] | hexorcist wire [--root <dir>] | hexorcist freeze --write|--check [--root <dir>]",
   "errRead": "Não foi possível verificar {path}",
   "genericName": "O nome acessível \"{name}\" é só uma palavra genérica posta por um atributo. O leitor de tela a diz, mas a pessoa continua sem saber o que este {role} faz.",
   "nameProhibited": "{attr} \"{name}\" está em um elemento com papel \"{role}\", que não pode ter nome. Leitores de tela costumam ignorá-lo, então o significado nunca chega à pessoa.",
@@ -103,5 +103,10 @@
   "explainReaderSymbolOnlyName": "diz o nome de um símbolo ou só o papel",
   "recordsNoReadings": "Ainda não existe nenhuma gravação real de leitor de tela. As leituras só aparecem aqui depois que o workflow sr-record rodar e sua saída for convertida.",
   "benchQuickSummary": "Verificação rápida do benchmark: {flagged} de {possessed} variantes possuídas e {falseFlagged} de {real} variantes de controle sinalizadas em {components} componentes de teste (TP {tp}, FP {fp}, FN {fn}, TN {tn})",
-  "benchFrozenWarning": "hexorcist bench: arquivos congelados mudaram. Os números do benchmark foram medidos com as regras congeladas; esta mudança os invalida até que o benchmark seja executado de novo."
+  "benchFrozenWarning": "hexorcist bench: arquivos congelados mudaram. Os números do benchmark foram medidos com as regras congeladas; esta mudança os invalida até que o benchmark seja executado de novo.",
+  "prCommentTitle": "Relatório do Hexorcist",
+  "prCheckerHeading": "O que o verificador vê",
+  "prReaderHeading": "O que um leitor de ecrã diria (aproximado)",
+  "prFixHeading": "Correção",
+  "prFooter": "Gerado pelo Hexorcist. O texto falado é aproximado; nenhum leitor de ecrã real foi executado."
 }

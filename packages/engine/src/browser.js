@@ -1,26 +1,18 @@
 import { checkDocument } from './runner.js';
 import { speakLines } from './speech.js';
 import { createTranslator } from './i18n.js';
-import { diffSpeech } from './diff.js';
+import { diffSpeech, diffWords, needsSpace } from './diff.js';
+import { fixKey, buildReport, formatPrComment } from './report.js';
 
 // Browser entry. Parses HTML with the browser's `DOMParser` (no script runs,
 // no resource loads) and runs the same rules and the same approximate speech
 // as the CLI. It never imports jsdom. In tests a jsdom window's `DOMParser`
 // can be passed in.
 
-export { diffSpeech };
+export { diffSpeech, diffWords, needsSpace, fixKey, buildReport, formatPrComment };
 
 /** Largest input accepted, in characters. */
 export const MAX_HTML = 2 * 1024 * 1024;
-
-/**
- * `label-in-name` → `fixLabelInName`.
- * @param {string} id
- * @returns {string}
- */
-export function fixKey(id) {
-  return 'fix' + id.split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('');
-}
 
 /**
  * @typedef {new () => { parseFromString(s: string, type: DOMParserSupportedType): Document }} ParserCtor
