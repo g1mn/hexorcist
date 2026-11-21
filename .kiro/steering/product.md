@@ -58,6 +58,10 @@ Later:
 - MCP server.
 - Web page.
 
+## Power for agents
+
+`power/hexorcist/` packages Hexorcist for other coding agents as a power (`plugin.json`, the skill `judge-accessibility-fix`, and an `mcp.json` that starts `hexorcist-judge`). It is for agents that fix accessibility issues: before the agent says a fix is done, it judges the changed page and never calls the fix done while a possessed finding remains. Spoken text stays approximate.
+
 ## Out of scope
 
 - Claiming WCAG conformance.
