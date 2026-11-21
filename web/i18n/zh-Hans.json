@@ -58,5 +58,19 @@
   "errJudge": "无法判定该输入：{message}",
   "liveCase": "正在显示案例 {id}。",
   "privacyNote": "任何内容都不会离开你的浏览器。本页只加载自己的文件。",
-  "footerNote": "语音文本是近似结果，由角色和可访问名称生成，不是真实屏幕阅读器的录音。"
+  "footerNote": "语音文本是近似结果，由角色和可访问名称生成，不是真实屏幕阅读器的录音。",
+  "resultDefaultNote": "此数量仅针对检查器的默认规则。有一条实验规则标记了已更改的元素，请看检查器一列。",
+  "readerViewToggle": "阅读器视图",
+  "readerFrameTitle": "更改后的页面（不运行脚本）",
+  "readerSkipped": "屏幕阅读器会跳过（近似）",
+  "readerNameDiffers": "朗读“{spoken}”，显示“{visible}”（近似）",
+  "readerKeyboardHint": "按 Tab 在各行之间移动，按 Enter 将框架滚动到该元素。",
+  "readerMarksHeading": "框架中的标记（近似）",
+  "readerNoMarks": "没有被跳过的元素，也没有名称与可见文字不同的元素。",
+  "errReaderView": "无法生成阅读器视图。",
+  "copyPrComment": "复制为 PR 评论",
+  "downloadJson": "下载 JSON",
+  "copied": "已复制到剪贴板。",
+  "copyFallback": "无法使用剪贴板。下方文本已选中，请手动复制。",
+  "prCommentLabel": "PR 评论（Markdown）"
 }

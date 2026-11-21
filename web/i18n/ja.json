@@ -58,5 +58,19 @@
   "errJudge": "入力を判定できませんでした: {message}",
   "liveCase": "ケース {id} を表示しています。",
   "privacyNote": "何もブラウザの外へ送られません。このページは自分のファイルだけを読み込みます。",
-  "footerNote": "音声テキストはおおよその値です。役割とアクセシブルな名前から作ったもので、実際のスクリーンリーダーの録音ではありません。"
+  "footerNote": "音声テキストはおおよその値です。役割とアクセシブルな名前から作ったもので、実際のスクリーンリーダーの録音ではありません。",
+  "resultDefaultNote": "この件数はチェッカーの既定ルールのものです。実験的ルールが変更された要素を指摘しています。チェッカーの列を見てください。",
+  "readerViewToggle": "リーダービュー",
+  "readerFrameTitle": "変更後のページ (スクリプトなしで表示)",
+  "readerSkipped": "スクリーンリーダーが読み飛ばす (おおよそ)",
+  "readerNameDiffers": "読み上げ「{spoken}」、表示「{visible}」(おおよそ)",
+  "readerKeyboardHint": "Tab で行を移動し、Enter でフレームをその要素までスクロールします。",
+  "readerMarksHeading": "フレーム内の印 (おおよそ)",
+  "readerNoMarks": "読み飛ばされる要素も、表示テキストと名前が違う要素もありません。",
+  "errReaderView": "リーダービューを作成できませんでした。",
+  "copyPrComment": "PR コメントとしてコピー",
+  "downloadJson": "JSON をダウンロード",
+  "copied": "クリップボードにコピーしました。",
+  "copyFallback": "クリップボードを使えません。下のテキストを選択したので、手動でコピーしてください。",
+  "prCommentLabel": "PR コメント (Markdown)"
 }

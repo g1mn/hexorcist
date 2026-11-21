@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["packages/engine/src", "packages/engine/bin", "packages/mcp/src", "packages/mcp/bin", "test-setup", "bench/gen", "bench/run", "web/app.js", "web/serve.js", "web/contrast.js"]
+  "include": ["packages/engine/src", "packages/engine/bin", "packages/mcp/src", "packages/mcp/bin", "test-setup", "bench/gen", "bench/run", "web/app.js", "web/reader-view.js", "web/serve.js", "web/contrast.js"]
 }

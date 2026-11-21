@@ -58,5 +58,19 @@
   "errJudge": "입력을 판정하지 못했습니다: {message}",
   "liveCase": "사례 {id}을(를) 표시합니다.",
   "privacyNote": "아무것도 브라우저 밖으로 나가지 않습니다. 이 페이지는 자체 파일만 불러옵니다.",
-  "footerNote": "음성 텍스트는 근사값입니다. 역할과 접근 가능한 이름으로 만들었으며 실제 스크린 리더의 녹음이 아닙니다."
+  "footerNote": "음성 텍스트는 근사값입니다. 역할과 접근 가능한 이름으로 만들었으며 실제 스크린 리더의 녹음이 아닙니다.",
+  "resultDefaultNote": "이 건수는 검사 도구의 기본 규칙 기준입니다. 실험 규칙이 변경된 요소를 표시했습니다. 검사 도구 열을 보세요.",
+  "readerViewToggle": "리더 보기",
+  "readerFrameTitle": "변경 후 페이지 (스크립트 없이 표시)",
+  "readerSkipped": "스크린 리더가 건너뜀 (근사)",
+  "readerNameDiffers": "낭독 “{spoken}”, 화면 표시 “{visible}” (근사)",
+  "readerKeyboardHint": "Tab으로 행 사이를 이동하고, Enter로 프레임을 해당 요소로 스크롤합니다.",
+  "readerMarksHeading": "프레임에 표시된 항목 (근사)",
+  "readerNoMarks": "건너뛰는 요소도, 보이는 글자와 이름이 다른 요소도 없습니다.",
+  "errReaderView": "리더 보기를 만들 수 없습니다.",
+  "copyPrComment": "PR 댓글로 복사",
+  "downloadJson": "JSON 내려받기",
+  "copied": "클립보드에 복사했습니다.",
+  "copyFallback": "클립보드를 쓸 수 없습니다. 아래 텍스트를 선택해 두었으니 직접 복사하세요.",
+  "prCommentLabel": "PR 댓글 (Markdown)"
 }

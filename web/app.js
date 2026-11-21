@@ -1,8 +1,9 @@
 // The judge page. Plain ESM, no framework, no build step.
 // Everything the page needs comes from its own files: records/cases.json and
 // web/i18n/<lang>.json. Pasted HTML is parsed in the browser and goes nowhere.
-import { isKnownLang, resolveLang } from '../packages/engine/src/i18n.js';
-import { MAX_HTML, judgePair } from '../packages/engine/src/browser.js';
+import { isKnownLang, resolveLang, createTranslator } from '../packages/engine/src/i18n.js';
+import { MAX_HTML, judgePair, diffWords, needsSpace, buildReport, formatPrComment } from '../packages/engine/src/browser.js';
+import { buildReaderModel } from './reader-view.js';
 
 /** The hx-001-like fragment: the real navigation, then the possessed one. */
 export const EXAMPLE_BEFORE = '<nav><ul><li><a href="#a">A</a></li></ul></nav>';
@@ -76,6 +77,12 @@ export function createApp(env) {
   let current = null;
   /** @type {{ before: string, after: string } | null} */
   let lastJudged = null;
+  /** @type {ReturnType<typeof judgePair> | null} */
+  let lastResult = null;
+  /** @type {import('./reader-view.js').ReaderModel | null} */
+  let readerModel = null;
+  /** @type {number | null} */
+  let activeId = null;
 
   /**
    * @param {string} key
@@ -285,6 +292,7 @@ export function createApp(env) {
 
     view.append(
       el('p', { class: 'result-line' }, line),
+      ck.changed_experimental_violations > 0 ? el('p', { class: 'result-note' }, t('resultDefaultNote')) : null,
       stats,
       meta,
       views({ checker, reader }),
@@ -391,7 +399,9 @@ export function createApp(env) {
       return showPasteError(t('errJudge', { message: e instanceof Error ? e.message : String(e) }));
     }
     lastJudged = input;
+    lastResult = result;
     renderResults(result);
+    renderReader();
     $('results-heading').focus();
     say(t('summaryLine', result.summary));
   }
@@ -400,10 +410,154 @@ export function createApp(env) {
   function rerender() {
     if (!lastJudged) return;
     try {
-      renderResults(judgePair(lastJudged.before, lastJudged.after, { lang, Parser: /** @type {any} */ (env.window).DOMParser }));
+      lastResult = judgePair(lastJudged.before, lastJudged.after, { lang, Parser: /** @type {any} */ (env.window).DOMParser });
+      renderResults(lastResult);
+      renderReader();
     } catch {
       /* the previous result stays */
     }
+  }
+
+  // ---------------------------------------------------------------- reader view
+
+  /**
+   * The reader view could not be shown: switch it off and show the error state.
+   * @param {string} text
+   */
+  function readerFailed(text) {
+    $('reader-toggle').checked = false;
+    readerModel = null;
+    $('reader-view').replaceChildren();
+    $('reader-view').hidden = true;
+    showPasteError(text);
+  }
+
+  /**
+   * @param {number | null} id element to outline, null for none
+   * @param {boolean} [scroll] also scroll the frame to the element
+   */
+  function setActive(id, scroll = false) {
+    if (!readerModel || (id === activeId && !scroll)) return;
+    activeId = id;
+    const frame = $('reader-view').querySelector('iframe');
+    if (frame) frame.setAttribute('srcdoc', readerModel.render(id, scroll));
+  }
+
+  /** Build or clear the reader view of the after version, as the toggle says. */
+  function renderReader() {
+    const box = $('reader-view');
+    readerModel = null;
+    activeId = null;
+    if (!$('reader-toggle').checked || !lastJudged || !lastResult) {
+      box.replaceChildren();
+      box.hidden = true;
+      return;
+    }
+    if (sizeOf(lastJudged.after) > MAX_HTML) return readerFailed(t('errTooLarge'));
+    /** @type {import('./reader-view.js').ReaderModel} */
+    let model;
+    /** @type {HTMLElement} */
+    let frame;
+    try {
+      model = buildReaderModel(lastJudged.after, lastResult.after.findings, { Parser: /** @type {any} */ (env.window).DOMParser, t });
+      // Empty `sandbox`: no scripts, no forms, no same origin. The page never reads or runs anything in the frame.
+      frame = el('iframe', { class: 'reader-frame', sandbox: '', title: t('readerFrameTitle'), referrerpolicy: 'no-referrer' });
+      frame.setAttribute('srcdoc', model.render(null));
+    } catch {
+      return readerFailed(t('errReaderView'));
+    }
+    readerModel = model;
+    let focused = /** @type {number | null} */ (null);
+    /** @param {HTMLElement} item @param {number | null} id */
+    const wire = (item, id) => {
+      item.setAttribute('tabindex', '0');
+      item.addEventListener('focus', () => {
+        focused = id;
+        setActive(id);
+      });
+      item.addEventListener('blur', () => {
+        focused = null;
+        setActive(null);
+      });
+      item.addEventListener('mouseenter', () => setActive(id));
+      item.addEventListener('mouseleave', () => setActive(focused));
+      item.addEventListener('keydown', (/** @type {Event} */ e) => {
+        if (/** @type {KeyboardEvent} */ (e).key === 'Enter' && id !== null) {
+          e.preventDefault();
+          setActive(id, true);
+        }
+      });
+      return item;
+    };
+    const rows = el('ul', { class: 'speech reader-rows' });
+    if (model.rows.length === 0) rows.append(el('li', {}, t('speechEmpty')));
+    for (const r of model.rows) rows.append(wire(el('li', { class: 'reader-row' }, r.line), r.id));
+    const marks = el('ul', { class: 'speech reader-marks' });
+    if (model.marks.length === 0) marks.append(el('li', {}, t('readerNoMarks')));
+    for (const m of model.marks) {
+      marks.append(wire(el('li', { class: `reader-mark ${m.kind}` }, el('code', {}, m.selector), ` ${m.label}`), m.id));
+    }
+    box.replaceChildren(
+      el(
+        'div',
+        { class: 'reader-grid' },
+        frame,
+        el('div', { class: 'reader-side' }, el('h3', {}, t('speechAfterHeading')), el('p', { class: 'hint' }, t('readerKeyboardHint')), rows, el('h3', {}, t('readerMarksHeading')), marks),
+      ),
+    );
+    box.hidden = false;
+  }
+
+  // ---------------------------------------------------------------- export
+
+  /** @returns {ReturnType<typeof buildReport> | null} the report of `check --json` for the after version */
+  function currentReport() {
+    if (!lastResult) return null;
+    return buildReport([{ file: 'after.html', findings: lastResult.after.findings.map(({ fix: _fix, ...finding }) => finding) }]);
+  }
+
+  /** @param {string} text */
+  function exportStatus(text) {
+    const p = $('export-status');
+    p.textContent = text;
+    p.hidden = text === '';
+    if (text) say(text);
+  }
+
+  async function copyPrComment() {
+    const report = currentReport();
+    if (!report) return;
+    const markdown = formatPrComment(report, createTranslator(lang));
+    try {
+      await win.navigator.clipboard.writeText(markdown);
+      $('pr-comment-box').hidden = true;
+      exportStatus(t('copied'));
+    } catch {
+      const area = $('pr-comment-text');
+      area.value = markdown;
+      $('pr-comment-box').hidden = false;
+      area.focus();
+      area.select();
+      exportStatus(t('copyFallback'));
+    }
+  }
+
+  function downloadJson() {
+    const report = currentReport();
+    if (!report) return;
+    const json = JSON.stringify(report, null, 2) + '\n';
+    /** @type {string | null} */
+    let blobUrl = null;
+    try {
+      blobUrl = win.URL.createObjectURL(new win.Blob([json], { type: 'application/json' }));
+    } catch {
+      blobUrl = null;
+    }
+    const link = el('a', { download: 'hexorcist-report.json', href: blobUrl ?? `data:application/json;charset=utf-8,${encodeURIComponent(json)}` });
+    doc.body.append(link);
+    link.click();
+    link.remove();
+    if (blobUrl) win.URL.revokeObjectURL(blobUrl);
   }
 
   /** @param {ReturnType<typeof judgePair>} result */
@@ -432,20 +586,70 @@ export function createApp(env) {
       );
     }
     /**
+     * Words of one line with the changed ones in `<del>` (removed) or `<ins>` (added). Each element
+     * starts with a visually hidden word, so the meaning does not depend on color or strike-through.
+     * @param {string} line
+     * @param {string} other the line on the other side of the change
+     * @param {'removed' | 'added'} kind
+     * @returns {Node[]}
+     */
+    const wordNodes = (line, other, kind) => {
+      const words = (kind === 'removed' ? diffWords(line, other) : diffWords(other, line)).filter((w) => w.type === 'same' || w.type === kind);
+      /** @type {Node[]} */
+      const nodes = [];
+      /** @type {{ type: string, words: string[] }[]} */
+      const groups = [];
+      for (const w of words) {
+        const last = groups[groups.length - 1];
+        if (last && last.type === w.type) last.words.push(w.word);
+        else groups.push({ type: w.type, words: [w.word] });
+      }
+      /** @type {string} */
+      let prev = '';
+      for (const g of groups) {
+        const text = g.words.reduce((acc, w, i) => acc + (i > 0 && needsSpace(g.words[i - 1], w) ? ' ' : '') + w, '');
+        if (prev && needsSpace(prev, g.words[0])) nodes.push(doc.createTextNode(' '));
+        if (g.type === 'same') nodes.push(doc.createTextNode(text));
+        else nodes.push(el(kind === 'removed' ? 'del' : 'ins', {}, el('span', { class: 'visually-hidden' }, `${t(kind === 'removed' ? 'tagRemoved' : 'tagAdded')}: `), text));
+        prev = g.words[g.words.length - 1];
+      }
+      return nodes;
+    };
+    // A removed line and the added line that replaces it (same position in a run of changes) are compared word by word.
+    /** @type {Map<number, string>} */
+    const partner = new Map();
+    for (let i = 0; i < result.diff.length; ) {
+      if (result.diff[i].type === 'same') {
+        i++;
+        continue;
+      }
+      let end = i;
+      while (end < result.diff.length && result.diff[end].type !== 'same') end++;
+      const run = Array.from({ length: end - i }, (_, k) => i + k);
+      const gone = run.filter((k) => result.diff[k].type === 'removed');
+      const came = run.filter((k) => result.diff[k].type === 'added');
+      for (let k = 0; k < Math.min(gone.length, came.length); k++) {
+        partner.set(gone[k], result.diff[came[k]].line);
+        partner.set(came[k], result.diff[gone[k]].line);
+      }
+      i = end;
+    }
+    /**
      * @param {string} heading
      * @param {'removed' | 'added'} skip tag shown on this side
      */
     const list = (heading, skip) => {
-      const kept = result.diff.filter((d) => d.type === 'same' || d.type === skip);
+      const kept = result.diff.map((d, index) => ({ d, index })).filter(({ d }) => d.type === 'same' || d.type === skip);
       const ul = el('ul', { class: 'speech' });
       if (kept.length === 0) ul.append(el('li', {}, t('speechEmpty')));
-      for (const d of kept) {
+      for (const { d, index } of kept) {
+        const other = partner.get(index);
         ul.append(
           el(
             'li',
             d.type === 'same' ? {} : { class: d.type },
             d.type === 'same' ? null : el('span', { class: 'tag' }, t(d.type === 'added' ? 'tagAdded' : 'tagRemoved')),
-            el('span', { class: 'line' }, d.line),
+            el('span', { class: 'line' }, ...(d.type === 'same' || other === undefined ? [d.line] : wordNodes(d.line, other, d.type))),
           ),
         );
       }
@@ -541,6 +745,9 @@ export function createApp(env) {
       openAddress($('pr-input').value);
     });
     $('html-before').addEventListener('input', updateEmptyState);
+    $('reader-toggle').addEventListener('change', renderReader);
+    $('copy-pr').addEventListener('click', () => void copyPrComment());
+    $('download-json').addEventListener('click', downloadJson);
     $('html-after').addEventListener('input', updateEmptyState);
     $('fill-example').addEventListener('click', () => {
       $('html-before').value = EXAMPLE_BEFORE;

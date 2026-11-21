@@ -51,7 +51,7 @@ describe('keys used by the page exist in en.json', () => {
     for (const key of keys) expect(en[key], key).toBeDefined();
   });
   it('en.json has no key that nothing uses', () => {
-    const js = readFileSync(path.join(WEB, 'app.js'), 'utf8');
+    const js = readFileSync(path.join(WEB, 'app.js'), 'utf8') + readFileSync(path.join(WEB, 'reader-view.js'), 'utf8');
     const html = readFileSync(path.join(WEB, 'index.html'), 'utf8');
     const used = new Set([
       ...[...js.matchAll(/\b(?:t|rich)\(\s*'([A-Za-z0-9]+)'/g)].map((m) => m[1]),

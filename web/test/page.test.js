@@ -60,11 +60,12 @@ describe('first screen', () => {
     const view = q('case-view').textContent;
     expect(c.id).toBe('hx-001');
     expect(q('case-select').value).toBe('hx-001');
-    expect(view).toContain(`changed elements: ${c.checker.changed_violations} violations, ${c.checker.changed_needs_review} needs review`);
-    expect(view).toContain(`${c.approx_reading.changed_region_items_before} items to ${c.approx_reading.changed_region_items_after}`);
+    expect(view).toContain(`changed elements: violations ${c.checker.changed_violations}, needs review ${c.checker.changed_needs_review}`);
+    expect(view).toContain(`items before: ${c.approx_reading.changed_region_items_before}, after: ${c.approx_reading.changed_region_items_after}`);
     expect(q('case-view').querySelector('.result-line')?.textContent).toBe(
-      `The checker found 0 new problems. The approximate reading went from 13 items to 0.`,
+      `The checker found new problems: 0. Approximate reading, items before: 13, after: 0.`,
     );
+    expect(q('case-view').querySelector('.result-note')).toBeNull();
     const nums = [...q('case-view').querySelectorAll('.num')].map((n) => n.textContent);
     expect(nums).toEqual([String(c.checker.changed_violations), `${c.approx_reading.changed_region_items_before} → ${c.approx_reading.changed_region_items_after}`]);
     expect(view).toContain(String(c.checker.page_needs_review.nodes));
@@ -167,7 +168,7 @@ describe('paste mode', () => {
     expect(removed[0].querySelector('.tag').textContent).toBe('removed');
     expect(body.querySelector('.fix').textContent).toContain('Fix:');
     expect(document.activeElement).toBe(q('results-heading'));
-    expect(q('live').textContent).toMatch(/possessed in the after version/);
+    expect(q('live').textContent).toMatch(/Possessed in the after version/);
     expect(q('live').getAttribute('aria-live')).toBe('polite');
     expect(document.querySelectorAll('[aria-live]').length).toBe(1);
   });
