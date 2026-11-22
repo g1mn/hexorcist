@@ -17,6 +17,9 @@ describe('workspace agent exorcist', () => {
     expect(agent.prompt).toMatch(/hexorcist-judge/);
     expect(agent.prompt).toMatch(/possessed/);
     expect(agent.prompt).toMatch(/approximate/);
+    expect(agent.prompt).toMatch(/\bcheck_html\b|\bcheck\b/);
+    expect(agent.prompt).toMatch(/receipt/);
+    expect(agent.prompt).toMatch(/Never call an accessibility fix done while a possessed finding remains/);
     expect([...agent.tools].sort()).toEqual(['@hexorcist-judge', '@hexorcist-records', 'read']);
     expect([...agent.allowedTools].sort()).toEqual(['@hexorcist-judge', '@hexorcist-records', 'read']);
   });
