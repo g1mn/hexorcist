@@ -68,3 +68,8 @@ Five hooks in `.kiro/hooks/`, one JSON file each (`"version": "v1"`). Every comm
 ## Screen reader recording
 - `.github/workflows/sr-record.yml` (manual `workflow_dispatch`) records NVDA on the cases of `records/cases.json` with `tools/sr-record/` (outside the workspaces, like `tools/sr-smoke/`). Never run the recorder or `@guidepup/setup` locally.
 - `tools/sr-record/to-readings.js` (Node built-ins only) converts the artifact into `records/readings/<case>.<screen reader>.<base|head>.json`.
+
+## Release check
+- `npm run release-check` (`tools/release-check.js`) runs vitest, the typecheck, `check fixtures --json`, `check web/index.html --json`, `freeze --check`, `docs --check`, the i18n gap check and the power test, prints `pass`/`FAIL` per step and exits 1 on any failure. `check fixtures` may exit 1 (the fixtures contain possessed files on purpose); the web page must exit 0.
+- Run it before a release and before a commit that touches rules, locales, docs, the page or `package.json`.
+- `docs --write` fills the case and Kiro blocks of `README.md`; `docs --check` ignores only the batch commit number, which changes with every commit. Brand tokens live in `web/brand/tokens.json` and must match `web/style.css` (tested). `brand/mark.svg` is optional; without it the page uses the text wordmark.

@@ -12,6 +12,10 @@ Examples:
 - An `aria-label` that does not contain the visible text (WCAG 2.5.3 Label in Name).
 - An `alt` that is a file name, a generic word, or a repeat of the text next to it.
 
+## Positioning
+
+Hexorcist catches accessibility fixes that pass an automated checker and still fail a screen reader. It shows what the checker sees next to what a screen reader would say (approximate), so a possessed fix is visible before it is committed. It is for people who review accessibility fixes made by coding agents.
+
 ## Purpose
 
 Find fixes that satisfy a checker but fail a real person using a screen reader,

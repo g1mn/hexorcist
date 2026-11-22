@@ -142,7 +142,7 @@ Twelve rules, frozen before the benchmark (`packages/engine/src/rules/FROZEN.txt
 
 **Custom agent**: `.kiro/agents/exorcist.json` (exorcist; MCP servers `hexorcist-judge`, `hexorcist-records`)
 
-**Batch commits** (message starts with `b0` or `b1`, counted when this block was generated): 45
+**Batch commits** (message starts with `b0` or `b1`, counted when this block was generated): 48
 <!-- hexorcist:kiro:end -->
 
 ## Limits
