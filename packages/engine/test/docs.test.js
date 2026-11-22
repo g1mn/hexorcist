@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { run } from '../src/cli.js';
-import { RULES_END, RULES_START, slugOf } from '../src/docs.js';
+import { RULES_END, RULES_START, CASE_START, CASE_END, KIRO_START, KIRO_END, batchCommitCount, slugOf } from '../src/docs.js';
+import { spawnSync } from 'node:child_process';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 
@@ -135,6 +136,79 @@ describe('docs in a temporary directory', () => {
     expect(docs(['--write', '--check']).code).toBe(2);
     expect(docs(['--bogus']).code).toBe(2);
     expect(docs(['--check', '--root', path.join(tmp, 'missing')]).code).toBe(2);
+  });
+});
+
+describe('docs case block and Kiro block', () => {
+  /** @param {string} rel */
+  const copy = (rel) => cpSync(path.join(ROOT, rel), path.join(tmp, rel), { recursive: true });
+  beforeEach(() => {
+    for (const rel of ['records/cases.json', '.kiro/steering', '.kiro/hooks', '.kiro/agents/exorcist.json', 'power/hexorcist', 'packages/mcp/src/server.js', 'packages/mcp/src/records-server.js', 'packages/engine/test/properties.test.js']) copy(rel);
+  });
+
+  it('the case block carries the numbers of records/cases.json and the no-recording note', () => {
+    docs(['--write', '--root', tmp]);
+    const text = readFileSync(path.join(tmp, 'README.md'), 'utf8');
+    const block = text.slice(text.indexOf(CASE_START), text.indexOf(CASE_END));
+    const c = JSON.parse(readFileSync(path.join(ROOT, 'records/cases.json'), 'utf8')).cases.find((/** @type {{ id: string }} */ x) => x.id === 'hx-001');
+    expect(block).toContain(c.pattern);
+    expect(block).toContain(c.pr);
+    expect(block).toContain(`${c.checker.changed_elements} changed elements`);
+    expect(block).toContain(`${c.approx_reading.changed_region_items_before} items in the changed region before`);
+    expect(block).toContain('No real screen reader recording exists');
+    expect(block).toContain('approximate');
+  });
+
+  it('the Kiro block lists steering, specs, hooks, tools, properties, power and agent', () => {
+    docs(['--write', '--root', tmp]);
+    const text = readFileSync(path.join(tmp, 'README.md'), 'utf8');
+    const block = text.slice(text.indexOf(KIRO_START), text.indexOf(KIRO_END));
+    expect(block).toContain('`policy.md`: always');
+    expect(block).toContain('`web.md`: fileMatch');
+    expect(block).toContain('- `hexorcist-judge`: `check_html`, `check`, `explain`, `speak`');
+    expect(block).toContain('- `hexorcist-records`: `list_cases`, `get_case`, `list_readings`');
+    expect(block).toContain('`block-commit`: PreToolUse');
+    expect(block).toContain('`property: label-in-name-both-directions`');
+    expect(block).toContain('`judge-accessibility-fix`');
+    expect(block).toContain('`.kiro/agents/exorcist.json`');
+  });
+
+  it('says "not available" without git, never a number', () => {
+    docs(['--write', '--root', tmp]);
+    expect(readFileSync(path.join(tmp, 'README.md'), 'utf8')).toMatch(/generated\): not available\n/);
+  });
+
+  it('counts b0 and b1 commits when git works', () => {
+    expect(batchCommitCount(ROOT)).toBeGreaterThan(0);
+    const git = (/** @type {string[]} */ args) => spawnSync('git', ['-C', tmp, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' });
+    git(['init', '-q']);
+    for (const m of ['b01: x', 'b10: y', 'other', 'b2: z']) git(['commit', '-q', '--allow-empty', '-m', m]);
+    expect(batchCommitCount(tmp)).toBe(2);
+  });
+
+  it('--check exits 1 when a block is stale, ignores only the commit number', () => {
+    docs(['--write', '--root', tmp]);
+    expect(docs(['--check', '--root', tmp]).code).toBe(0);
+    const file = path.join(tmp, 'README.md');
+    const text = readFileSync(file, 'utf8');
+    writeFileSync(file, text.replace('generated): not available', 'generated): 7'));
+    expect(docs(['--check', '--root', tmp]).code).toBe(0);
+    writeFileSync(file, text.replace('`block-commit`: PreToolUse', '`block-commit`: Stop'));
+    expect(docs(['--check', '--root', tmp]).code).toBe(1);
+    writeFileSync(file, text.replace('0 violations', '9 violations'));
+    expect(docs(['--check', '--root', tmp]).code).toBe(1);
+  });
+
+  it('output is deterministic', () => {
+    const other = mkdtempSync(path.join(tmpdir(), 'hexorcist-docs-'));
+    try {
+      cpSync(tmp, other, { recursive: true });
+      docs(['--write', '--root', tmp]);
+      docs(['--write', '--root', other]);
+      expect(readFileSync(path.join(other, 'README.md'), 'utf8')).toBe(readFileSync(path.join(tmp, 'README.md'), 'utf8'));
+    } finally {
+      rmSync(other, { recursive: true, force: true });
+    }
   });
 });
 

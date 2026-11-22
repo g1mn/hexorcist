@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { listRuleIds, RULES_DIR, LOCALES_DIR } from './wire.js';
 
 // `hexorcist docs --write|--check`. Renders docs/rules.md and the rules table
@@ -11,6 +12,11 @@ import { listRuleIds, RULES_DIR, LOCALES_DIR } from './wire.js';
 
 export const RULES_START = '<!-- hexorcist:rules:start -->';
 export const RULES_END = '<!-- hexorcist:rules:end -->';
+export const CASE_START = '<!-- hexorcist:case:start -->';
+export const CASE_END = '<!-- hexorcist:case:end -->';
+export const KIRO_START = '<!-- hexorcist:kiro:start -->';
+export const KIRO_END = '<!-- hexorcist:kiro:end -->';
+export const CASE_ID = 'hx-001';
 export const DOCS_FILE = 'docs/rules.md';
 export const README_FILE = 'README.md';
 export const WEB_I18N_DIR = 'web/i18n';
@@ -148,16 +154,177 @@ export function renderReadme(root, current) {
       '',
       'Hexorcist catches possessed accessibility fixes: edits that make automated checkers pass while a screen reader still announces something wrong or useless. The spoken text it shows is approximate.',
       '',
+      renderCaseBlock(root),
+      '',
       '## Rules',
       '',
       block,
       '',
+      '## Built with Kiro',
+      '',
+      renderKiroBlock(root),
+      '',
     ].join('\n');
   }
-  const a = current.indexOf(RULES_START);
-  const b = current.indexOf(RULES_END);
-  if (a >= 0 && b > a) return current.slice(0, a) + block + current.slice(b + RULES_END.length);
-  return `${current.replace(/\s*$/, '')}\n\n## Rules\n\n${block}\n`;
+  let text = replaceBlock(current, RULES_START, RULES_END, block);
+  if (text === null) text = `${current.replace(/\s*$/, '')}\n\n## Rules\n\n${block}\n`;
+  text = replaceBlock(text, CASE_START, CASE_END, renderCaseBlock(root)) ?? text;
+  text = replaceBlock(text, KIRO_START, KIRO_END, renderKiroBlock(root)) ?? text;
+  return text;
+}
+
+/**
+ * Replace the text between a marker pair; null when the pair is missing.
+ * @param {string} text
+ * @param {string} start
+ * @param {string} end
+ * @param {string} block
+ * @returns {string | null}
+ */
+function replaceBlock(text, start, end, block) {
+  const a = text.indexOf(start);
+  const b = text.indexOf(end);
+  if (a < 0 || b <= a) return null;
+  return text.slice(0, a) + block + text.slice(b + end.length);
+}
+
+/**
+ * Text with the digits of the batch commit line masked, for `--check`.
+ * @param {string} text
+ * @returns {string}
+ */
+export function maskCommitCount(text) {
+  return text.replace(/(counted when this block was generated\): )(?:\d+|not available)/, '$1N');
+}
+
+/**
+ * Text of a file, or null when it cannot be read.
+ * @param {string} file
+ * @returns {string | null}
+ */
+function readText(file) {
+  try {
+    return readFileSync(file, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Case block of the README: numbers read from records/cases.json.
+ * @param {string} root
+ * @returns {string}
+ */
+export function renderCaseBlock(root) {
+  const data = /** @type {any} */ (readJson(path.join(root, 'records/cases.json')));
+  const c = (data.cases ?? []).find((/** @type {any} */ x) => x.id === CASE_ID);
+  if (!c) return `${CASE_START}\nCase ${CASE_ID} is not available in records/cases.json.\n${CASE_END}`;
+  const tool = data.measured_with?.checker ?? 'a checker';
+  const ck = c.checker ?? {};
+  const ar = c.approx_reading ?? {};
+  return [
+    CASE_START,
+    `**Real case ${c.id}**, ${c.repo} (${c.license}), \`${c.file}\` lines ${c.lines?.[0]} to ${c.lines?.[1]}.`,
+    '',
+    `Pattern: ${c.pattern}`,
+    '',
+    '| What the checker sees | What a screen reader would say (approximate) |',
+    '| --- | --- |',
+    `| After the change: ${ck.changed_elements} changed elements, ${ck.changed_violations} violations, ${ck.changed_needs_review} needs review, ${ck.changed_experimental_violations} experimental violations (${tool}) | ${ar.changed_region_items_before} items in the changed region before the change, ${ar.changed_region_items_after} after (${data.measured_with?.approx_reading ?? 'approximate'}) |`,
+    '',
+    `Pull request: ${c.pr}`,
+    '',
+    c.real_reading === null || c.real_reading === undefined
+      ? 'No real screen reader recording exists for this case yet. The reading numbers are approximate.'
+      : `A real screen reader recording is listed under records/readings for case ${c.id}.`,
+    CASE_END,
+  ].join('\n');
+}
+
+/**
+ * Value of a front matter key, or "".
+ * @param {string} text
+ * @param {string} key
+ * @returns {string}
+ */
+function frontMatter(text, key) {
+  const m = /^---\n([\s\S]*?)\n---/.exec(text);
+  const line = m?.[1].split('\n').find((l) => l.startsWith(`${key}:`));
+  return line ? line.slice(key.length + 1).trim() : '';
+}
+
+/**
+ * Sorted entries of a folder, empty when it is missing.
+ * @param {string} dir
+ * @returns {import('node:fs').Dirent[]}
+ */
+function entries(dir) {
+  try {
+    return readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Number of commits whose subject starts with b0 or b1, or null without git.
+ * @param {string} root
+ * @returns {number | null}
+ */
+export function batchCommitCount(root) {
+  const r = spawnSync('git', ['-C', root, 'log', '--format=%s'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  if (r.error || r.status !== 0) return null;
+  return r.stdout.split('\n').filter((l) => /^b[01]/.test(l)).length;
+}
+
+/**
+ * Kiro block of the README: facts read from the repository.
+ * @param {string} root
+ * @returns {string}
+ */
+export function renderKiroBlock(root) {
+  const lines = [KIRO_START, '**Steering** (`.kiro/steering/`)', ''];
+  for (const e of entries(path.join(root, '.kiro/steering')).filter((x) => x.name.endsWith('.md'))) {
+    const t = readText(path.join(root, '.kiro/steering', e.name)) ?? '';
+    const mode = frontMatter(t, 'inclusion') || 'not set';
+    const pat = frontMatter(t, 'fileMatchPattern');
+    lines.push(`- \`${e.name}\`: ${mode}${pat ? ` ${pat}` : ''}`);
+  }
+  /** @type {string[]} */
+  const feature = [];
+  /** @type {string[]} */
+  const bugfix = [];
+  for (const e of entries(path.join(root, '.kiro/specs')).filter((x) => x.isDirectory())) {
+    const dir = path.join(root, '.kiro/specs', e.name);
+    if (existsSync(path.join(dir, 'requirements.md'))) feature.push(e.name);
+    else if (existsSync(path.join(dir, 'bugfix.md'))) bugfix.push(e.name);
+  }
+  lines.push('', `**Specs** (\`.kiro/specs/\`): ${feature.length} feature, ${bugfix.length} bugfix`, '');
+  lines.push(`- Feature: ${feature.map((n) => `\`${n}\``).join(', ') || 'none'}`);
+  lines.push(`- Bugfix: ${bugfix.map((n) => `\`${n}\``).join(', ') || 'none'}`);
+  lines.push('', '**Hooks** (`.kiro/hooks/`)', '');
+  for (const e of entries(path.join(root, '.kiro/hooks')).filter((x) => x.name.endsWith('.json'))) {
+    const j = /** @type {any} */ (readJson(path.join(root, '.kiro/hooks', e.name)));
+    for (const h of j.hooks ?? []) lines.push(`- \`${h.name}\`: ${h.trigger}`);
+  }
+  lines.push('', '**MCP servers** (`packages/mcp/`)', '');
+  for (const [server, file] of [['hexorcist-judge', 'server.js'], ['hexorcist-records', 'records-server.js']]) {
+    const t = readText(path.join(root, 'packages/mcp/src', file)) ?? '';
+    const names = [...t.matchAll(/registerTool\(\s*'([^']+)'/g)].map((m) => m[1]);
+    lines.push(`- \`${server}\`: ${names.map((n) => `\`${n}\``).join(', ') || 'none'}`);
+  }
+  const props = readText(path.join(root, 'packages/engine/test/properties.test.js')) ?? '';
+  const titles = [...props.matchAll(/it\('(property: [^']+)'/g)].map((m) => m[1]);
+  lines.push('', `**Property tests** (\`packages/engine/test/properties.test.js\`): ${titles.length}`, '');
+  for (const t of titles) lines.push(`- \`${t}\``);
+  const plugin = /** @type {any} */ (readJson(path.join(root, 'power/hexorcist/plugin.json')));
+  const skills = entries(path.join(root, 'power/hexorcist/skills')).filter((x) => x.isDirectory()).map((x) => x.name);
+  lines.push('', `**Power**: \`power/hexorcist/\` (${plugin.name ?? 'unknown'}, skill ${skills.map((s) => `\`${s}\``).join(', ') || 'none'})`);
+  const agent = /** @type {any} */ (readJson(path.join(root, '.kiro/agents/exorcist.json')));
+  lines.push('', `**Custom agent**: \`.kiro/agents/exorcist.json\` (${agent.name ?? 'unknown'}; MCP servers ${Object.keys(agent.mcpServers ?? {}).map((s) => `\`${s}\``).join(', ') || 'none'})`);
+  const n = batchCommitCount(root);
+  lines.push('', `**Batch commits** (message starts with \`b0\` or \`b1\`, counted when this block was generated): ${n === null ? 'not available' : n}`, KIRO_END);
+  return lines.join('\n');
 }
 
 /**
@@ -234,7 +401,8 @@ export function runDocsCli(argv, io) {
   const files = plan(abs);
   const gaps = i18nGaps(abs);
   const rules = ruleRows(abs).length;
-  const stale = files.filter((f) => f.current !== f.text);
+  // The commit number changes with every commit, so --check masks it (spec release-docs 2.3).
+  const stale = files.filter((f) => f.current === null || (write ? f.current !== f.text : maskCommitCount(f.current) !== maskCommitCount(f.text)));
   if (write) {
     for (const f of stale) {
       mkdirSync(path.dirname(path.join(abs, f.file)), { recursive: true });
