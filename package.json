@@ -1,6 +1,10 @@
 {
   "name": "hexorcist-monorepo",
   "private": true,
+  "description": "Hexorcist catches accessibility fixes that pass the checker and still fail a screen reader.",
+  "keywords": ["accessibility", "a11y", "wcag", "aria", "screen-reader", "ai-agents", "kiro"],
+  "license": "MIT",
+  "engines": { "node": ">=20" },
   "type": "module",
   "workspaces": [
     "packages/engine",
@@ -8,7 +12,8 @@
   ],
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "release-check": "node tools/release-check.js"
   },
   "devDependencies": {
     "@types/jsdom": "^21.1.7",

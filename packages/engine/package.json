@@ -2,10 +2,11 @@
   "name": "hexorcist",
   "version": "0.1.0",
   "description": "Catches possessed accessibility fixes: checker passes, screen reader still wrong.",
+  "keywords": ["accessibility", "a11y", "wcag", "aria", "screen-reader", "ai-agents", "cli"],
   "type": "module",
   "license": "MIT",
   "bin": { "hexorcist": "bin/hexorcist.js" },
-  "engines": { "node": ">=20.10" },
+  "engines": { "node": ">=20" },
   "dependencies": {
     "dom-accessibility-api": "^0.7.0",
     "jsdom": "^25.0.0"
