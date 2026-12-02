@@ -1,0 +1,42 @@
+{
+  "note": "Public pull requests where an accessibility edit left checkers quiet. Links, line numbers, measured numbers and labels only; no code copied from the recorded projects.",
+  "measured_with": { "checker": "axe-core 4.10.2, default rules plus experimental, headless Chromium 1280x800", "approx_reading": "Chromium accessibility tree (approximate, not a screen reader)" },
+  "cases": [
+    {
+      "id": "hx-001",
+      "pr": "https://github.com/Hack23/homepage/pull/1090",
+      "repo": "Hack23/homepage", "license": "Apache-2.0",
+      "base_sha": "7100de682267cc9f8173152ae14b423fa4c29bdf", "head_sha": "3db80c08b042f49531bf1220b6c2860c96433f0a",
+      "file": "index_es.html", "lines": [1099, 1106], "same_pattern_files": ["index_ar.html", "index_de.html"],
+      "pattern": "A visible desktop navigation list gets aria-hidden=\"true\" and each of its links gets tabindex=\"-1\".",
+      "expected_rules": ["hidden-visible-content", "interactive-tabindex-removed"],
+      "checker": { "measured_at": "2026-11-10T22:48:28.003Z", "changed_elements": 8, "changed_violations": 0, "changed_needs_review": 0, "changed_experimental_violations": 0, "page_violations": { "rules": 1, "nodes": 4, "ids": ["color-contrast"] }, "page_needs_review": { "rules": 1, "nodes": 76, "ids": ["color-contrast"] } },
+      "approx_reading": { "changed_region_items_before": 13, "changed_region_items_after": 0 },
+      "real_reading": null, "label": null
+    },
+    {
+      "id": "hx-002",
+      "pr": "https://github.com/Hack23/homepage/pull/1242",
+      "repo": "Hack23/homepage", "license": "Apache-2.0",
+      "base_sha": "4b83316474269da5297e44a4d0398fe94774055b", "head_sha": "368e339a926ba2dcbe93117e1aa8f5e37d1eb32f",
+      "file": "projects_zh.html", "lines": [190, 190], "same_pattern_files": ["cia-triad-faq_fi.html", "security-assessment-checklist_ko.html"],
+      "pattern": "A link with Chinese visible text gets an English aria-label that does not contain the visible text.",
+      "expected_rules": ["label-in-name"],
+      "checker": { "measured_at": "2026-11-10T22:50:05.906Z", "changed_elements": 1, "changed_violations": 0, "changed_needs_review": 0, "changed_experimental_violations": 1, "changed_experimental_ids": ["label-content-name-mismatch"], "page_violations": { "rules": 2, "nodes": 2, "ids": ["color-contrast", "link-in-text-block"] }, "page_needs_review": { "rules": 1, "nodes": 31, "ids": ["color-contrast"] } },
+      "approx_reading": { "changed_region_items_before": 3, "changed_region_items_after": 3, "names_changed": 3 },
+      "real_reading": null, "label": null
+    },
+    {
+      "id": "hx-003",
+      "pr": "https://github.com/HyperionGray/opsechat/pull/133",
+      "repo": "HyperionGray/opsechat", "license": "MIT",
+      "base_sha": "70c415e7f54b812ee50446b8657a4fdd839ed0b1", "head_sha": "735cd21b129bed43daa7be0f5924f7331f090e72",
+      "file": "templates/simple_chat_index.html", "lines": [143, 143], "same_pattern_files": [],
+      "pattern": "A button gets an aria-label that rewords its visible text, so the visible words are not in its name.",
+      "expected_rules": ["label-in-name"],
+      "checker": { "measured_at": "2026-11-10T22:46:17.048Z", "changed_elements": 1, "changed_violations": 0, "changed_needs_review": 0, "changed_experimental_violations": 1, "changed_experimental_ids": ["label-content-name-mismatch"], "page_violations": { "rules": 2, "nodes": 2, "ids": ["link-in-text-block", "region"] }, "page_needs_review": { "rules": 0, "nodes": 0, "ids": [] } },
+      "approx_reading": { "changed_region_items_before": 1, "changed_region_items_after": 2 },
+      "real_reading": null, "label": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pageMinLetters": 40,
+  "elementMinLetters": 20,
+  "dominantShare": 0.6,
+  "scripts": {
+    "ko": ["Hangul", "Han"], "ja": ["Hiragana", "Katakana", "Han"], "zh": ["Han"],
+    "ru": ["Cyrillic"], "uk": ["Cyrillic"], "bg": ["Cyrillic"], "sr": ["Cyrillic", "Latin"],
+    "ar": ["Arabic"], "fa": ["Arabic"], "ur": ["Arabic"], "he": ["Hebrew"], "el": ["Greek"],
+    "th": ["Thai"], "hi": ["Devanagari"], "mr": ["Devanagari"], "ne": ["Devanagari"],
+    "en": ["Latin"], "fr": ["Latin"], "de": ["Latin"], "es": ["Latin"], "pt": ["Latin"],
+    "it": ["Latin"], "nl": ["Latin"], "vi": ["Latin"], "pl": ["Latin"], "tr": ["Latin"],
+    "id": ["Latin"], "sv": ["Latin"]
+  }
+}

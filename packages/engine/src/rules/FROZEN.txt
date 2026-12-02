@@ -1,0 +1,15 @@
+# Frozen on 2026-11-19 (UTC) by `hexorcist freeze --write`.
+# Rules listed here were frozen before the benchmark was built; changing one invalidates the benchmark numbers until the benchmark is run again and the change is stated in the README.
+# Format: <rule-id> <sha256 of packages/engine/src/rules/<rule-id>.js>
+alt-filename-duplicate 04b4ca2467150090591b09ef85f49a145e3c6b2cbfba26510c172902c14a7e4f
+broken-idref 0b21541274f269c3b995a881677f8c092368a89415fc2358633354a68c912ecd
+generic-name 7739bf362738491ac153672597c7986833c54033ca55589bfda262ee13905cdb
+hidden-visible-content f768b7ecbe1330a21e87bde92b9324d413e0ce3a842addeabd2100649be1d598
+interactive-not-focusable 634e25525912acad16370d8a57d76ccc3c0f599f077ced87ecaa9e3e523e1183
+interactive-tabindex-removed 5a78da68029d75b6e5110f91d3b96efba170657e0dada2e8034e3f962083caa3
+label-in-name eda66b9ae1cf0299ba4824a154249df9a073a780e14f8e957cc3af7df05ef418
+lang-mismatch c26d78758f2418169b84ecd56d22ec324f09f61fdfb66bdc39f68772493fc536
+name-prohibited 612da8f71706dea61bd899f8a257d07ace22dc3772219bf825f7f6a55e2bf993
+presentational-image-alt f9851d3df542e0c8829da2666dafb5eaa500bbeb084dd7861add07e0daf5e086
+role-strips-semantics e8609dbf01228213eedf1bbd8ea0417ae76330aa8bac7a7a0b34aa7a86e0591d
+symbol-only-name ed09f06c40055a699bcfab61722775f21b03f2b83129c02469cfce1cf519df5a

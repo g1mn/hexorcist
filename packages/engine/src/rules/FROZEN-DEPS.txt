@@ -1,0 +1,14 @@
+# Frozen on 2026-11-19 (UTC) by `hexorcist freeze --write`.
+# Rules listed here were frozen before the benchmark was built; changing one invalidates the benchmark numbers until the benchmark is run again and the change is stated in the README.
+# Format: <path relative to packages/engine/src> <sha256>
+a11y.js bc0c204d28c3166dbe60a5b5436905e8d348ee99f8e4651bd569483838d9c157
+aria.js d9743d0c069696283c9fac6de2629e864e6a3057aaecef31089966789611d637
+data/generic-names.json 8e4b667e54d5aea2547953f3ba000ff6b8b8e796af6d812926eaebb03bef572f
+data/hidden-state.json b5ca2e5b2c1d9e149ff4465135063a7d5b92dda82abf61d9dd059e11e6d21d13
+data/lang-scripts.json f2a0dec4572228d69fa7f3351b8c9a5aeeacdb6212dd3a62a3a270837d193d49
+data/symbol-names.json eb741d602896e996ad8f3c522cedf324292df819b63795fd04222ebd80660df4
+i18n.js d0e0867a29a495d78354b95c4b9001a180ee8ac1ed6259ee4d63a5530dd1edf6
+rendered.js dc83257286167a57c02b961877d712bd6c5c0a689829e7a8567885d8cec9a332
+runner.js ec97ad262e8ed6c2dc3b86d543c033f302c9f9726a250fb69a1ea9b2208e14ea
+speech.js 417d56e3db29fc5c42eceebf626ebcf915663bca51bdf58a672ac300c2ddd44c
+style.js eca13b45702b781a2822b3dde8cc2e56882949c77ddd48b5196de79fb06e95a7
